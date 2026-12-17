@@ -257,6 +257,7 @@ img{display:block;max-width:100%}
 .sl-day b{display:block;font-size:16px;color:#33222a}
 .sl-day.on{background:#c26d8a;color:#fff}.sl-day.on b{color:#fff}
 .sl-confirm{width:100%;background:#c26d8a;color:#fff;font-weight:800;padding:16px;border-radius:100px;font-size:15px;margin-top:16px}
+.pro{cursor:pointer;text-align:center;font-family:inherit}.pro.on{outline:2px solid #c8f169;outline-offset:2px}.lj-bag{position:sticky;bottom:86px;margin:14px;background:#111;color:#fff;border:0;border-radius:100px;padding:15px 20px;font-weight:700;width:calc(100% - 28px);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 </style></head>
 <body><div class="wrap">
 <div class="topbar"><a href="index.html#modelos">← Modelos</a><span id="seg"></span><span>Demonstração</span></div>
@@ -277,15 +278,15 @@ restaurante:{seg:'Restaurante & Delivery',html:`
 </div>
 <div class="r-menu"><h2>Cardápio da casa</h2>
  <div class="r-cats">
-  <button class="r-cat on"><img src="${U('photo-1568901346375-23c9450c58cd')}">Todos</button>
-  <button class="r-cat"><img src="${U('photo-1513104890138-7c749659a591')}">Pizzas</button>
-  <button class="r-cat"><img src="${U('photo-1546069901-ba9599a7e63c')}">Pratos</button>
-  <button class="r-cat"><img src="${U('photo-1551024506-0bccd828d307')}">Doces</button>
-  <button class="r-cat"><img src="${U('photo-1544145945-f90425340c7e')}">Bebidas</button>
+  <button class="r-cat on"><img src="${U('photo-1568901346375-23c9450c58cd')}" data-cat="Todos">Todos</button>
+  <button class="r-cat"><img src="${U('photo-1513104890138-7c749659a591')}" data-cat="Pizzas">Pizzas</button>
+  <button class="r-cat"><img src="${U('photo-1546069901-ba9599a7e63c')}" data-cat="Pratos">Pratos</button>
+  <button class="r-cat"><img src="${U('photo-1551024506-0bccd828d307')}" data-cat="Doces">Doces</button>
+  <button class="r-cat"><img src="${U('photo-1544145945-f90425340c7e')}" data-cat="Bebidas">Bebidas</button>
  </div>
  <div class="r-grid">
-  ${[['Combo da Casa','Burger + fritas + refri gelado','49,90','photo-1571091718767-18b5b1457add'],['Pizza Calabresa','Mussarela, calabresa e orégano','64,90','photo-1513104890138-7c749659a591'],['Prato do Dia','Arroz, feijão, bife acebolado e salada','27,90','photo-1546069901-ba9599a7e63c'],['Brownie da Casa','Chocolate meio amargo com castanha','16,90','photo-1551024506-0bccd828d307']].map(i=>`
-  <div class="r-card"><img src="${U(i[3])}"><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p>
+  ${[['Combo da Casa','Burger + fritas + refri gelado','49,90','photo-1571091718767-18b5b1457add','Pratos'],['Pizza Calabresa','Mussarela, calabresa e orégano','64,90','photo-1513104890138-7c749659a591','Pizzas'],['Prato do Dia','Arroz, feijão, bife acebolado e salada','27,90','photo-1546069901-ba9599a7e63c','Pratos'],['Brownie da Casa','Chocolate meio amargo com castanha','16,90','photo-1551024506-0bccd828d307','Doces']].map(i=>`
+  <div class="r-card" data-cat="${i[4]}"><img src="${U(i[3])}"><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p>
   <div class="row"><span class="pr">R$ ${i[2]}</span><button class="ad add" data-p="${i[2].replace(',','.')}">Adicionar</button></div></div></div>`).join('')}
  </div>
 </div>
@@ -294,7 +295,7 @@ restaurante:{seg:'Restaurante & Delivery',html:`
  <li>🥩<span><b>Carne fresca</b> — blend de 180g moído todos os dias</span></li>
  <li>🍞<span><b>Brioche da casa</b> — assado de manhã, nunca congelado</span></li>
  <li>🛵<span><b>Entrega própria</b> — sem comissão de marketplace no teu pedido</span></li></ul></div>`},
-barbearia:{seg:'Barbearia, Salão & Estética',html:`
+barbearia:{seg:'Barbearia',html:`
 <div class="bb">
  <div class="bb-hero"><img src="${U('photo-1503951914875-452162b0f3f1')}">
   <div class="in"><small>BARBEARIA · DESDE 2018</small><h1>Studio<br>Corte Fino</h1><p>★★★★★ 4,9 · Aberto hoje até às 20h · Adrianópolis</p></div></div>
@@ -305,7 +306,7 @@ barbearia:{seg:'Barbearia, Salão & Estética',html:`
  <div class="bb-sec" style="padding-top:0"><h2>Quem te atende</h2><p class="sub">Escolhe teu barbeiro de sempre.</p>
   <div class="bb-barbers">
    ${[['Rafael','Degradê e barba','photo-1622286342621-4bd786c2447c'],['Diego','Tesoura clássica','photo-1599351431202-1e0f0137899a'],['Lucas','Pigmentação','photo-1621605815971-fbc98d665033']].map(b=>`
-   <div class="bb-barber"><img src="${U(b[2])}"><h3>${b[0]}</h3><p>${b[1]}</p></div>`).join('')}
+   <button type="button" class="bb-barber pro"><img src="${U(b[2])}"><h3>${b[0]}</h3><p>${b[1]}</p></button>`).join('')}
   </div></div>
  <div class="bb-sec" style="padding-top:0"><h2>Escolhe o horário</h2><p class="sub">Confirmação na hora, lembrete antes do corte.</p>
   <div class="bb-days">${[['Hoje','17'],['Sex','18'],['Sáb','19'],['Seg','21']].map((d,i)=>`<button class="bb-day ${i==0?'on':''}">${d[0]}<b>${d[1]}</b></button>`).join('')}</div>
@@ -370,13 +371,14 @@ loja:{seg:'Loja & Catálogo',html:`
  <div class="lj-head"><span>☰</span><h1>VESTTA</h1><span>🛍️</span></div>
  <div class="lj-hero"><img src="${U('photo-1441986300917-64674bd600d8')}">
   <div class="in"><small>NOVA COLEÇÃO</small><h2>Verão amazônico,<br>tecido que respira.</h2><button class="act">Ver a coleção</button></div></div>
- <div class="lj-cats"><span class="on">Vestidos</span><span>Blusas</span><span>Calças</span><span>Conjuntos</span><span>Praia</span></div>
+ <div class="lj-cats"><span class="on" data-cat="Todos">Todos</span><span data-cat="Vestidos">Vestidos</span><span data-cat="Blusas">Blusas</span><span data-cat="Calças">Calças</span><span data-cat="Conjuntos">Conjuntos</span></div>
  <div class="lj-grid">
-  ${[['Vestido Midi Linho','119,90','photo-1595777457583-95e059d581b8'],['Blusa Transpassada','79,90','photo-1551163943-3f6a855d1153'],['Calça Wide Leg','149,90','photo-1594633312681-425c7b97ccd1'],['Conjunto Alfaiataria','189,90','photo-1509631179647-0177331693ae']].map(i=>`
-  <div class="lj-item"><img src="${U(i[2])}"><h3>${i[0]}</h3><div class="pr">R$ ${i[1]}</div>
+  ${[['Vestido Midi Linho','119,90','photo-1595777457583-95e059d581b8','Vestidos'],['Blusa Transpassada','79,90','photo-1551163943-3f6a855d1153','Blusas'],['Calça Wide Leg','149,90','photo-1594633312681-425c7b97ccd1','Calças'],['Conjunto Alfaiataria','189,90','photo-1509631179647-0177331693ae','Conjuntos']].map(i=>`
+  <div class="lj-item" data-cat="${i[3]}"><img src="${U(i[2])}"><h3>${i[0]}</h3><div class="pr">R$ ${i[1]}</div>
    <div class="lj-sizes"><span>P</span><span class="on">M</span><span>G</span><span>GG</span></div>
    <button class="add" data-p="${i[1].replace(',','.')}">Adicionar à sacola</button></div>`).join('')}
  </div>
+ <button class="lj-bag" id="bag">Sacola vazia · R$ 0,00</button>
  <div class="lj-perks">
   <div class="lj-perk"><b>🔄</b>Troca fácil em 7 dias</div>
   <div class="lj-perk"><b>💳</b>Pix ou 3x sem juros</div>
@@ -410,7 +412,7 @@ salao:{seg:'Salão de Beleza',html:`
  </div></div>
  <div class="sl-sec"><h2>Profissionais</h2><div class="sl-pros">
   ${[['Juliana','Unhas em gel','photo-1594744803329-e58b31de8bf5'],['Fernanda','Cabelo e cor','photo-1580489944761-15a19d654956'],['Patrícia','Sobrancelha','photo-1438761681033-6461ffad8d80']].map(t=>`
-  <div class="sl-pro"><img src="${U(t[2])}"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}
+  <button type="button" class="sl-pro pro"><img src="${U(t[2])}"><h3>${t[0]}</h3><p>${t[1]}</p></button>`).join('')}
  </div></div>
  <div class="sl-sec"><h2>Escolhe o dia</h2>
   <div class="sl-days">${[['Hoje','17'],['Sex','18'],['Sáb','19'],['Ter','22']].map((d,i)=>`<button class="sl-day ${i==0?'on':''}">${d[0]}<b>${d[1]}</b></button>`).join('')}</div>
@@ -434,9 +436,44 @@ const sheet=document.getElementById('sheet'),sheetBg=document.getElementById('sh
 function openSheet(html){sheet.innerHTML='<div class="grab"></div>'+html;sheet.classList.add('show');sheetBg.classList.add('show')}
 function closeSheet(){sheet.classList.remove('show');sheetBg.classList.remove('show')}
 sheetBg.onclick=closeSheet;
-document.querySelectorAll('.act,.pick').forEach(b=>b.onclick=()=>openSheet(`<h3>Quase lá ✓</h3><p>Na demonstração, a confirmação para por aqui. No app do teu negócio, o cliente confirma, recebe lembrete automático e tu vês tudo organizado num painel.</p><button onclick="closeSheet()">Entendi</button>`));
+let selService='',selDay='',selTime='',selPro='';
+document.querySelectorAll('.pro').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pro').forEach(x=>x.classList.remove('on'));b.classList.add('on');selPro=b.querySelector('h3').textContent;show(selPro+' selecionado ✓')});
+document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{
+  const card=b.closest('.bb-row,.es-serv,.sl-card');
+  selService=card?card.querySelector('h3').textContent:'Serviço';
+  show(selService+' — agora escolhe o horário ↓');
+  const target=document.querySelector('.bb-slots,.es-slots');
+  if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.querySelectorAll('.act').forEach(b=>b.onclick=()=>{
+  const label=b.textContent.trim();
+  if(/Confirmar/.test(label)){
+    if(!selTime){show('Escolhe um horário primeiro');const t=document.querySelector('.bb-slots,.es-slots');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    openSheet(`<h3>Horário confirmado ✓</h3><p>${selService||'Serviço'}${selPro?' com '+selPro:''}${selDay?' · '+selDay:''} às ${selTime}.<br><br>No app do teu negócio, o cliente recebe lembrete automático e tu vês a agenda organizada num painel — sem depender de conversa solta no WhatsApp.</p><button onclick="closeSheet()">Entendi</button>`);
+    return;
+  }
+  openSheet(`<h3>${label} ✓</h3><p>Na demonstração, para por aqui. No app do teu negócio, isso funciona de verdade: checkout próprio com Pix ou cartão caindo direto pra ti, cliente cadastrado na tua base e tudo organizado num painel — sem terceiro no meio.</p><button onclick="closeSheet()">Entendi</button>`);
+});
 const bagBtn=document.getElementById('bag');
-if(bagBtn)bagBtn.onclick=()=>openSheet(items.length?`<h3>Tua sacola</h3>${items.map(i=>`<div class="line"><span>${i[0]}</span><b>R$ ${i[1].toFixed(2).replace('.',',')}</b></div>`).join('')}<div class="total"><span>Total</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div><p>Entrega ou retirada, Pix ou cartão — no teu app, o pagamento cai direto pra ti.</p><button onclick="closeSheet()">Finalizar pedido</button>`:`<h3>Sacola vazia</h3><p>Adiciona um item do cardápio pra ver como fica.</p><button onclick="closeSheet()">Voltar ao cardápio</button>`);
-document.querySelectorAll('.r-cat,.bb-day,.bb-slot,.lj-cats span,.lj-sizes span,.sl-day').forEach(el=>el.onclick=()=>{
- const sib=el.parentElement.querySelectorAll('.on');sib.forEach(s=>s.classList.remove('on'));el.classList.add('on')});
+function openBag(){openSheet(items.length?`<h3>Tua sacola</h3>${items.map(i=>`<div class="line"><span>${i[0]}</span><b>R$ ${i[1].toFixed(2).replace('.',',')}</b></div>`).join('')}<div class="total"><span>Total</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div><p><b>Checkout próprio:</b> entrega ou retirada, Pix ou cartão — o pagamento cai direto pra loja, sem comissão de marketplace e sem terceiro no meio.</p><button onclick="closeSheet()">Finalizar no checkout próprio</button>`:`<h3>Sacola vazia</h3><p>Adiciona um item pra ver como fica.</p><button onclick="closeSheet()">Voltar</button>`)}
+if(bagBtn)bagBtn.onclick=openBag;
+document.querySelectorAll('.r-cat,.lj-cats span').forEach(el=>el.onclick=()=>{
+  el.parentElement.querySelectorAll('.on').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  const cat=el.dataset.cat;
+  document.querySelectorAll('.r-card,.lj-item').forEach(c=>{c.style.display=(cat==='Todos'||c.dataset.cat===cat)?'':'none'});
+  if(cat!=='Todos'&&![...document.querySelectorAll('.r-card,.lj-item')].some(c=>c.style.display!=='none'))show('Sem itens nessa categoria na demonstração');
+});
+document.querySelectorAll('.bb-day,.sl-day').forEach(el=>el.onclick=()=>{
+  el.parentElement.querySelectorAll('.on').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  selDay=el.textContent.trim().replace(/\s+/g,' ');show('Dia: '+selDay);
+});
+document.querySelectorAll('.bb-slot').forEach(el=>el.onclick=()=>{
+  if(el.disabled)return;
+  el.parentElement.querySelectorAll('.on').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  selTime=el.textContent.trim();show('Horário '+selTime+' — confirma abaixo ✓');
+});
+document.querySelectorAll('.lj-sizes span').forEach(el=>el.onclick=()=>{
+  el.parentElement.querySelectorAll('.on').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  show('Tamanho '+el.textContent.trim()+' ✓');
+});
 </script></body></html>
