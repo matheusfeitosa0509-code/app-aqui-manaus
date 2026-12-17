@@ -172,6 +172,12 @@ h1,h2,h3{font-family:'Sora',sans-serif}
 .week b{display:block;font-size:15px;margin-top:2px}
 .progress{height:9px;background:#dbeafe;border-radius:100px;overflow:hidden;margin-top:10px}
 .progress i{display:block;height:100%;background:#0284c7;border-radius:100px}
+
+.bottom-nav{display:flex;border-top:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:9px 6px 13px;flex:none}
+.bottom-nav div{flex:1;text-align:center;font-size:10px;color:#8a8f98;font-weight:600}
+.bottom-nav div i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+.bottom-nav div.on{color:var(--acc)}
+.t-barbearia .bottom-nav,.t-restaurante .bottom-nav,.t-academia .bottom-nav{background:rgba(12,12,14,.95);border-color:#26241f}
 </style>
 </head>
 <body>
@@ -189,7 +195,7 @@ h1,h2,h3{font-family:'Sora',sans-serif}
   </div>
   <div class="phone-wrap">
     <div class="phone">
-      <div class="app-scroll" id="scroll"></div>
+      <div class="app-scroll" id="scroll"></div><div class="bottom-nav" id="bnav"></div>
       <div class="bottombar" id="bottombar"></div>
       <div class="sheet" id="sheet"><div class="sheet-in" id="sheet-in"></div></div>
     </div>
@@ -229,6 +235,7 @@ midia:{model:"Comunidade & Grupos",brand:"Comunidade Viva",tag:"Avisos, encontro
 const slug=new URLSearchParams(location.search).get('m')||'mercado';
 const D=DEMOS[slug]||DEMOS.mercado;
 document.documentElement.style.setProperty('--acc',D.acc);document.querySelector('.phone').classList.add('t-'+slug);
+document.getElementById('bnav').innerHTML=(D.type=='agenda'?[['🏠','Início'],['📅','Agenda'],['🔔','Lembretes'],['👤','Perfil']]:D.type=='plan'?[['🏠','Início'],['⭐','Meu plano'],['🎁','Benefícios'],['👤','Perfil']]:D.type=='feed'?[['🏠','Início'],['🎥','Conteúdo'],['📅','Eventos'],['👤','Perfil']]:[['🏠','Início'],['🔍','Buscar'],['🧺','Pedidos'],['👤','Perfil']]).map((x,i)=>'<div class="'+(i==0?'on':'')+'"><i>'+x[0]+'</i>'+x[1]+'</div>').join('');
 document.title=D.model+' — Demonstração App Aqui Manaus';
 document.getElementById('i-title').textContent=D.model;
 document.getElementById('i-desc').textContent=D.desc;
