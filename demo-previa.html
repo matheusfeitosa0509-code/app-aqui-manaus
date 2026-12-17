@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demonstração — App Aqui Manaus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',system-ui;background:#0a0b0d;color:#f2f4f6}
+.wrap{max-width:480px;margin:0 auto;min-height:100dvh;position:relative}
+.topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(10,11,13,.9);backdrop-filter:blur(10px);font-size:13px}
+.topbar a{color:#c8ff3d;text-decoration:none;font-weight:700}
+.topbar span{color:#9aa3ad}
+.cta-bar{position:sticky;bottom:0;z-index:30;display:flex;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(10,11,13,.92);backdrop-filter:blur(10px)}
+.cta-bar a{flex:1;text-align:center;padding:15px;border-radius:100px;font-weight:800;font-size:14px;text-decoration:none}
+.cta-main{background:#c8ff3d;color:#0a0b0d}.cta-alt{border:1px solid #333;color:#fff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#fff;color:#111;padding:12px 20px;border-radius:100px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:50;box-shadow:0 12px 32px rgba(0,0,0,.4);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+button{font-family:inherit;cursor:pointer;border:none}
+img{display:block;max-width:100%}
+
+/* ===== RESTAURANTE — campanha escura, tipografia gigante ===== */
+.r-hero{background:radial-gradient(120% 90% at 50% 0%,#2a1408,#0c0705 70%);padding:18px 20px 26px;overflow:hidden;position:relative}
+.r-nav{display:flex;justify-content:space-between;align-items:center}
+.r-logo{font-family:'Playfair Display';font-style:italic;font-weight:800;font-size:26px;color:#ff3b30}
+.r-bag{background:#1c120c;border:1px solid #4a3423;color:#fff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:700}
+.r-word{font-family:'Archivo Black';font-size:76px;letter-spacing:-2px;color:#3a2c22;text-align:center;line-height:.95;margin-top:14px}
+.r-photo{width:88%;margin:-46px auto 0;border-radius:24px;aspect-ratio:4/3;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.65)}
+.r-prod{margin-top:20px}
+.r-prod h1{font-family:'Archivo Black';font-size:30px;letter-spacing:-.5px}
+.r-prod p{color:#cbb9a8;font-size:14px;margin:6px 0 14px;line-height:1.5}
+.r-price-row{display:flex;align-items:center;gap:16px}
+.r-price{font-family:'Sora';font-weight:800;font-size:24px}
+.r-add{background:#ff3b30;color:#fff;font-weight:800;padding:14px 22px;border-radius:8px;font-size:14px}
+.r-dots{display:flex;gap:6px;justify-content:center;margin-top:22px}
+.r-dots i{width:22px;height:3px;background:#4a3423;border-radius:2px}.r-dots i.on{background:#ff3b30}
+.r-menu{background:#0c0705;padding:26px 20px}
+.r-menu h2{font-family:'Sora';font-size:22px;margin-bottom:16px}
+.r-cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.r-cat{flex:0 0 auto;background:#1c120c;border:1px solid #33241a;border-radius:14px;padding:10px 14px;text-align:center;color:#e8dccf;font-size:12px;font-weight:700}
+.r-cat img{width:52px;height:52px;border-radius:50%;object-fit:cover;margin:0 auto 7px}
+.r-cat.on{border-color:#ff3b30;color:#ff6b61}
+.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.r-card{background:#17100b;border:1px solid #2b1d13;border-radius:18px;overflow:hidden}
+.r-card img{height:118px;width:100%;object-fit:cover}
+.r-card .b{padding:13px}
+.r-card h3{font-size:14px}.r-card p{font-size:11.5px;color:#b3a08e;margin:5px 0 10px;line-height:1.45}
+.r-card .row{display:flex;justify-content:space-between;align-items:center}
+.r-card .pr{font-weight:800}
+.r-card .ad{border:1px solid #ff3b30;color:#ff6b61;background:none;border-radius:8px;padding:7px 12px;font-weight:800;font-size:12px}
+.r-promo{background:#c81e1e;margin:6px 20px 30px;border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.r-promo h3{font-family:'Archivo Black';font-size:24px;line-height:1.15;max-width:75%}
+.r-promo p{font-size:13px;opacity:.9;margin-top:8px;max-width:75%}
+.r-promo span{position:absolute;right:-8px;bottom:-18px;font-size:96px;transform:rotate(-8deg)}
+.r-story{padding:4px 20px 34px;background:#0c0705}
+.r-story h3{font-family:'Playfair Display';font-size:26px;line-height:1.25;margin-bottom:14px}
+.r-story li{list-style:none;display:flex;gap:12px;padding:11px 0;border-top:1px solid #2b1d13;font-size:13.5px;color:#d8c9b8}
+.r-story li b{color:#fff}
+
+/* ===== BARBEARIA — quadro de preços, dourado ===== */
+.bb{background:#141210;color:#ece5d8}
+.bb-hero{position:relative}
+.bb-hero img{height:330px;width:100%;object-fit:cover;filter:brightness(.62)}
+.bb-hero .in{position:absolute;inset:auto 0 0;padding:22px}
+.bb-hero small{letter-spacing:4px;font-size:11px;color:#c9a45c;font-weight:700}
+.bb-hero h1{font-family:'Playfair Display';font-size:42px;line-height:1.05;margin:8px 0}
+.bb-hero p{font-size:13.5px;color:#d8cfbc}
+.bb-sec{padding:26px 22px}
+.bb-sec h2{font-family:'Playfair Display';font-size:24px;margin-bottom:6px}
+.bb-sec .sub{font-size:12.5px;color:#a99e88;margin-bottom:18px}
+.bb-row{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid #2a251e}
+.bb-row h3{font-size:15px;font-weight:600}
+.bb-row small{display:block;color:#a99e88;font-size:11.5px;margin-top:2px}
+.bb-row .dots{flex:1;border-bottom:2px dotted #4d4231;transform:translateY(-4px)}
+.bb-row .pr{font-family:'Playfair Display';font-size:19px;color:#c9a45c}
+.bb-row button{background:none;border:1px solid #c9a45c;color:#c9a45c;border-radius:100px;padding:7px 14px;font-weight:700;font-size:12px}
+.bb-barbers{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+.bb-barber{flex:0 0 128px;text-align:center}
+.bb-barber img{width:128px;height:150px;object-fit:cover;border-radius:16px}
+.bb-barber h3{font-size:14px;margin-top:10px}.bb-barber p{font-size:11.5px;color:#a99e88}
+.bb-days{display:flex;gap:8px;margin-bottom:14px}
+.bb-day{flex:1;background:#201c17;border:1px solid #332c22;border-radius:13px;padding:11px 0;text-align:center;font-size:12px;color:#cfc4ab}
+.bb-day b{display:block;font-size:16px;color:#fff}
+.bb-day.on{background:#c9a45c;color:#141210}.bb-day.on b{color:#141210}
+.bb-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bb-slot{background:#201c17;border:1px solid #332c22;color:#ece5d8;border-radius:11px;padding:12px 0;font-weight:700;font-size:13px}
+.bb-slot.on{background:#ece5d8;color:#141210}
+.bb-slot:disabled{opacity:.3;text-decoration:line-through}
+.bb-confirm{width:100%;background:#c9a45c;color:#141210;font-weight:800;padding:16px;border-radius:100px;font-size:15px;margin-top:18px}
+
+/* ===== CLÍNICA — clara, calma, profissionais ===== */
+.cl{background:#f4f8f8;color:#12303a}
+.cl-head{padding:24px 22px 8px}
+.cl-head small{color:#0e7490;font-weight:700;font-size:12px;letter-spacing:1px}
+.cl-head h1{font-family:'Sora';font-size:28px;line-height:1.2;margin:8px 0 6px}
+.cl-head p{font-size:13.5px;color:#5b7680}
+.cl-search{margin:16px 22px;background:#fff;border:1px solid #dce9ec;border-radius:16px;padding:15px 17px;color:#8aa5ad;font-size:14px;box-shadow:0 6px 20px rgba(18,48,58,.05)}
+.cl-sec{padding:14px 22px 22px}
+.cl-sec h2{font-family:'Sora';font-size:18px;margin-bottom:14px}
+.cl-next{background:linear-gradient(120deg,#0e7490,#0891b2);color:#fff;border-radius:22px;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.cl-next small{opacity:.85;font-size:12px}.cl-next h3{font-family:'Sora';font-size:20px;margin:4px 0}
+.cl-next button{background:#fff;color:#0e7490;font-weight:800;border-radius:100px;padding:12px 18px;font-size:13px}
+.cl-doc{display:flex;gap:14px;background:#fff;border:1px solid #e3eef0;border-radius:20px;padding:16px;margin-bottom:12px;align-items:center}
+.cl-doc img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.cl-doc h3{font-size:15px}.cl-doc p{font-size:12.5px;color:#5b7680;margin:3px 0}
+.cl-doc .rate{font-size:12px;color:#d97706;font-weight:700}
+.cl-doc .times{margin-left:auto;text-align:right}
+.cl-doc .times span{display:block;background:#e6f4f7;color:#0e7490;font-weight:700;font-size:12px;border-radius:8px;padding:6px 10px;margin-bottom:6px}
+.cl-serv{display:flex;justify-content:space-between;background:#fff;border:1px solid #e3eef0;border-radius:16px;padding:16px;margin-bottom:10px;font-size:14px}
+.cl-serv small{display:block;color:#5b7680;font-size:12px;margin-top:3px}
+.cl-serv b{color:#0e7490}
+.cl-note{margin:0 22px 30px;background:#e6f4f7;border-radius:16px;padding:16px;font-size:13px;color:#155e75;line-height:1.55}
+
+/* ===== PET — perfil do pet, dois fluxos ===== */
+.pt{background:#fff8ec;color:#263238}
+.pt-head{padding:22px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.pt-head h1{font-family:'Sora';font-size:24px}.pt-head p{font-size:13px;color:#7a8a90}
+.pt-bell{background:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:19px;box-shadow:0 6px 18px rgba(38,50,56,.08)}
+.pt-pet{margin:18px 22px;background:#fff;border-radius:26px;padding:18px;display:flex;gap:16px;align-items:center;box-shadow:0 14px 34px rgba(38,50,56,.08)}
+.pt-pet img{width:86px;height:86px;border-radius:22px;object-fit:cover}
+.pt-pet h2{font-family:'Sora';font-size:21px}
+.pt-pet p{font-size:12.5px;color:#7a8a90;margin:3px 0 9px}
+.pt-tag{background:#fff1d6;color:#b45309;font-size:11px;font-weight:800;border-radius:100px;padding:5px 10px}
+.pt-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:2px 22px}
+.pt-act{border-radius:24px;padding:20px;text-align:left;color:#fff}
+.pt-act .ic{font-size:34px}.pt-act h3{font-family:'Sora';font-size:18px;margin:10px 0 4px}.pt-act p{font-size:12px;opacity:.92;line-height:1.45}
+.pt-a1{background:linear-gradient(140deg,#0891b2,#06b6d4)}.pt-a2{background:linear-gradient(140deg,#db2777,#f472b6)}
+.pt-sec{padding:24px 22px 8px}.pt-sec h2{font-family:'Sora';font-size:18px;margin-bottom:14px}
+.pt-time{position:relative;padding-left:26px}
+.pt-time:before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#f0e2c8}
+.pt-ev{position:relative;padding-bottom:18px}
+.pt-ev:before{content:'';position:absolute;left:-26px;top:4px;width:16px;height:16px;border-radius:50%;background:#f59e0b;border:3px solid #fff8ec}
+.pt-ev h3{font-size:14px}.pt-ev p{font-size:12.5px;color:#7a8a90;margin-top:2px}
+.pt-plan{margin:8px 22px 32px;background:#263238;color:#fff;border-radius:24px;padding:22px}
+.pt-plan h3{font-family:'Sora';font-size:19px}.pt-plan p{font-size:13px;opacity:.85;margin:6px 0 14px;line-height:1.55}
+.pt-plan button{background:#f59e0b;color:#263238;font-weight:800;border-radius:100px;padding:13px 20px;font-size:13.5px}
+
+/* ===== ACADEMIA — preto, neon, grade de aulas ===== */
+.gy{background:#0b0b0c;color:#f5f5f4}
+.gy-hero{position:relative}
+.gy-hero img{height:360px;width:100%;object-fit:cover;filter:brightness(.55)}
+.gy-hero .in{position:absolute;inset:auto 0 0;padding:22px}
+.gy-word{font-family:'Archivo Black';font-size:64px;letter-spacing:-1px;line-height:.95}
+.gy-word em{font-style:normal;color:#c8ff3d}
+.gy-hero p{font-size:13.5px;color:#d6d3d1;margin-top:8px}
+.gy-stats{display:flex;gap:12px;padding:20px 22px 4px}
+.gy-stat{flex:1;background:#17181a;border:1px solid #26272a;border-radius:18px;padding:16px}
+.gy-stat b{font-family:'Sora';font-size:22px;display:block}
+.gy-stat span{font-size:11.5px;color:#a8a29e}
+.gy-sec{padding:24px 22px}
+.gy-sec h2{font-family:'Archivo Black';font-size:20px;letter-spacing:.3px;margin-bottom:16px}
+.gy-class{display:flex;gap:14px;align-items:center;background:#17181a;border:1px solid #26272a;border-radius:18px;padding:16px;margin-bottom:12px}
+.gy-class .hr{text-align:center;min-width:52px}
+.gy-class .hr b{font-family:'Sora';font-size:17px;display:block}.gy-class .hr span{font-size:10.5px;color:#a8a29e}
+.gy-class h3{font-size:15px}.gy-class p{font-size:12px;color:#a8a29e;margin:3px 0 8px}
+.gy-bar{height:6px;background:#26272a;border-radius:4px;overflow:hidden;width:150px}
+.gy-bar i{display:block;height:100%;background:#c8ff3d;border-radius:4px}
+.gy-class button{margin-left:auto;background:#c8ff3d;color:#0b0b0c;font-weight:800;border-radius:100px;padding:11px 16px;font-size:12.5px}
+.gy-class button.full{background:#26272a;color:#a8a29e}
+.gy-plan{border:1px solid #c8ff3d;border-radius:22px;padding:22px;background:linear-gradient(150deg,#1a2205,#12130f)}
+.gy-plan small{color:#c8ff3d;font-weight:800;letter-spacing:2px;font-size:11px}
+.gy-plan h3{font-family:'Sora';font-size:24px;margin:8px 0 4px}
+.gy-plan p{font-size:13px;color:#d6d3d1;line-height:1.55}
+.gy-plan .pr{font-family:'Archivo Black';font-size:30px;margin:14px 0}
+.gy-plan button{width:100%;background:#c8ff3d;color:#0b0b0c;font-weight:800;padding:15px;border-radius:100px;font-size:14px}
+
+/* ===== LOJA — editorial de moda ===== */
+.lj{background:#faf6f0;color:#1c1917}
+.lj-head{padding:20px 22px 6px;display:flex;justify-content:space-between;align-items:center}
+.lj-head h1{font-family:'Playfair Display';font-size:30px;letter-spacing:3px}
+.lj-head span{font-size:19px}
+.lj-hero{margin:14px 22px;border-radius:6px;overflow:hidden;position:relative}
+.lj-hero img{height:420px;width:100%;object-fit:cover}
+.lj-hero .in{position:absolute;inset:auto 0 0;padding:22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.lj-hero small{letter-spacing:4px;font-size:11px}
+.lj-hero h2{font-family:'Playfair Display';font-size:34px;line-height:1.1;margin:6px 0 12px}
+.lj-hero button{background:#fff;color:#1c1917;font-weight:800;padding:12px 20px;border-radius:100px;font-size:13px}
+.lj-cats{display:flex;gap:22px;padding:18px 22px 4px;font-size:13px;font-weight:600;color:#78716c;overflow-x:auto;scrollbar-width:none}
+.lj-cats .on{color:#1c1917;border-bottom:2px solid #1c1917;padding-bottom:5px}
+.lj-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;padding:20px 22px}
+.lj-item img{height:230px;width:100%;object-fit:cover;border-radius:6px}
+.lj-item h3{font-size:13.5px;margin-top:10px;font-weight:600}
+.lj-item .pr{font-family:'Playfair Display';font-size:17px;margin:3px 0 8px}
+.lj-sizes{display:flex;gap:6px}
+.lj-sizes span{border:1px solid #d6d3d1;border-radius:8px;font-size:11px;font-weight:700;padding:5px 9px}
+.lj-sizes span.on{background:#1c1917;color:#fff}
+.lj-item button{width:100%;margin-top:11px;background:#1c1917;color:#fff;font-weight:700;padding:12px;border-radius:100px;font-size:12.5px}
+.lj-perks{display:flex;gap:10px;padding:4px 22px 32px}
+.lj-perk{flex:1;background:#fff;border:1px solid #ece5da;border-radius:16px;padding:15px;text-align:center;font-size:11.5px;font-weight:600;color:#57534e}
+.lj-perk b{display:block;font-size:19px;margin-bottom:5px}
+
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.sheet-bg.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%) translateY(105%);width:min(480px,100%);background:#fff;color:#14161a;border-radius:28px 28px 0 0;padding:26px 24px calc(26px + env(safe-area-inset-bottom));transition:.38s cubic-bezier(.2,.8,.2,1);z-index:61}
+.sheet.show{transform:translateX(-50%)}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#e2e5ea;margin:0 auto 18px}
+.sheet h3{font-family:'Sora';font-size:21px;margin-bottom:8px}
+.sheet p{font-size:14px;color:#5b6470;line-height:1.6}
+.sheet .line{display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-bottom:1px solid #eef0f3}
+.sheet .total{display:flex;justify-content:space-between;font-family:'Sora';font-weight:800;font-size:18px;padding:14px 0}
+.sheet button{width:100%;background:#0a0b0d;color:#c8ff3d;font-weight:800;padding:16px;border-radius:100px;font-size:15px;margin-top:8px}
+
+/* ===== ESTÉTICA & MASSAGEM — spa sereno ===== */
+.es{background:#f3efe7;color:#2e2a24}
+.es-hero{position:relative}.es-hero img{height:340px;width:100%;object-fit:cover;filter:brightness(.78)}
+.es-hero .in{position:absolute;inset:auto 0 0;padding:24px;color:#fff}
+.es-hero small{letter-spacing:4px;font-size:11px;font-weight:700}
+.es-hero h1{font-family:'Playfair Display';font-size:40px;line-height:1.08;margin:8px 0}
+.es-hero p{font-size:13.5px;opacity:.94}
+.es-sec{padding:26px 22px}
+.es-sec h2{font-family:'Playfair Display';font-size:24px;margin-bottom:6px}
+.es-sec .sub{font-size:12.5px;color:#8a8172;margin-bottom:18px}
+.es-serv{display:flex;gap:14px;background:#fff;border:1px solid #e7dfd0;border-radius:20px;padding:16px;margin-bottom:12px;align-items:center}
+.es-serv img{width:72px;height:72px;border-radius:16px;object-fit:cover}
+.es-serv h3{font-size:15px}.es-serv p{font-size:12px;color:#8a8172;margin:3px 0 6px;line-height:1.45}
+.es-serv .pr{font-family:'Playfair Display';font-size:17px;color:#7c6a4a}
+.es-serv button{margin-left:auto;background:#5b6b4f;color:#fff;font-weight:700;border-radius:100px;padding:11px 16px;font-size:12.5px}
+.es-pack{background:#5b6b4f;color:#f3efe7;border-radius:24px;padding:24px}
+.es-pack small{letter-spacing:3px;font-size:11px;font-weight:700;opacity:.85}
+.es-pack h3{font-family:'Playfair Display';font-size:26px;margin:8px 0}
+.es-pack p{font-size:13px;line-height:1.6;opacity:.92}
+.es-pack .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.es-pack .pr{font-family:'Playfair Display';font-size:26px}
+.es-pack button{background:#f3efe7;color:#2e2a24;font-weight:800;border-radius:100px;padding:13px 20px;font-size:13px}
+.es-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.es-slot{background:#fff;border:1px solid #e7dfd0;border-radius:11px;padding:12px 0;font-weight:700;font-size:13px;color:#2e2a24}
+.es-slot.on{background:#5b6b4f;color:#fff;border-color:#5b6b4f}
+.es-slot:disabled{opacity:.35;text-decoration:line-through}
+
+/* ===== SALÃO DE BELEZA — rosé editorial ===== */
+.sl{background:#fdf7f4;color:#33222a}
+.sl-head{padding:24px 22px 4px;text-align:center}
+.sl-head small{letter-spacing:5px;font-size:11px;color:#c26d8a;font-weight:700}
+.sl-head h1{font-family:'Playfair Display';font-size:38px;margin:8px 0 4px}
+.sl-head p{font-size:13px;color:#96707e}
+.sl-hero{margin:18px 22px;border-radius:26px;overflow:hidden;position:relative}
+.sl-hero img{height:300px;width:100%;object-fit:cover}
+.sl-hero .in{position:absolute;inset:auto 0 0;padding:20px;color:#fff;background:linear-gradient(transparent,rgba(51,34,42,.66))}
+.sl-hero h2{font-family:'Playfair Display';font-size:26px}
+.sl-hero p{font-size:12.5px;opacity:.94;margin-top:4px}
+.sl-sec{padding:10px 22px 22px}
+.sl-sec h2{font-family:'Playfair Display';font-size:23px;margin-bottom:14px}
+.sl-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.sl-card{background:#fff;border:1px solid #f3e2e9;border-radius:20px;padding:17px}
+.sl-card .ic{font-size:27px}
+.sl-card h3{font-size:14.5px;margin:10px 0 3px}
+.sl-card p{font-size:11.5px;color:#96707e;line-height:1.45}
+.sl-card .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.sl-card .pr{font-family:'Playfair Display';font-size:17px;color:#c26d8a}
+.sl-card button{background:#33222a;color:#fff;border-radius:100px;padding:8px 14px;font-weight:700;font-size:11.5px}
+.sl-pros{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+.sl-pro{flex:0 0 118px;text-align:center}
+.sl-pro img{width:118px;height:138px;object-fit:cover;border-radius:20px}
+.sl-pro h3{font-size:13.5px;margin-top:9px}.sl-pro p{font-size:11px;color:#96707e}
+.sl-days{display:flex;gap:8px;margin-bottom:12px}
+.sl-day{flex:1;background:#fff;border:1px solid #f3e2e9;border-radius:13px;padding:11px 0;text-align:center;font-size:12px;color:#96707e}
+.sl-day b{display:block;font-size:16px;color:#33222a}
+.sl-day.on{background:#c26d8a;color:#fff}.sl-day.on b{color:#fff}
+.sl-confirm{width:100%;background:#c26d8a;color:#fff;font-weight:800;padding:16px;border-radius:100px;font-size:15px;margin-top:16px}
+.pro{cursor:pointer;text-align:center;font-family:inherit}.pro.on{outline:2px solid #c8f169;outline-offset:2px}.lj-bag{position:sticky;bottom:86px;margin:14px;background:#111;color:#fff;border:0;border-radius:100px;padding:15px 20px;font-weight:700;width:calc(100% - 28px);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* ===== Coverflow 3D — amostra restaurante ===== */
+.r-menu{overflow:hidden}
+.cf{perspective:1100px;margin:18px -20px 0}
+.cf-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 13% 30px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cf-track::-webkit-scrollbar{display:none}
+.cf .r-card{flex:0 0 74%;scroll-snap-align:center;transform-style:preserve-3d;will-change:transform,opacity;box-shadow:0 34px 55px rgba(0,0,0,.62),0 8px 18px rgba(0,0,0,.45);border-radius:26px;background:linear-gradient(165deg,#241610,#140c07)}
+.cf .r-card img{height:230px}
+.cf .r-card .b{padding:18px}
+.cf .r-card h3{font-family:'Sora';font-size:20px}
+.cf .r-card p{font-size:13px}
+.cf .r-card .pr{font-size:20px}
+.cf .r-card .ad{background:#ff3b30;color:#fff;border:0;border-radius:100px;padding:12px 20px;font-size:13px;box-shadow:0 10px 22px rgba(255,59,48,.35)}
+.cf-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:2px}
+.cf-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #4a3423;background:#1c120c;color:#fff;font-size:20px;cursor:pointer}
+.cf-dots{display:flex;gap:7px}
+.cf-dots i{width:8px;height:8px;border-radius:50%;background:#4a3423;transition:.25s;cursor:pointer}
+.cf-dots i.on{background:#ff3b30;width:26px;border-radius:100px}
+.cf-hint{text-align:center;color:#8a7460;font-size:12px;margin-top:10px;letter-spacing:.04em}
+
+/* Catálogo deslizante estilo produto-no-centro (mecânica do Meu Pão, design do restaurante) */
+.cf-track{padding:24px 19% 8px;gap:14px}
+.cf .r-card{flex-basis:62%;border-radius:28px}
+.cf .r-card img{height:300px}
+.cf .r-card .b{display:none}
+.cf-detail{text-align:center;padding:14px 26px 4px;min-height:132px}
+.cf-detail h3{font-family:'Sora';font-size:23px}
+.cf-detail p{color:#cbb9a8;font-size:13.5px;margin:6px auto 12px;max-width:320px;line-height:1.5}
+.cf-detail .pr{font-family:'Sora';font-weight:800;font-size:21px;margin-right:14px;vertical-align:middle}
+.cf-detail .ad{background:#ff3b30;color:#fff;border:0;border-radius:100px;padding:13px 24px;font-weight:800;font-size:14px;box-shadow:0 12px 24px rgba(255,59,48,.35);cursor:pointer}
+</style></head>
+<body><div class="wrap">
+<div class="topbar"><a href="index.html#modelos">← Modelos</a><span id="seg"></span><span>Demonstração</span></div>
+<div id="app"></div>
+<div class="cta-bar"><a class="cta-alt" id="ctaSob" href="#">Quero sob medida</a><a class="cta-main" id="ctaMain" href="#">Quero esse modelo</a></div>
+</div><div class="toast" id="toast"></div><div class="sheet-bg" id="sheetBg"></div><div class="sheet" id="sheet"></div>
+<script>
+const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+const VIEWS={
+restaurante:{seg:'Restaurante & Delivery',html:`
+<div class="r-hero">
+ <div class="r-nav"><div class="r-logo">Sabor da Casa</div><button class="r-bag" id="bag">Sacola vazia · R$ 0,00</button></div>
+ <div class="r-word">SABOR</div>
+ <img class="r-photo" src="${U('photo-1568901346375-23c9450c58cd')}" alt="Hambúrguer artesanal">
+ <div class="r-prod"><h1>CHEDDAR BACON</h1><p>Cheddar cremoso, bacon crocante e cebola caramelizada no brioche assado na casa.</p>
+ <div class="r-price-row"><span class="r-price">R$ 38,50</span><button class="r-add add" data-p="38.5">Adicionar à sacola →</button></div></div>
+ <div class="r-dots"><i class="on"></i><i></i><i></i></div>
+</div>
+<div class="r-menu"><h2>Cardápio da casa</h2>
+ <div class="r-cats">
+  <button class="r-cat on" data-cat="Todos"><img src="${U('photo-1568901346375-23c9450c58cd')}">Todos</button>
+  <button class="r-cat" data-cat="Pizzas"><img src="${U('photo-1513104890138-7c749659a591')}">Pizzas</button>
+  <button class="r-cat" data-cat="Pratos"><img src="${U('photo-1546069901-ba9599a7e63c')}">Pratos</button>
+  <button class="r-cat" data-cat="Doces"><img src="${U('photo-1551024506-0bccd828d307')}">Doces</button>
+  <button class="r-cat" data-cat="Bebidas"><img src="${U('photo-1544145945-f90425340c7e')}">Bebidas</button>
+ </div>
+ <div class="cf"><div class="cf-track" id="cfTrack">
+  ${[['Combo da Casa','Burger + fritas + refri gelado','49,90','photo-1571091718767-18b5b1457add','Pratos'],['Pizza Calabresa','Mussarela, calabresa e orégano','64,90','photo-1513104890138-7c749659a591','Pizzas'],['Prato do Dia','Arroz, feijão, bife acebolado e salada','27,90','photo-1546069901-ba9599a7e63c','Pratos'],['Brownie da Casa','Chocolate meio amargo com castanha','16,90','photo-1551024506-0bccd828d307','Doces']].map(i=>`
+  <div class="r-card" data-cat="${i[4]}" data-nome="${i[0]}" data-desc="${i[1]}" data-preco="${i[2]}"><img src="${U(i[3])}"><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p>
+  <div class="row"><span class="pr">R$ ${i[2]}</span><button class="ad add" data-p="${i[2].replace(',','.')}">Adicionar</button></div></div></div>`).join('')}
+ </div>
+ <div class="cf-detail" id="cfDetail"></div>
+ <div class="cf-nav"><button class="cf-arrow" id="cfPrev" aria-label="Anterior">‹</button><div class="cf-dots" id="cfDots"></div><button class="cf-arrow" id="cfNext" aria-label="Próximo">›</button></div>
+ <p class="cf-hint">← desliza pra ver os pratos →</p>
+</div></div>
+<div class="r-promo"><h3>Segunda carne por conta da casa.</h3><p>Terça e quarta, no pedido pelo app. Chega quente e crocante.</p><span>🍔</span></div>
+<div class="r-story"><h3>Sem atalhos entre a chapa e a mordida.</h3><ul>
+ <li>🥩<span><b>Carne fresca</b> — blend de 180g moído todos os dias</span></li>
+ <li>🍞<span><b>Brioche da casa</b> — assado de manhã, nunca congelado</span></li>
+ <li>🛵<span><b>Entrega própria</b> — sem comissão de marketplace no teu pedido</span></li></ul></div>`},
+barbearia:{seg:'Barbearia',html:`
+<div class="bb">
+ <div class="bb-hero"><img src="${U('photo-1503951914875-452162b0f3f1')}">
+  <div class="in"><small>BARBEARIA · DESDE 2018</small><h1>Studio<br>Corte Fino</h1><p>★★★★★ 4,9 · Aberto hoje até às 20h · Adrianópolis</p></div></div>
+ <div class="bb-sec"><h2>Quadro de preços</h2><p class="sub">Sem surpresa: tu sabes o valor antes de sentar na cadeira.</p>
+  ${[['Corte social','Tesoura e máquina · 40 min','40'],['Barba desenhada','Toalha quente e navalha · 30 min','35'],['Corte + barba','O combo da casa · 1h10','65'],['Pigmentação','Cobertura natural · 30 min','50'],['Sobrancelha','Na navalha · 10 min','15']].map(s=>`
+  <div class="bb-row"><div><h3>${s[0]}</h3><small>${s[1]}</small></div><span class="dots"></span><span class="pr">R$ ${s[2]}</span><button class="pick">Agendar</button></div>`).join('')}
+ </div>
+ <div class="bb-sec" style="padding-top:0"><h2>Quem te atende</h2><p class="sub">Escolhe teu barbeiro de sempre.</p>
+  <div class="bb-barbers">
+   ${[['Rafael','Degradê e barba','photo-1622286342621-4bd786c2447c'],['Diego','Tesoura clássica','photo-1599351431202-1e0f0137899a'],['Lucas','Pigmentação','photo-1621605815971-fbc98d665033']].map(b=>`
+   <button type="button" class="bb-barber pro"><img src="${U(b[2])}"><h3>${b[0]}</h3><p>${b[1]}</p></button>`).join('')}
+  </div></div>
+ <div class="bb-sec" style="padding-top:0"><h2>Escolhe o horário</h2><p class="sub">Confirmação na hora, lembrete antes do corte.</p>
+  <div class="bb-days">${[['Hoje','17'],['Sex','18'],['Sáb','19'],['Seg','21']].map((d,i)=>`<button class="bb-day ${i==0?'on':''}">${d[0]}<b>${d[1]}</b></button>`).join('')}</div>
+  <div class="bb-slots">${['09:00','09:40','10:20','11:00','14:00','14:40','15:20','16:00','17:00','17:40','18:20','19:00'].map((h,i)=>`<button class="bb-slot" ${i==2||i==7?'disabled':''}>${h}</button>`).join('')}</div>
+  <button class="bb-confirm act">Confirmar agendamento</button></div>
+</div>`},
+clinica:{seg:'Clínica & Profissionais',html:`
+<div class="cl">
+ <div class="cl-head"><small>CLÍNICA VIDA+</small><h1>Cuida da tua saúde<br>sem fila e sem papel.</h1><p>Agenda, confirma e recebe lembrete — tudo por aqui.</p></div>
+ <div class="cl-search">🔍 Buscar especialidade ou profissional…</div>
+ <div class="cl-sec"><div class="cl-next"><div><small>PRÓXIMO HORÁRIO LIVRE</small><h3>Hoje, às 15h</h3><small>Clínico geral · Dra. Marina</small></div><button class="act">Reservar</button></div></div>
+ <div class="cl-sec"><h2>Profissionais</h2>
+  ${[['Dra. Marina Souza','Clínico geral','4,9 · 312 avaliações','photo-1559839734-2b71ea197ec2',['Hoje 15h','Hoje 16h30']],['Dr. Paulo Andrade','Cardiologia','4,8 · 204 avaliações','photo-1612349317150-e413f6a5b16d',['Amanhã 9h','Amanhã 11h']],['Dra. Camila Reis','Dermatologia','5,0 · 158 avaliações','photo-1594824476967-48c8b964273f',['Sex 10h','Sex 14h']]].map(d=>`
+  <div class="cl-doc"><img src="${U(d[3])}"><div><h3>${d[0]}</h3><p>${d[1]}</p><span class="rate">★ ${d[2]}</span></div>
+  <div class="times">${d[4].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')}
+ </div>
+ <div class="cl-sec"><h2>Consultas e exames</h2>
+  ${[['Consulta clínica','40 min · retorno em 15 dias incluso','R$ 180'],['Eletrocardiograma','15 min · laudo no mesmo dia','R$ 90'],['Check-up completo','Exames + consulta de resultados','R$ 420']].map(s=>`
+  <div class="cl-serv"><div>${s[0]}<small>${s[1]}</small></div><b>${s[2]}</b></div>`).join('')}
+ </div>
+ <div class="cl-note">🔔 <b>Lembrete automático:</b> a gente te avisa na véspera e 1h antes. Precisou remarcar? Dois toques, sem ligar pra recepção.</div>
+</div>`},
+pet:{seg:'Pet Shop & Veterinária',html:`
+<div class="pt">
+ <div class="pt-head"><div><h1>Amigo Fiel</h1><p>Oi, Ana! Como tá o Thor hoje?</p></div><div class="pt-bell">🔔</div></div>
+ <div class="pt-pet"><img src="${U('photo-1543466835-00a7907e9de1')}">
+  <div><h2>Thor 🐶</h2><p>Golden · 3 anos · 28 kg</p><span class="pt-tag">🛁 Banho vencido há 6 dias</span></div></div>
+ <div class="pt-actions">
+  <button class="pt-act pt-a1 act"><span class="ic">🛁</span><h3>Banho & Tosa</h3><p>Agenda, a gente busca e devolve cheiroso.</p></button>
+  <button class="pt-act pt-a2 act"><span class="ic">🩺</span><h3>Veterinária</h3><p>Consulta, vacina e exame com histórico salvo.</p></button>
+ </div>
+ <div class="pt-sec"><h2>Histórico do Thor</h2><div class="pt-time">
+  <div class="pt-ev"><h3>Vacina V10 aplicada</h3><p>12 de novembro · próxima dose em novembro do ano que vem</p></div>
+  <div class="pt-ev"><h3>Banho + hidratação</h3><p>28 de novembro · com a tia Paula</p></div>
+  <div class="pt-ev"><h3>Consulta de rotina</h3><p>Outubro · peso ideal, tudo certo ✅</p></div>
+ </div></div>
+ <div class="pt-plan"><h3>Clube do Thor</h3><p>2 banhos por mês, tosa higiênica e 10% off na veterinária. Pausa quando viajar, sem multa.</p>
+ <button class="act">Assinar por R$ 89,90/mês</button></div>
+</div>`},
+academia:{seg:'Academia & Personal',html:`
+<div class="gy">
+ <div class="gy-hero"><img src="${U('photo-1534438327276-14e5300c3a48')}">
+  <div class="in"><div class="gy-word">FOR<em>JA</em></div><p>Treino de verdade, turma pequena e professor olhando teu movimento.</p></div></div>
+ <div class="gy-stats">
+  <div class="gy-stat"><b>🔥 12</b><span>dias de sequência</span></div>
+  <div class="gy-stat"><b>18h30</b><span>tua próxima aula</span></div>
+  <div class="gy-stat"><b>86%</b><span>presença no mês</span></div>
+ </div>
+ <div class="gy-sec"><h2>AULAS DE HOJE</h2>
+  ${[['06:00','Funcional','Prof. André',82,'3 vagas'],['07:00','Musculação guiada','Profa. Júlia',100,'Lotada'],['12:15','Mobilidade','Prof. André',45,'8 vagas'],['18:30','Funcional','Profa. Júlia',64,'5 vagas'],['19:30','Boxe fit','Prof. Caio',38,'9 vagas']].map(a=>`
+  <div class="gy-class"><div class="hr"><b>${a[0]}</b><span>hoje</span></div>
+   <div><h3>${a[1]}</h3><p>${a[2]} · ${a[4]}</p><div class="gy-bar"><i style="width:${a[3]}%"></i></div></div>
+   <button class="${a[3]==100?'full':''} act">${a[3]==100?'Fila':'Reservar'}</button></div>`).join('')}
+ </div>
+ <div class="gy-sec" style="padding-top:0"><div class="gy-plan"><small>PLANO FORJA</small>
+  <h3>Musculação + todas as aulas</h3><p>Sem taxa de matrícula, cancela quando quiser e congela nas férias.</p>
+  <div class="pr">R$ 119<small style="font-size:15px">/mês</small></div>
+  <button class="act">Começar agora</button></div></div>
+</div>`},
+loja:{seg:'Loja & Catálogo',html:`
+<div class="lj">
+ <div class="lj-head"><span>☰</span><h1>VESTTA</h1><span>🛍️</span></div>
+ <div class="lj-hero"><img src="${U('photo-1441986300917-64674bd600d8')}">
+  <div class="in"><small>NOVA COLEÇÃO</small><h2>Verão amazônico,<br>tecido que respira.</h2><button class="act">Ver a coleção</button></div></div>
+ <div class="lj-cats"><span class="on" data-cat="Todos">Todos</span><span data-cat="Vestidos">Vestidos</span><span data-cat="Blusas">Blusas</span><span data-cat="Calças">Calças</span><span data-cat="Conjuntos">Conjuntos</span></div>
+ <div class="lj-grid">
+  ${[['Vestido Midi Linho','119,90','photo-1595777457583-95e059d581b8','Vestidos'],['Blusa Transpassada','79,90','photo-1551163943-3f6a855d1153','Blusas'],['Calça Wide Leg','149,90','photo-1594633312681-425c7b97ccd1','Calças'],['Conjunto Alfaiataria','189,90','photo-1509631179647-0177331693ae','Conjuntos']].map(i=>`
+  <div class="lj-item" data-cat="${i[3]}"><img src="${U(i[2])}"><h3>${i[0]}</h3><div class="pr">R$ ${i[1]}</div>
+   <div class="lj-sizes"><span>P</span><span class="on">M</span><span>G</span><span>GG</span></div>
+   <button class="add" data-p="${i[1].replace(',','.')}">Adicionar à sacola</button></div>`).join('')}
+ </div>
+ <button class="lj-bag" id="bag">Sacola vazia · R$ 0,00</button>
+ <div class="lj-perks">
+  <div class="lj-perk"><b>🔄</b>Troca fácil em 7 dias</div>
+  <div class="lj-perk"><b>💳</b>Pix ou 3x sem juros</div>
+  <div class="lj-perk"><b>🛵</b>Entrega hoje em Manaus</div>
+ </div>
+</div>`},
+estetica:{seg:'Estética & Massagem',html:`
+<div class="es">
+ <div class="es-hero"><img src="${U('photo-1544161515-4ab6ce6db874')}">
+  <div class="in"><small>ESTÉTICA & MASSAGEM</small><h1>Espaço<br>Serena</h1><p>★★★★★ 5,0 · Ponta Negra · Hoje até às 20h</p></div></div>
+ <div class="es-sec"><h2>Tratamentos</h2><p class="sub">Escolhe, agenda e chega — sem ficar esperando resposta no WhatsApp.</p>
+  ${[['Massagem relaxante','60 min · corpo inteiro, óleo de andiroba','R$ 120','photo-1600334129128-685c5582fd35'],['Drenagem linfática','50 min · desincha e alivia as pernas','R$ 110','photo-1519823551278-64ac92734fb1'],['Limpeza de pele','75 min · extração, máscara e hidratação','R$ 140','photo-1570172619644-dfd03ed5d881'],['Massagem modeladora','50 min · foco em abdômen e coxas','R$ 115','photo-1596178060671-7a80dc8059ea']].map(t=>`
+  <div class="es-serv"><img src="${U(t[3])}"><div><h3>${t[0]}</h3><p>${t[1]}</p><span class="pr">${t[2]}</span></div><button class="pick">Agendar</button></div>`).join('')}
+ </div>
+ <div class="es-sec" style="padding-top:0"><div class="es-pack"><small>PACOTE MAIS PEDIDO</small>
+  <h3>4 sessões de drenagem</h3><p>Uma por semana, com lembrete antes de cada sessão e reagendamento sem perder a sessão.</p>
+  <div class="row"><span class="pr">R$ 380</span><button class="act">Quero o pacote</button></div></div></div>
+ <div class="es-sec" style="padding-top:0"><h2>Horários de hoje</h2><p class="sub">Com a esteticista Carla.</p>
+  <div class="es-slots">${['09:00','10:30','13:00','14:30','16:00','17:30','19:00','20:00'].map((h,i)=>`<button class="es-slot bb-slot" ${i==1||i==4?'disabled':''}>${h}</button>`).join('')}</div>
+ </div>
+</div>`},
+salao:{seg:'Salão de Beleza',html:`
+<div class="sl">
+ <div class="sl-head"><small>SALÃO DE BELEZA</small><h1>Studio Bela</h1><p>★★★★★ 4,9 · Vieiralves · Ter a sáb, 9h às 19h</p></div>
+ <div class="sl-hero"><img src="${U('photo-1560066984-138dadb4c035')}">
+  <div class="in"><h2>Unha, cabelo e sobrancelha</h2><p>Agenda com tua profissional de sempre, sem fila de espera.</p></div></div>
+ <div class="sl-sec"><h2>Serviços</h2><div class="sl-grid">
+  ${[['💅','Unha em gel','Alongamento + esmaltação','R$ 90'],['💇‍♀️','Escova + hidratação','Cabelo soltinho por dias','R$ 80'],['✨','Design de sobrancelha','Com henna ou só pinça','R$ 45'],['🎨','Coloração','Retoque de raiz ou total','R$ 180']].map(t=>`
+  <div class="sl-card"><span class="ic">${t[0]}</span><h3>${t[1]}</h3><p>${t[2]}</p>
+  <div class="row"><span class="pr">${t[3]}</span><button class="pick">Agendar</button></div></div>`).join('')}
+ </div></div>
+ <div class="sl-sec"><h2>Profissionais</h2><div class="sl-pros">
+  ${[['Juliana','Unhas em gel','photo-1594744803329-e58b31de8bf5'],['Fernanda','Cabelo e cor','photo-1580489944761-15a19d654956'],['Patrícia','Sobrancelha','photo-1438761681033-6461ffad8d80']].map(t=>`
+  <button type="button" class="sl-pro pro"><img src="${U(t[2])}"><h3>${t[0]}</h3><p>${t[1]}</p></button>`).join('')}
+ </div></div>
+ <div class="sl-sec"><h2>Escolhe o dia</h2>
+  <div class="sl-days">${[['Hoje','17'],['Sex','18'],['Sáb','19'],['Ter','22']].map((d,i)=>`<button class="sl-day ${i==0?'on':''}">${d[0]}<b>${d[1]}</b></button>`).join('')}</div>
+  <div class="es-slots">${['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'].map((h,i)=>`<button class="es-slot bb-slot" ${i==3?'disabled':''}>${h}</button>`).join('')}</div>
+  <button class="sl-confirm act">Confirmar horário</button></div>
+</div>`},
+};
+const q=new URLSearchParams(location.search);
+const slug=VIEWS[q.get('m')]?q.get('m'):'restaurante';
+const v=VIEWS[slug];
+document.getElementById('seg').textContent=v.seg;
+document.getElementById('app').innerHTML=v.html;
+document.getElementById('ctaMain').href=`index.html?modelo=${encodeURIComponent(v.seg)}#montar`;
+document.getElementById('ctaSob').href=`index.html?modelo=${encodeURIComponent(v.seg)}&tipo=sob-medida#montar`;
+let total=0,count=0;const items=[];const toast=document.getElementById('toast');let tt;
+function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)}
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{total+=parseFloat(b.dataset.p||0);count++;items.push([b.closest('.r-card,.lj-item')?.querySelector('h3')?.textContent||'Item em destaque',parseFloat(b.dataset.p||0)]);
+ const bag=document.getElementById('bag');if(bag)bag.textContent=`Sacola · ${count} ${count>1?'itens':'item'} · R$ ${total.toFixed(2).replace('.',',')}`;
+ show('Adicionado à sacola ✓')});
+const sheet=document.getElementById('sheet'),sheetBg=document.getElementById('sheetBg');
+function openSheet(html){sheet.innerHTML='<div class="grab"></div>'+html;sheet.classList.add('show');sheetBg.classList.add('show')}
+function closeSheet(){sheet.classList.remove('show');sheetBg.classList.remove('show')}
+sheetBg.onclick=closeSheet;
+let selService='',selDay='',selTime='',selPro='';
+document.querySelectorAll('.pro').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pro').forEach(x=>x.classList.remove('on'));b.classList.add('on');selPro=b.querySelector('h3').textContent;show(selPro+' selecionado ✓')});
+document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{
+  const card=b.closest('.bb-row,.es-serv,.sl-card');
+  selService=card?card.querySelector('h3').textContent:'Serviço';
+  show(selService+' — agora escolhe o horário ↓');
+  const target=document.querySelector('.bb-slots,.es-slots');
+  if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.querySelectorAll('.act').forEach(b=>b.onclick=()=>{
+  const label=b.textContent.trim();
+  if(/Confirmar/.test(label)){
+    if(!selTime){show('Escolhe um horário primeiro');const t=document.querySelector('.bb-slots,.es-slots');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    openSheet(`<h3>Horário confirmado ✓</h3><p>${selService||'Serviço'}${selPro?' com '+selPro:''}${selDay?' · '+selDay:''} às ${selTime}.<br><br>No app do teu negócio, o cliente recebe lembrete automático e tu vês a agenda organizada num painel — sem depender de conversa solta no WhatsApp.</p><button onclick="closeSheet()">Entendi</button>`);
+    return;
+  }
+  openSheet(`<h3>${label} ✓</h3><p>Na demonstração, para por aqui. No app do teu negócio, isso funciona de verdade: checkout próprio com Pix ou cartão caindo direto pra ti, cliente cadastrado na tua base e tudo organizado num painel — sem terceiro no meio.</p><button onclick="closeSheet()">Entendi</button>`);
+});
+const bagBtn=document.getElementById('bag');
+function openBag(){openSheet(items.length?`<h3>Tua sacola</h3>${items.map(i=>`<div class="line"><span>${i[0]}</span><b>R$ ${i[1].toFixed(2).replace('.',',')}</b></div>`).join('')}<div class="total"><span>Total</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div><p class="pix-zoom" id="pixZoom"><b>Checkout próprio:</b> entrega ou retirada, Pix ou cartão — o pagamento cai direto pra loja, sem comissão de marketplace e sem terceiro no meio.</p><button onclick="closeSheet()">Finalizar no checkout próprio</button><button onclick="document.getElementById(\'pixZoom\').classList.toggle(\'zoomed\')" style="background:#eef0f3;color:#14161a">🔍 Zoom no Pix</button>`:`<h3>Sacola vazia</h3><p>Adiciona um item pra ver como fica.</p><button onclick="closeSheet()">Voltar</button>`)}
+if(bagBtn)bagBtn.onclick=openBag;
+document.querySelectorAll('.r-cat,.lj-cats span').forEach(el=>el.onclick=()=>{
+  el.parentElement.querySelectorAll('.on').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  const cat=el.dataset.cat;
+  document.querySelectorAll('.r-card,.lj-item').forEach(c=>{c.style.display=(cat==='Todos'||c.dataset.cat===cat)?'':'none'});
+  if(cat!=='Todos'&&![...document.querySelectorAll('.r-card,.lj-item')].some(c=>c.style.display!=='none'))show('Sem itens nessa categoria na demonstração');
+  if(window.__cfRefresh)window.__cfRefresh();
+});
+document.querySelectorAll('.bb-day,.sl-day').forEach(el=>el.onclick=()=>{
+  el.parentElement.querySelectorAll('.on').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  selDay=el.textContent.trim().replace(/\s+/g,' ');show('Dia: '+selDay);
+});
+document.querySelectorAll('.bb-slot').forEach(el=>el.onclick=()=>{
+  if(el.disabled)return;
+  el.parentElement.querySelectorAll('.on').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  selTime=el.textContent.trim();show('Horário '+selTime+' — confirma abaixo ✓');
+});
+document.querySelectorAll('.lj-sizes span').forEach(el=>el.onclick=()=>{
+  el.parentElement.querySelectorAll('.on').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  show('Tamanho '+el.textContent.trim()+' ✓');
+});
+
+// Coverflow 3D (amostra restaurante)
+(function(){
+ const track=document.getElementById('cfTrack'); if(!track)return;
+ const cards=[...track.querySelectorAll('.r-card')];
+ const dots=document.getElementById('cfDots');
+ function visible(){return cards.filter(c=>c.style.display!=='none')}
+ function buildDots(){dots.innerHTML=visible().map((c,i)=>`<i data-i="${i}"></i>`).join('');
+   dots.querySelectorAll('i').forEach(dot=>dot.onclick=()=>go(+dot.dataset.i));}
+ function go(i){const v=visible();const c=v[Math.max(0,Math.min(i,v.length-1))];if(c)c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}
+ function paint(){
+   const mid=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;
+   visible().forEach((c,i)=>{const center=c.offsetLeft+c.offsetWidth/2;const dist=(center-mid)/c.offsetWidth;
+     const cl=Math.max(-1.4,Math.min(1.4,dist));
+     c.style.transform=`rotateY(${-cl*38}deg) scale(${1-Math.min(Math.abs(cl),1)*0.14}) translateZ(${-Math.abs(cl)*90}px)`;
+     c.style.opacity=String(1-Math.min(Math.abs(cl),1)*0.45);
+     c.style.zIndex=String(100-Math.round(Math.abs(cl)*10));
+     if(Math.abs(dist)<bd){bd=Math.abs(dist);best=i}});
+   dots.querySelectorAll('i').forEach((dot,i)=>dot.classList.toggle('on',i===best));
+   const cur=visible()[best],det=document.getElementById('cfDetail');
+   if(cur&&det&&det.dataset.nome!==cur.dataset.nome){det.dataset.nome=cur.dataset.nome;
+     det.innerHTML=`<h3>${cur.dataset.nome}</h3><p>${cur.dataset.desc}</p><span class="pr">R$ ${cur.dataset.preco}</span><button class="ad" id="cfAdd">Adicionar</button>`;
+     document.getElementById('cfAdd').onclick=()=>{const b=cur.querySelector('.add');if(b)b.click();};}
+   track.dataset.idx=best;
+ }
+ track.addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});
+ document.getElementById('cfPrev').onclick=()=>go((+track.dataset.idx||0)-1);
+ document.getElementById('cfNext').onclick=()=>go((+track.dataset.idx||0)+1);
+ window.__cfRefresh=()=>{buildDots();requestAnimationFrame(paint)};
+ buildDots();paint();setTimeout(paint,350);
+})();
+</script><div class="view-tabs"><button id="tabCliente" class="on">Cliente</button><button id="tabPainel">Painel do dono</button></div>
+<div class="owner-panel" id="ownerPanel"><h3>Painel do dono</h3><p>É aqui que tu acompanhas tudo, sem depender de marketplace.</p><div class="op-row"><span>Pedidos / agendamentos</span><b>ao vivo</b></div><div class="op-row"><span>Clientes cadastrados</span><b>base tua</b></div><div class="op-row"><span>Pagamento Pix</span><b>direto pra ti</b></div><div class="op-row"><span>Comissão por venda</span><b>0%</b></div></div>
+<style>.view-tabs{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;display:flex;background:rgba(10,11,14,.85);backdrop-filter:blur(10px);border:1px solid rgba(200,241,105,.35);border-radius:100px;padding:4px}.view-tabs button{white-space:nowrap;font-size:13px;border:0;background:transparent;color:#d6dbe2;font-weight:800;padding:9px 16px;border-radius:100px;cursor:pointer}.view-tabs button.on{background:#c8f169;color:#0c1206}.owner-panel{position:fixed;inset:64px 12px auto;z-index:79;background:rgba(16,20,26,.94);backdrop-filter:blur(14px);color:#f2f4f6;border:1px solid rgba(200,241,105,.4);border-radius:26px;padding:24px;max-width:460px;margin:0 auto;opacity:0;pointer-events:none;transform:translateY(-14px);transition:.35s}.owner-panel.show{opacity:1;pointer-events:auto;transform:none}.owner-panel h3{font-family:Sora;font-size:22px;margin-bottom:6px}.owner-panel p{color:#9aa3ad;font-size:14px;margin-bottom:14px}.op-row{display:flex;justify-content:space-between;padding:13px 2px;border-top:1px solid rgba(255,255,255,.09);font-size:14px}.op-row b{color:#c8f169}.pix-zoom{transition:transform .4s;transform-origin:left center}.pix-zoom.zoomed{transform:scale(1.35)}@media(prefers-reduced-motion:reduce){.owner-panel,.pix-zoom{transition:none}}</style>
+<script>(function(){var p=document.getElementById('ownerPanel'),a=document.getElementById('tabCliente'),b=document.getElementById('tabPainel');a.onclick=function(){p.classList.remove('show');a.classList.add('on');b.classList.remove('on')};b.onclick=function(){p.classList.add('show');b.classList.add('on');a.classList.remove('on')};})();</script>
+</body></html>
