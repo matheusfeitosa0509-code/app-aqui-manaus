@@ -277,6 +277,17 @@ img{display:block;max-width:100%}
 .cf-dots i{width:8px;height:8px;border-radius:50%;background:#4a3423;transition:.25s;cursor:pointer}
 .cf-dots i.on{background:#ff3b30;width:26px;border-radius:100px}
 .cf-hint{text-align:center;color:#8a7460;font-size:12px;margin-top:10px;letter-spacing:.04em}
+
+/* Catálogo deslizante estilo produto-no-centro (mecânica do Meu Pão, design do restaurante) */
+.cf-track{padding:24px 19% 8px;gap:14px}
+.cf .r-card{flex-basis:62%;border-radius:28px}
+.cf .r-card img{height:300px}
+.cf .r-card .b{display:none}
+.cf-detail{text-align:center;padding:14px 26px 4px;min-height:132px}
+.cf-detail h3{font-family:'Sora';font-size:23px}
+.cf-detail p{color:#cbb9a8;font-size:13.5px;margin:6px auto 12px;max-width:320px;line-height:1.5}
+.cf-detail .pr{font-family:'Sora';font-weight:800;font-size:21px;margin-right:14px;vertical-align:middle}
+.cf-detail .ad{background:#ff3b30;color:#fff;border:0;border-radius:100px;padding:13px 24px;font-weight:800;font-size:14px;box-shadow:0 12px 24px rgba(255,59,48,.35);cursor:pointer}
 </style></head>
 <body><div class="wrap">
 <div class="topbar"><a href="index.html#modelos">← Modelos</a><span id="seg"></span><span>Demonstração</span></div>
@@ -305,9 +316,10 @@ restaurante:{seg:'Restaurante & Delivery',html:`
  </div>
  <div class="cf"><div class="cf-track" id="cfTrack">
   ${[['Combo da Casa','Burger + fritas + refri gelado','49,90','photo-1571091718767-18b5b1457add','Pratos'],['Pizza Calabresa','Mussarela, calabresa e orégano','64,90','photo-1513104890138-7c749659a591','Pizzas'],['Prato do Dia','Arroz, feijão, bife acebolado e salada','27,90','photo-1546069901-ba9599a7e63c','Pratos'],['Brownie da Casa','Chocolate meio amargo com castanha','16,90','photo-1551024506-0bccd828d307','Doces']].map(i=>`
-  <div class="r-card" data-cat="${i[4]}"><img src="${U(i[3])}"><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p>
+  <div class="r-card" data-cat="${i[4]}" data-nome="${i[0]}" data-desc="${i[1]}" data-preco="${i[2]}"><img src="${U(i[3])}"><div class="b"><h3>${i[0]}</h3><p>${i[1]}</p>
   <div class="row"><span class="pr">R$ ${i[2]}</span><button class="ad add" data-p="${i[2].replace(',','.')}">Adicionar</button></div></div></div>`).join('')}
  </div>
+ <div class="cf-detail" id="cfDetail"></div>
  <div class="cf-nav"><button class="cf-arrow" id="cfPrev" aria-label="Anterior">‹</button><div class="cf-dots" id="cfDots"></div><button class="cf-arrow" id="cfNext" aria-label="Próximo">›</button></div>
  <p class="cf-hint">← desliza pra ver os pratos →</p>
 </div></div>
@@ -517,6 +529,10 @@ document.querySelectorAll('.lj-sizes span').forEach(el=>el.onclick=()=>{
      c.style.zIndex=String(100-Math.round(Math.abs(cl)*10));
      if(Math.abs(dist)<bd){bd=Math.abs(dist);best=i}});
    dots.querySelectorAll('i').forEach((dot,i)=>dot.classList.toggle('on',i===best));
+   const cur=visible()[best],det=document.getElementById('cfDetail');
+   if(cur&&det&&det.dataset.nome!==cur.dataset.nome){det.dataset.nome=cur.dataset.nome;
+     det.innerHTML=`<h3>${cur.dataset.nome}</h3><p>${cur.dataset.desc}</p><span class="pr">R$ ${cur.dataset.preco}</span><button class="ad" id="cfAdd">Adicionar</button>`;
+     document.getElementById('cfAdd').onclick=()=>{const b=cur.querySelector('.add');if(b)b.click();};}
    track.dataset.idx=best;
  }
  track.addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});
