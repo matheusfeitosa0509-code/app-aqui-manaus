@@ -184,8 +184,8 @@ h1,h2,h3{font-family:'Sora',sans-serif}
     <p id="i-desc"></p>
     <ul class="feats" id="i-feats"></ul>
     <a class="btn" id="i-cta" href="index.html#montar">Quero esse modelo →</a>
-    <a class="btn btn-ghost" href="index.html#modelos">Ver outros</a>
-    <p class="note">Isso é uma demonstração com marca e produtos fictícios. No teu app entram teu nome, tua logo, teus produtos e teus preços — e o pedido chega de verdade no teu painel.</p>
+    <a class="btn btn-ghost" id="i-custom" href="index.html?tipo=sob-medida#montar">Quero sob medida</a>
+    <p class="note">Isso é um <b style="color:var(--txt)">modelo pronto</b> de demonstração, com marca e produtos fictícios. Se teu negócio funciona diferente, a gente faz <b style="color:var(--txt)">sob medida</b>, do zero. No teu app entram teu nome, tua logo, teus produtos e teus preços — e o pedido chega de verdade no teu painel.</p>
   </div>
   <div class="phone-wrap">
     <div class="phone">
@@ -233,7 +233,7 @@ document.title=D.model+' — Demonstração App Aqui Manaus';
 document.getElementById('i-title').textContent=D.model;
 document.getElementById('i-desc').textContent=D.desc;
 document.getElementById('i-feats').innerHTML=D.feats.map(f=>'<li>'+f+'</li>').join('');
-document.getElementById('i-cta').href='index.html?modelo='+encodeURIComponent(D.model)+'#montar';
+document.getElementById('i-custom').href='index.html?modelo='+encodeURIComponent(D.model)+'&tipo=sob-medida#montar';document.getElementById('i-cta').href='index.html?modelo='+encodeURIComponent(D.model)+'#montar';
 const money=v=>'R$ '+v.toFixed(2).replace('.',',');
 const scroll=document.getElementById('scroll'), bar=document.getElementById('bottombar');
 const sheet=document.getElementById('sheet'), sheetIn=document.getElementById('sheet-in');

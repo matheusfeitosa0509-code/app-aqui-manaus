@@ -102,6 +102,7 @@ section{padding:96px 0}
 .step p{color:var(--mut);font-size:14.5px;line-height:1.65}
 
 /* builder */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}@media(max-width:560px){.paths{grid-template-columns:1fr}}.path{background:#0d0f12;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;color:var(--txt);cursor:pointer;font-family:'Inter',sans-serif;transition:.2s}.path:hover{border-color:rgba(200,241,105,.5)}.path.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime);background:rgba(200,241,105,.06)}.path b{font-family:'Sora';font-size:16px;display:block;margin-bottom:6px}.path span{color:var(--mut);font-size:13px;line-height:1.55;display:block}.path .tag{color:var(--lime);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}
 .builder{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
 @media(max-width:880px){.builder{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px}
@@ -163,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 <header class="hero"><div class="wrap">
   <span class="eyebrow"><i></i> Feito em Manaus · Para empresas de Manaus</span>
   <h1>Teu negócio merece um app. <em>Ele nasce aqui.</em></h1>
-  <p class="lead">Escolhe o modelo do teu segmento, coloca tua marca e começa a vender, agendar e fidelizar pelo celular do cliente — sem depender só de marketplace e sem projeto infinito de agência.</p>
+  <p class="lead">Escolhe o modelo do teu segmento, coloca tua marca e começa a vender, agendar e fidelizar pelo celular do cliente — sem depender só de marketplace e sem projeto infinito de agência. <b style="color:var(--txt)">Modelo pronto ou sob medida — tu escolhes.</b></p>
   <div class="hero-cta">
     <a class="btn" href="#modelos">Testar um modelo ↓</a>
     <a class="btn btn-ghost" href="#como">Como funciona</a>
@@ -211,6 +212,10 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
     <div class="panel reveal">
       <h3>Teu projeto</h3>
       <p class="sub">Sem compromisso. É só pra gente entender teu negócio.</p>
+      <div class="paths">
+        <button type="button" class="path on" data-tipo="Modelo pronto"><span class="tag">Mais rápido</span><b>Modelo pronto</b><span>Escolhe um dos exemplos da vitrine, a gente coloca tua marca, teus produtos e preços. No ar em menos tempo e com investimento menor.</span></button>
+        <button type="button" class="path" data-tipo="Sob medida"><span class="tag">Do teu jeito</span><b>Sob medida</b><span>Não achou teu segmento ou tens uma regra própria? A gente desenha o app do zero, do jeito que tua operação funciona.</span></button>
+      </div>
       <div class="field"><label>Nome da empresa</label><input id="f-empresa" placeholder="Ex.: Mercado do Bairro"></div>
       <div class="field"><label>Modelo escolhido</label><select id="f-modelo"></select></div>
       <div class="field"><label>O que teu app precisa ter?</label><div class="feats" id="feats"></div></div>
@@ -219,7 +224,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
     <div class="panel summary reveal">
       <h3>Resumo do pedido</h3>
       <p class="sub">É isso que chega pra nossa equipe.</p>
-      <div class="line"><span>Empresa</span><b id="s-empresa">—</b></div>
+      <div class="line"><span>Caminho</span><b id="s-tipo">Modelo pronto</b></div><div class="line"><span>Empresa</span><b id="s-empresa">—</b></div>
       <div class="line"><span>Modelo</span><b id="s-modelo">—</b></div>
       <div class="line"><span>Recursos</span><b id="s-feats">Nenhum ainda</b></div>
       <div class="line"><span>Próximo passo</span><b>Proposta com prazo e valor</b></div>
@@ -283,7 +288,7 @@ const MODELS=[
 ];
 const CATS=[["todos","Todos"],["vender","Pra vender"],["agendar","Pra agendar"],["fidelizar","Pra fidelizar"]];
 const FEATS=["Pagamento via Pix","Entrega","Retirada na loja","Agendamento","Assinatura / planos","Cupons e promoções","Avaliações de clientes","Painel de relatórios"];
-let selModel=MODELS[0].n, selFeats=new Set(["Pagamento via Pix"]);
+let selTipo='Modelo pronto';let selModel=MODELS[0].n, selFeats=new Set(["Pagamento via Pix"]);
 
 const mq=document.getElementById('mq');
 const words=["Mercado","Loja","Delivery","Barbearia","Clínica","Pet Shop","Academia","Distribuidora","Assinatura","Igreja","Oficina","Marketplace"];
@@ -331,9 +336,11 @@ featsEl.querySelectorAll('.feat').forEach(b=>b.onclick=()=>{
   selFeats.has(b.dataset.f)?selFeats.delete(b.dataset.f):selFeats.add(b.dataset.f);
   b.classList.toggle('on'); sync();
 });
+document.querySelectorAll('.path').forEach(b=>b.onclick=()=>{selTipo=b.dataset.tipo;document.querySelectorAll('.path').forEach(x=>x.classList.toggle('on',x===b));sync();});
+if(new URLSearchParams(location.search).get('tipo')==='sob-medida'){document.querySelector('[data-tipo="Sob medida"]').click();}
 document.getElementById('f-empresa').oninput=sync;
 function sync(){
-  document.getElementById('s-empresa').textContent=document.getElementById('f-empresa').value||'—';
+  document.getElementById('s-tipo').textContent=selTipo;document.getElementById('s-empresa').textContent=document.getElementById('f-empresa').value||'—';
   document.getElementById('s-modelo').textContent=selModel;
   document.getElementById('s-feats').textContent=selFeats.size?[...selFeats].join(', '):'Nenhum ainda';
 }
@@ -342,7 +349,7 @@ document.getElementById('send').onclick=()=>{
   const emp=document.getElementById('f-empresa').value.trim();
   const zap=document.getElementById('f-zap').value.trim();
   if(!emp||!zap){alert('Preenche o nome da empresa e teu WhatsApp pra gente montar a proposta.');return;}
-  alert('Pedido registrado, '+emp+'! Modelo: '+selModel+'. A gente te chama no WhatsApp com a proposta.');
+  alert('Pedido registrado, '+emp+'! Caminho: '+selTipo+' · Modelo: '+selModel+'. A gente te chama no WhatsApp com a proposta.');
 };
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
