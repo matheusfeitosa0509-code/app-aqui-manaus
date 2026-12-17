@@ -256,10 +256,10 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 
 <header class="hero"><div class="wrap">
   <span class="eyebrow"><i></i> Feito em Manaus · Para empresas de Manaus</span>
-  <h1>Teu negócio merece um app. <em>Ele nasce aqui.</em></h1>
+  <h1>Teu app pronto pra vender. <em>Sem comissão de marketplace.</em></h1>
   <p class="lead">Escolhe o modelo do teu segmento, coloca tua marca e começa a vender, agendar e fidelizar pelo celular do cliente — sem depender só de marketplace e sem projeto infinito de agência. <b style="color:var(--txt)">Modelo pronto ou sob medida — tu escolhes.</b></p>
   <div class="hero-cta">
-    <a class="btn" href="#modelos">Testar um modelo ↓</a>
+    <a class="btn" href="#modelos">Testar ao vivo ↓</a>
     <a class="btn btn-ghost" href="#como">Como funciona</a>
   </div>
   <div class="hero-meta">
@@ -318,9 +318,9 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
     <h2>Do modelo ao app no ar, sem enrolação.</h2>
   </div>
   <div class="steps">
-    <div class="step reveal"><div class="num">1</div><h3>Escolhe o modelo</h3><p>Mercado, loja, delivery, assinatura, agenda… Tu vês a estrutura pronta do teu segmento antes de gastar um real.</p></div>
-    <div class="step reveal"><div class="num">2</div><h3>Coloca tua marca</h3><p>Nome, logo, cores, produtos ou serviços e preços. O app fica com a cara da tua empresa, não com a nossa.</p></div>
-    <div class="step reveal"><div class="num">3</div><h3>Recebe e controla</h3><p>Pedidos, pagamentos via Pix e clientes chegam no teu painel. Tu acompanhas tudo pelo celular.</p></div>
+    <div class="step reveal"><div class="num">1</div><h3>Briefing e escolha do modelo</h3><p>Tu testas ao vivo a estrutura do teu segmento e contas como tua operação funciona — antes de gastar um real.</p></div>
+    <div class="step reveal"><div class="num">2</div><h3>Desenvolvimento e ajustes</h3><p>Tua marca, produtos ou serviços, preços e regras. Tu aprovas vendo o app funcionando, não uma promessa.</p></div>
+    <div class="step reveal"><div class="num">3</div><h3>Entrega no ar, domínio próprio</h3><p>App publicado com tua marca e checkout próprio: pedidos e Pix caem direto pra ti, controlados pelo teu painel.</p></div>
     <div class="step reveal"><div class="num">4</div><h3>Cresce com suporte</h3><p>Atualizações, novos recursos e ajuda de gente daqui, que conhece a realidade do comércio de Manaus.</p></div>
   </div>
 </div></section>
@@ -368,8 +368,9 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 </div></div></section>
 <section id="planos" style="padding-top:0"><div class="wrap">
   <div class="sec-head reveal">
-    <span class="kicker">Planos</span>
+    <span class="kicker">Pacotes fechados</span>
     <h2>Começa simples. Cresce quando vender.</h2>
+    <p>Pacote fechado, sem surpresa: tu sabes o que entra, o prazo e o investimento antes de começar.</p>
   </div>
   <div class="plans">
     <div class="plan reveal"><h3>Essencial</h3><p>Pra sair do papel e começar a receber pedido pelo teu próprio canal.</p>
@@ -511,7 +512,7 @@ function setupModelFlow(SLUGS){
   const m=MODELS.find(x=>x.n===cards[best].dataset.n);
   if(m&&det.dataset.n!==m.n){det.dataset.n=m.n;selModel=m.n;
    const selEl=document.getElementById('f-modelo');if(selEl)selEl.value=m.n;
-   det.innerHTML=`<span class="badge ready">★ Mais procurado</span><h3>${m.n}</h3><p>${m.d}</p><div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="demo.html?m=${SLUGS[m.n]}">Testar esse modelo →</a>`;
+   det.innerHTML=`<span class="badge ready">★ Mais procurado</span><h3>${m.n}</h3><p>${m.d}</p><div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="demo.html?m=${SLUGS[m.n]}">Testar ao vivo →</a>`;
    try{renderFeats();sync();}catch(e){}}
  }
  grid.onscroll=()=>requestAnimationFrame(paint);
