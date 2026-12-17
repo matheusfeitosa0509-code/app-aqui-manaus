@@ -290,7 +290,7 @@ img{display:block;max-width:100%}
 .cf-detail .ad{background:#ff3b30;color:#fff;border:0;border-radius:100px;padding:13px 24px;font-weight:800;font-size:14px;box-shadow:0 12px 24px rgba(255,59,48,.35);cursor:pointer}
 </style></head>
 <body><div class="wrap">
-<div class="topbar"><a href="index.html#modelos">← Modelos</a><span id="seg"></span><span>Demonstração</span></div>
+<div class="topbar"><a href="previa.html#modelos">← Modelos</a><span id="seg"></span><span>Demonstração</span></div>
 <div id="app"></div>
 <div class="cta-bar"><a class="cta-alt" id="ctaSob" href="#">Quero sob medida</a><a class="cta-main" id="ctaMain" href="#">Quero esse modelo</a></div>
 </div><div class="toast" id="toast"></div><div class="sheet-bg" id="sheetBg"></div><div class="sheet" id="sheet"></div>
@@ -458,11 +458,11 @@ const slug=VIEWS[q.get('m')]?q.get('m'):'restaurante';
 const v=VIEWS[slug];
 document.getElementById('seg').textContent=v.seg;
 document.getElementById('app').innerHTML=v.html;
-document.getElementById('ctaMain').href=`index.html?modelo=${encodeURIComponent(v.seg)}#montar`;
-document.getElementById('ctaSob').href=`index.html?modelo=${encodeURIComponent(v.seg)}&tipo=sob-medida#montar`;
+document.getElementById('ctaMain').href=`previa.html?modelo=${encodeURIComponent(v.seg)}#montar`;
+document.getElementById('ctaSob').href=`previa.html?modelo=${encodeURIComponent(v.seg)}&tipo=sob-medida#montar`;
 let total=0,count=0;const items=[];const toast=document.getElementById('toast');let tt;
 function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)}
-document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{total+=parseFloat(b.dataset.p||0);count++;items.push([b.closest('.r-card,.lj-item')?.querySelector('h3')?.textContent||'Item em destaque',parseFloat(b.dataset.p||0)]);
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{total+=parseFloat(b.dataset.p||0);count++;items.push([b.closest('.r-card,.lj-item')?.querySelector('h3')?.textContent||document.querySelector('.r-hero h2')?.textContent||'Cheddar Bacon',parseFloat(b.dataset.p||0)]);
  const bag=document.getElementById('bag');if(bag)bag.textContent=`Sacola · ${count} ${count>1?'itens':'item'} · R$ ${total.toFixed(2).replace('.',',')}`;
  show('Adicionado à sacola ✓')});
 const sheet=document.getElementById('sheet'),sheetBg=document.getElementById('sheetBg');
@@ -488,7 +488,7 @@ document.querySelectorAll('.act').forEach(b=>b.onclick=()=>{
   openSheet(`<h3>${label} ✓</h3><p>Na demonstração, para por aqui. No app do teu negócio, isso funciona de verdade: checkout próprio com Pix ou cartão caindo direto pra ti, cliente cadastrado na tua base e tudo organizado num painel — sem terceiro no meio.</p><button onclick="closeSheet()">Entendi</button>`);
 });
 const bagBtn=document.getElementById('bag');
-function openBag(){openSheet(items.length?`<h3>Tua sacola</h3>${items.map(i=>`<div class="line"><span>${i[0]}</span><b>R$ ${i[1].toFixed(2).replace('.',',')}</b></div>`).join('')}<div class="total"><span>Total</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div><p class="pix-zoom" id="pixZoom"><b>Checkout próprio:</b> entrega ou retirada, Pix ou cartão — o pagamento cai direto pra loja, sem comissão de marketplace e sem terceiro no meio.</p><button onclick="closeSheet()">Finalizar no checkout próprio</button><button onclick="document.getElementById(\'pixZoom\').classList.toggle(\'zoomed\')" style="background:#eef0f3;color:#14161a">🔍 Zoom no Pix</button>`:`<h3>Sacola vazia</h3><p>Adiciona um item pra ver como fica.</p><button onclick="closeSheet()">Voltar</button>`)}
+function openBag(){openSheet(items.length?`<h3>Tua sacola</h3>${items.map(i=>`<div class="line"><span>${i[0]}</span><b>R$ ${i[1].toFixed(2).replace('.',',')}</b></div>`).join('')}<div class="total"><span>Total</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div><p class="pix-zoom" id="pixZoom"><b>Checkout próprio:</b> entrega ou retirada, Pix ou cartão — o pagamento cai direto pra loja, sem comissão de marketplace e sem terceiro no meio.</p><button onclick="closeSheet()">Finalizar no checkout próprio</button><button onclick="showPix()" style="background:#eef0f3;color:#14161a">Ver pagamento Pix</button>`:`<h3>Sacola vazia</h3><p>Adiciona um item pra ver como fica.</p><button onclick="closeSheet()">Voltar</button>`)}
 if(bagBtn)bagBtn.onclick=openBag;
 document.querySelectorAll('.r-cat,.lj-cats span').forEach(el=>el.onclick=()=>{
   el.parentElement.querySelectorAll('.on').forEach(s=>s.classList.remove('on'));el.classList.add('on');
@@ -542,7 +542,22 @@ document.querySelectorAll('.lj-sizes span').forEach(el=>el.onclick=()=>{
  buildDots();paint();setTimeout(paint,350);
 })();
 </script><div class="view-tabs"><button id="tabCliente" class="on">Cliente</button><button id="tabPainel">Painel do dono</button></div>
-<div class="owner-panel" id="ownerPanel"><h3>Painel do dono</h3><p>É aqui que tu acompanhas tudo, sem depender de marketplace.</p><div class="op-row"><span>Pedidos / agendamentos</span><b>ao vivo</b></div><div class="op-row"><span>Clientes cadastrados</span><b>base tua</b></div><div class="op-row"><span>Pagamento Pix</span><b>direto pra ti</b></div><div class="op-row"><span>Comissão por venda</span><b>0%</b></div></div>
-<style>.view-tabs{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;display:flex;background:rgba(10,11,14,.85);backdrop-filter:blur(10px);border:1px solid rgba(200,241,105,.35);border-radius:100px;padding:4px}.view-tabs button{white-space:nowrap;font-size:13px;border:0;background:transparent;color:#d6dbe2;font-weight:800;padding:9px 16px;border-radius:100px;cursor:pointer}.view-tabs button.on{background:#c8f169;color:#0c1206}.owner-panel{position:fixed;inset:64px 12px auto;z-index:79;background:rgba(16,20,26,.94);backdrop-filter:blur(14px);color:#f2f4f6;border:1px solid rgba(200,241,105,.4);border-radius:26px;padding:24px;max-width:460px;margin:0 auto;opacity:0;pointer-events:none;transform:translateY(-14px);transition:.35s}.owner-panel.show{opacity:1;pointer-events:auto;transform:none}.owner-panel h3{font-family:Sora;font-size:22px;margin-bottom:6px}.owner-panel p{color:#9aa3ad;font-size:14px;margin-bottom:14px}.op-row{display:flex;justify-content:space-between;padding:13px 2px;border-top:1px solid rgba(255,255,255,.09);font-size:14px}.op-row b{color:#c8f169}.pix-zoom{transition:transform .4s;transform-origin:left center}.pix-zoom.zoomed{transform:scale(1.35)}@media(prefers-reduced-motion:reduce){.owner-panel,.pix-zoom{transition:none}}</style>
+<div class="owner-panel" id="ownerPanel"><h3>Painel do dono</h3><p>É aqui que tu acompanhas tudo, sem depender de marketplace.</p><div class="op-row"><span>Pedidos / agendamentos</span><b>ao vivo</b></div><div class="op-row"><span>Clientes cadastrados</span><b>base tua</b></div><div class="op-row"><span>Pagamento Pix</span><b>direto pra ti</b></div><div class="op-row"><span>Comissão por venda</span><b>0%</b></div>
+<h3 style="margin-top:22px">Pedidos de exemplo</h3>
+<div class="op-row"><span>#101 · Cheddar Bacon</span><b>preparando</b></div>
+<div class="op-row"><span>#102 · Pizza Calabresa</span><b>saiu pra entrega</b></div>
+<div class="op-row"><span>#103 · Combo da Casa</span><b>pago no Pix ✓</b></div>
+<div class="op-row"><span>Total do dia (exemplo)</span><b>R$ 154,40</b></div>
+<p style="margin-top:12px">Tudo nesta tela é exemplo de demonstração.</p></div>
+<style>.view-tabs{position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:80;display:flex;background:rgba(10,11,14,.85);backdrop-filter:blur(10px);border:1px solid rgba(200,241,105,.35);border-radius:100px;padding:4px}.view-tabs button{white-space:nowrap;font-size:13px;border:0;background:transparent;color:#d6dbe2;font-weight:800;padding:9px 16px;border-radius:100px;cursor:pointer}.view-tabs button.on{background:#c8f169;color:#0c1206}.owner-panel{position:fixed;inset:110px 0 0;max-width:520px;height:calc(100dvh - 110px);overflow:auto;border-radius:26px 26px 0 0;background:#0d1015;z-index:79;background:rgba(16,20,26,.94);backdrop-filter:blur(14px);color:#f2f4f6;border:1px solid rgba(200,241,105,.4);border-radius:26px;padding:24px;max-width:460px;margin:0 auto;opacity:0;pointer-events:none;transform:translateY(-14px);transition:.35s}.owner-panel.show{opacity:1;pointer-events:auto;transform:none}.owner-panel h3{font-family:Sora;font-size:22px;margin-bottom:6px}.owner-panel p{color:#9aa3ad;font-size:14px;margin-bottom:14px}.op-row{display:flex;justify-content:space-between;padding:13px 2px;border-top:1px solid rgba(255,255,255,.09);font-size:14px}.op-row b{color:#c8f169}.pix-zoom{transition:transform .4s;transform-origin:left center}.pix-zoom.zoomed{transform:scale(1.35)}@media(prefers-reduced-motion:reduce){.owner-panel,.pix-zoom{transition:none}}
+/* correção prévia: pílula numa linha só, em faixa própria abaixo da
+   topbar, sem cobrir "Demonstração" nem o nome do segmento */
+#app{padding-top:56px}
+.view-tabs{top:52px;max-width:calc(100vw - 24px)}
+.view-tabs button{flex:0 0 auto;white-space:nowrap}
+.owner-panel{inset:112px 12px auto}</style>
 <script>(function(){var p=document.getElementById('ownerPanel'),a=document.getElementById('tabCliente'),b=document.getElementById('tabPainel');a.onclick=function(){p.classList.remove('show');a.classList.add('on');b.classList.remove('on')};b.onclick=function(){p.classList.add('show');b.classList.add('on');a.classList.remove('on')};})();</script>
+<div class="pix-screen" id="pixScreen"><button class="pix-close" onclick="document.getElementById('pixScreen').classList.remove('show')">← Voltar</button><h3>Pagamento Pix</h3><p>QR de exemplo — demonstração</p><div class="qr" aria-label="QR de exemplo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pix-valor" id="pixValor">R$ 0,00</div><div class="pix-pago">✓ Pago — caiu direto pra loja</div><small>Sem comissão de marketplace e sem terceiro no meio.</small></div>
+<style>.pix-screen{position:fixed;inset:0;z-index:90;background:#0d1015;color:#f2f4f6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;opacity:0;pointer-events:none;transition:.35s}.pix-screen.show{opacity:1;pointer-events:auto}.pix-close{align-self:flex-start;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:100px;padding:9px 16px;font-weight:700}.qr{width:210px;height:210px;background:#fff;border-radius:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:22px;box-shadow:0 0 70px rgba(200,241,105,.45)}.qr i{background:#0a0b0d;border-radius:6px}.qr i:nth-child(2n){opacity:.25}.qr i:nth-child(5){background:#7ab648}.pix-valor{font-family:Sora;font-size:34px;font-weight:800}.pix-pago{background:rgba(200,241,105,.15);border:1px solid rgba(200,241,105,.5);color:#c8f169;font-weight:800;border-radius:100px;padding:12px 20px}@media(prefers-reduced-motion:reduce){.pix-screen{transition:none}}</style>
+<script>function showPix(){document.getElementById('pixValor').textContent='R$ '+total.toFixed(2).replace('.',',');document.getElementById('pixScreen').classList.add('show')}</script>
 </body></html>

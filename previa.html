@@ -367,7 +367,37 @@ html,body{overflow-x:hidden}
 .bento-card.big{grid-column:span 2;grid-row:span 2}
 .bento-card:nth-child(4){grid-column:span 2}
 @media(max-width:760px){.bento{grid-template-columns:1fr 1fr}.bento-card.big{grid-column:span 2}.bento-card:nth-child(4){grid-column:span 2}}
-.bento{align-items:start}</style>
+.bento{align-items:start}
+
+/* correções prévia: slider antes/depois legível em qualquer posição.
+   Cada lado vira uma coluna ancorada na sua borda (título e itens longe
+   do corte, com fundo próprio), então no meio os dois lados aparecem
+   inteiros e, ao arrastar, o lado revelado continua legível. */
+.ba .bad h3,.ba .bad ul{max-width:calc(50% - 34px)}
+.ba .good h3,.ba .good ul{max-width:calc(50% - 34px);margin-left:auto;text-align:right}
+.ba .compare h3{font-size:17px;line-height:1.35}
+.ba .compare li{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.5}
+.ba .good li{border-color:rgba(200,241,105,.24)}
+@media(max-width:760px){
+ .ba .compare>div{padding:20px 18px}
+ .ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{max-width:calc(50% - 26px)}
+ .ba .compare h3{font-size:14.5px;min-height:60px}
+ .ba .compare li{font-size:12.5px;padding:9px 10px}
+ .ba-handle{width:44px;height:44px}
+ /* bento no celular: uma coluna, altura justa ao conteúdo
+    (tamanhos diferentes seguem no desktop) */
+ .bento{grid-template-columns:1fr}
+ .bento-card,.bento-card.big,.bento-card:nth-child(4){grid-column:auto;grid-row:auto;padding:22px}
+}
+/* correções prévia v2 */
+.hero::before{color:rgba(200,241,105,.13);-webkit-text-stroke:2px rgba(200,241,105,.55);right:auto;left:-1%;top:2%}
+.ba .compare{display:flex;gap:0}
+.ba .bad,.ba .good{position:relative;inset:auto;clip-path:none;flex:0 0 50%;overflow:hidden;min-width:0}
+.ba .bad{border-radius:24px 0 0 24px}.ba .good{border-radius:0 24px 24px 0}
+.ba .bad ul,.ba .good ul,.ba h3{min-width:240px}
+.bento{grid-auto-flow:dense}
+@media(max-width:760px){.bento-card:nth-child(5){grid-column:span 2}}
+</style>
 </head>
 <body>
 
@@ -710,5 +740,5 @@ document.querySelectorAll('section,.model').forEach(el=>{el.classList.add('revea
 var ph=document.querySelector('.hero-phone');if(!ph)return;
 addEventListener('scroll',function(){var y=Math.min(scrollY,700);ph.style.rotate=(y/700*-14)+'deg';var cart=ph.querySelector('.hp-cart'),done=ph.querySelector('.hp-done');if(cart)cart.classList.toggle('on',y>180&&y<=460);if(done)done.classList.toggle('on',y>460);},{passive:true});})();
 </script>
-<script>(function(){var r=document.getElementById('baRange');if(!r)return;var good=document.querySelector('.ba .good'),h=document.getElementById('baHandle');function set(v){good.style.clipPath='inset(0 0 0 '+v+'%)';h.style.left=v+'%'}r.addEventListener('input',function(){set(r.value)});set(50);})();</script></body>
+<script>(function(){var r=document.getElementById('baRange');if(!r)return;var good=document.querySelector('.ba .good'),h=document.getElementById('baHandle');var bad=document.querySelector('.ba .bad');function set(v){bad.style.flexBasis=v+'%';good.style.flexBasis=(100-v)+'%';h.style.left=v+'%'}r.addEventListener('input',function(){set(r.value)});set(50);})();</script></body>
 </html>
