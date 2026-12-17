@@ -282,6 +282,35 @@ html,body{overflow-x:hidden}
 .mobile-menu{background:#0d0f13;border-top:1px solid var(--line)}
 .mobile-menu a{color:#f2f4f6 !important;display:block}
 @media(max-width:820px){.hp-notif{left:8px}.nav-in{gap:10px}.logo{font-size:15px;white-space:nowrap}}
+/* v23.2 preparada: no celular o app do modelo entra na primeira tela */
+.hp-notif{bottom:118px}
+@media(max-width:820px){
+.hero{padding:92px 0 48px}
+.hero-grid{gap:18px}
+.hero-copy{display:contents}
+.hero .eyebrow{order:1;justify-self:start;font-size:10.5px;padding:6px 12px;white-space:nowrap}
+.hero h1{order:2;font-size:40px;margin:0}
+.hero p.lead{order:3;font-size:15px;line-height:1.55}
+.hero-cta{order:4;margin-top:2px;gap:10px}
+.hero-cta .btn{padding:12px 18px}
+.hero-phone{order:5;width:min(320px,100%);margin:4px auto 0;padding:16px 16px 14px}
+.hero-phone img{height:168px;margin:10px 0}
+.hp-notch{margin-bottom:10px}
+.hp-notif{bottom:104px}
+.hero-meta{order:6;margin-top:8px;gap:20px}
+.bottom-bar .btn{white-space:nowrap;font-size:13px;padding:13px 6px}
+}
+
+/* v24 correções */
+.hero-phone{width:min(300px,100%);justify-self:center;transform:none}
+.hero-phone:hover{transform:translateY(-6px)}
+.hp-notif{left:auto;right:-14px;bottom:132px}
+.hero-meta{display:grid;grid-template-columns:repeat(4,auto);gap:26px;justify-content:start}
+.model{border-color:var(--line)}
+.model.sel{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 38px 65px rgba(0,0,0,.55)}
+.seg-tabs button:not(.on){background:transparent;color:var(--mut);border-color:var(--line)}
+@media(min-width:760px){.model{flex-basis:32%}.grid{padding-left:34%;padding-right:34%}}
+@media(max-width:820px){.hero-meta{grid-template-columns:1fr 1fr}.hp-notif{right:8px;bottom:118px}}
 </style>
 </head>
 <body>
@@ -292,7 +321,7 @@ html,body{overflow-x:hidden}
     <a href="#modelos">Portfólio</a><a href="#diferenciais">Soluções</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
   </div>
   <a class="btn nav-cta" href="#montar">Solicitar orçamento</a><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-</div><div class="mobile-menu" id="mobileMenu"><a href="#modelos">Portfólio</a><a href="#diferenciais">Soluções</a><a href="#como">Como funciona</a><a href="#planos">Pacotes</a><a href="#faq">Dúvidas</a><a href="#montar">Solicitar orçamento</a></div></nav>
+</div><div class="mobile-menu" id="mobileMenu"><a href="#modelos">Modelos</a><a href="#diferenciais">Soluções</a><a href="#como">Como funciona</a><a href="#planos">Pacotes</a><a href="#faq">Dúvidas</a><a href="#montar">Solicitar orçamento</a></div></nav>
 
 <header class="hero"><div class="wrap hero-grid"><div class="hero-copy">
   <span class="eyebrow"><i></i> Feito em Manaus · Para empresas de Manaus</span>
@@ -324,7 +353,7 @@ html,body{overflow-x:hidden}
     <h2>Qual é o teu negócio?</h2>
     <p>Cada modelo já nasce com a estrutura do segmento: telas, fluxo de pedido ou agenda, pagamento e painel. <b style="color:var(--txt)">Clica num modelo e testa ele funcionando</b> — depois a gente coloca tua marca e ajusta do teu jeito.</p>
   </div>
-  <div class="seg-tabs" id="segTabs"></div><div class="filters" id="filters"></div>
+  <div class="seg-tabs" id="segTabs"></div>
   <div class="grid" id="grid"></div>
   <div class="model-detail" id="modelDetail"></div>
   <div class="cf-nav"><button class="cf-arrow" id="mPrev" aria-label="Anterior">‹</button><div class="cf-dots" id="mDots"></div><button class="cf-arrow" id="mNext" aria-label="Próximo">›</button></div>
@@ -354,41 +383,32 @@ html,body{overflow-x:hidden}
   </div>
 </div></section>
 <section class="how" id="como"><div class="wrap">
-  <div class="sec-head reveal">
-    <span class="kicker">Como funciona</span>
-    <h2>Do modelo ao app no ar, sem enrolação.</h2>
-  </div>
+  <div class="sec-head reveal"><span class="kicker">Como funciona</span>
+  <h2>Não é promessa.<br>É demonstração.</h2>
+  <p>A gente monta primeiro e te mostra pronto: teu negócio, tua marca, funcionando no celular. Tu testas antes de decidir.</p></div>
   <div class="steps">
-    <div class="step reveal"><div class="num">1</div><h3>Briefing e escolha do modelo</h3><p>Tu testas ao vivo a estrutura do teu segmento e contas como tua operação funciona — antes de gastar um real.</p></div>
-    <div class="step reveal"><div class="num">2</div><h3>Desenvolvimento e ajustes</h3><p>Tua marca, produtos ou serviços, preços e regras. Tu aprovas vendo o app funcionando, não uma promessa.</p></div>
-    <div class="step reveal"><div class="num">3</div><h3>Entrega no ar, domínio próprio</h3><p>App publicado com tua marca e checkout próprio: pedidos e Pix caem direto pra ti, controlados pelo teu painel.</p></div>
-    <div class="step reveal"><div class="num">4</div><h3>Cresce com suporte</h3><p>Atualizações, novos recursos e ajuda de gente daqui, que conhece a realidade do comércio de Manaus.</p></div>
+    <div class="step reveal"><div class="num">1</div><h3>Briefing e escolha do modelo</h3><p>Tu contas como tua operação funciona e escolhes o modelo do teu segmento — ou pedes sob medida.</p></div>
+    <div class="step reveal"><div class="num">2</div><h3>Montamos a tua demonstração</h3><p>Tua marca, teus produtos ou serviços e preços, num app funcionando de verdade.</p></div>
+    <div class="step reveal"><div class="num">3</div><h3>Tu testas no teu celular</h3><p>Link direto, sem instalar nada. Pedido, agenda ou plano — do jeito que teu cliente vai usar.</p></div>
+    <div class="step reveal"><div class="num">4</div><h3>Entrega no ar, domínio próprio</h3><p>Gostou, publicamos com checkout próprio: pedidos e Pix caem direto pra ti, no teu painel.</p></div>
   </div>
 </div></section>
-
-<section id="pronto"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow"><i></i> Nosso jeito de trabalhar</span><h2>Não é promessa.<br>É demonstração.</h2><p>A gente monta primeiro e te mostra pronto: teu negócio, tua marca, funcionando no celular. Tu testas, navegas, fazes um pedido de verdade na demonstração — e só depois decides. Quem vê o próprio app pronto não precisa imaginar nada.</p></div>
-<div class="steps">
-<div class="step reveal"><div class="num">1</div><h3>A gente estuda teu segmento</h3><p>O que teu cliente mais pede, onde tu perdes venda e tempo hoje.</p></div>
-<div class="step reveal"><div class="num">2</div><h3>Montamos a tua versão</h3><p>Modelo pronto com tua marca ou sob medida do zero, com design próprio do teu segmento.</p></div>
-<div class="step reveal"><div class="num">3</div><h3>Tu testas no teu celular</h3><p>Link direto, sem instalar nada. Pedido, agenda ou plano — do jeito que teu cliente vai usar.</p></div>
-<div class="step reveal"><div class="num">4</div><h3>Só então tu decides</h3><p>Gostou, a gente coloca no ar com teus produtos e preços. Não gostou, sem compromisso.</p></div>
-</div></div></section>
 <section id="planos" style="padding-top:0"><div class="wrap">
   <div class="sec-head reveal">
     <span class="kicker">Pacotes fechados</span>
     <h2>Começa simples. Cresce quando vender.</h2>
-    <p>Pacote fechado, sem surpresa: tu sabes o que entra, o prazo e o investimento antes de começar.</p>
+    <p>Pacote fechado, sem surpresa: antes de começar, tu recebes por escrito o que entra, o prazo e o investimento.</p>
   </div>
   <div class="plans">
     <div class="plan reveal"><h3>Essencial</h3><p>Pra sair do papel e começar a receber pedido pelo teu próprio canal.</p>
       <ul><li>Modelo do teu segmento</li><li>Tua marca, cores e logo</li><li>Catálogo ou cardápio</li><li>Pedido direto no teu WhatsApp</li><li>Painel de controle</li></ul>
-      <div class="price">Sob proposta <span>· implantação + mensalidade</span></div><a class="btn btn-ghost plan-btn" href="#montar">Quero o Essencial</a></div>
+      <div class="price">Sob proposta <span>· implantação + mensalidade</span></div><a class="btn btn-ghost plan-btn" href="#montar" data-pacote="Essencial">Quero o Essencial</a></div>
     <div class="plan hot reveal"><h3>Profissional</h3><p>Pra quem quer vender de verdade, com pagamento e entrega organizados.</p>
       <ul><li>Tudo do Essencial</li><li>Pagamento via Pix no app</li><li>Entrega, retirada ou agenda</li><li>Cupons e promoções</li><li>Relatórios de venda</li></ul>
-      <div class="price">Sob proposta <span>· implantação + mensalidade</span></div><a class="btn plan-btn" href="#montar">Quero o Profissional</a></div>
+      <div class="price">Sob proposta <span>· implantação + mensalidade</span></div><a class="btn plan-btn" href="#montar" data-pacote="Profissional">Quero o Profissional</a></div>
     <div class="plan reveal"><h3>Sob medida</h3><p>Pra operação com regra própria: atacado, assinatura, várias lojas e mais.</p>
       <ul><li>Tudo do Profissional</li><li>Recursos exclusivos do teu negócio</li><li>Integrações e automações</li><li>Prioridade no suporte</li><li>Evolução contínua do app</li></ul>
-      <div class="price">Sob proposta <span>· projeto fechado</span></div><a class="btn btn-ghost plan-btn" href="#montar">Falar do meu projeto</a></div>
+      <div class="price">Sob proposta <span>· projeto fechado</span></div><a class="btn btn-ghost plan-btn" href="#montar" data-pacote="Sob medida">Falar do meu projeto</a></div>
   </div>
 </div></section>
 
@@ -402,12 +422,8 @@ html,body{overflow-x:hidden}
     <div class="panel reveal">
       <h3>Teu projeto</h3>
       <p class="sub">Sem compromisso. É só pra gente entender teu negócio.</p>
-      <div class="paths">
-        <button type="button" class="path on" data-tipo="Modelo pronto"><span class="tag">Mais rápido</span><b>Modelo pronto</b><span>Escolhe um dos exemplos da vitrine, a gente coloca tua marca, teus produtos e preços. No ar em menos tempo e com investimento menor.</span></button>
-        <button type="button" class="path" data-tipo="Sob medida"><span class="tag">Do teu jeito</span><b>Sob medida</b><span>Não achou teu segmento ou tens uma regra própria? A gente desenha o app do zero, do jeito que tua operação funciona.</span></button>
-      </div>
+            <div class="field"><label>1 · Qual é o teu negócio?</label><select id="f-modelo"></select></div>
       <div class="field"><label>2 · Nome da empresa</label><input id="f-empresa" placeholder="Ex.: Mercado do Bairro"></div>
-      <div class="field"><label>1 · Qual é o teu negócio?</label><select id="f-modelo"></select></div>
       <details class="opt"><summary>+ Quero detalhar recursos e minha ideia (opcional)</summary><div class="field"><label>O que teu app precisa ter? <span style="text-transform:none;letter-spacing:0;color:var(--mut);font-weight:400">(só o que faz sentido pro teu segmento)</span></label><div class="feats" id="feats"></div></div>
       <div class="field"><label>Descreve como tu queres</label><textarea id="f-ideia" rows="3" placeholder="Conta tua ideia do teu jeito: o que teu cliente mais pede, o que hoje te dá trabalho, como tu imaginas o app…"></textarea></div>
       </details><div class="field"><label>3 · Teu WhatsApp</label><input id="f-zap" placeholder="(92) 9 0000-0000" inputmode="tel"></div>
@@ -417,7 +433,7 @@ html,body{overflow-x:hidden}
       <p class="sub">É isso que chega pra nossa equipe.</p>
       <div class="line"><span>Caminho</span><b id="s-tipo">Modelo pronto</b></div><div class="line"><span>Empresa</span><b id="s-empresa">—</b></div>
       <div class="line"><span>Modelo</span><b id="s-modelo">—</b></div>
-      <div class="line"><span>Recursos</span><b id="s-feats">Nenhum ainda</b></div>
+      <div class="line"><span>Pacote</span><b id="s-pacote">—</b></div><div class="line"><span>Recursos</span><b id="s-feats">Nenhum ainda</b></div>
       <div class="line"><span>Tua ideia</span><b id="s-ideia">—</b></div>
       <div class="line"><span>Próximo passo</span><b>Proposta com prazo e valor</b></div>
       <button class="btn" id="send">Pedir minha proposta →</button>
@@ -432,6 +448,7 @@ html,body{overflow-x:hidden}
   <details><summary>Preciso entender de tecnologia?</summary><p>Não. Tu cuidas do teu negócio; a gente monta, publica e te ensina a usar o painel. Se travar em alguma coisa, o suporte é daqui de Manaus.</p></details>
   <details><summary>O app fica com a minha marca mesmo?</summary><p>Fica. Nome, logo, cores e produtos são da tua empresa. Teu cliente baixa e usa o app da tua loja, não um app genérico nosso.</p></details>
   <details><summary>E se meu segmento não estiver nos modelos?</summary><p>A gente adapta o modelo mais próximo ou monta sob medida. Os 6 modelos são o ponto de partida, não o limite.</p></details>
+  <details><summary>Meu cliente precisa baixar o app na loja?</summary><p>Não precisa. O app abre pelo link, direto no celular do cliente, sem baixar nada da loja de aplicativos.</p></details>
   <details><summary>Quanto custa?</summary><p>Depende do modelo e dos recursos. Por isso a proposta é fechada depois do resumo aqui de cima: tu recebes prazo e valor antes de decidir, sem surpresa depois.</p></details>
 </div></section>
 
@@ -506,8 +523,7 @@ const mq=document.getElementById('mq');
 const words=["Hamburgueria","Barbearia","Estética","Massagem","Salão de Beleza","Loja","Academia","Delivery","Unhas","Pizzaria","Lanchonete","Boutique"];
 mq.innerHTML=(words.concat(words)).map(w=>`<span>${w}</span>`).join('');
 
-const filters=document.getElementById('filters'), grid=document.getElementById('grid');
-filters.innerHTML=CATS.map(([k,l],i)=>`<button class="chip${i==0?' on':''}" data-c="${k}">${l}</button>`).join('');
+const grid=document.getElementById('grid');
 function renderModels(cat){
   grid.innerHTML=MODELS.filter(m=>cat=='todos'||m.c==cat).map(m=>`
   <button class="model${m.n==selModel?' sel':''}" data-n="${m.n}">
@@ -554,12 +570,12 @@ function setupModelFlow(SLUGS){
    c.style.zIndex=String(100-Math.round(Math.abs(cl)*10));
    if(Math.abs(dist)<bd){bd=Math.abs(dist);best=i}});
   dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===best));
-  document.querySelectorAll('#segTabs button').forEach((b,i)=>b.classList.toggle('on',i===best));
+  document.querySelectorAll('#segTabs button').forEach((b,i)=>b.classList.toggle('on',i===best));cards.forEach((c,i)=>c.classList.toggle('sel',i===best));
   grid.dataset.idx=best;
   const m=MODELS.find(x=>x.n===cards[best].dataset.n);
   if(m&&det.dataset.n!==m.n){det.dataset.n=m.n;selModel=m.n;
    const selEl=document.getElementById('f-modelo');if(selEl)selEl.value=m.n;
-   det.innerHTML=`<span class="badge ready">★ Mais procurado</span><h3>${m.n}</h3><p>${m.d}</p><div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="demo.html?m=${SLUGS[m.n]}">Testar ao vivo →</a> <a class="btn btn-ghost" href="#montar">Quero um igual</a>`;
+   det.innerHTML=`${m.n==='Restaurante & Delivery'?'<span class="badge ready">★ Mais procurado</span>':''}<h3>${m.n}</h3><p>${m.d}</p><div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="demo.html?m=${SLUGS[m.n]}">Testar ao vivo →</a> <a class="btn btn-ghost" href="#montar">Quero um igual</a>`;
    try{renderFeats();sync();}catch(e){}}
  }
  grid.onscroll=()=>requestAnimationFrame(paint);
@@ -568,15 +584,11 @@ function setupModelFlow(SLUGS){
 
 document.getElementById('menuBtn').onclick=()=>document.getElementById('mobileMenu').classList.toggle('open');
 document.querySelectorAll('#mobileMenu a').forEach(a=>a.onclick=()=>document.getElementById('mobileMenu').classList.remove('open'));
-filters.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
-  filters.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
-  ch.classList.add('on'); renderModels(ch.dataset.c);
-});
 renderModels('todos');
 
 const sel=document.getElementById('f-modelo');
-sel.innerHTML=MODELS.map(m=>`<option>${m.n}</option>`).join('');
-sel.onchange=()=>{selModel=sel.value;renderModels(document.querySelector('.chip.on').dataset.c);renderFeats();sync();};
+sel.innerHTML=MODELS.map(m=>`<option>${m.n}</option>`).join('')+'<option>Outro / quero sob medida</option>';
+sel.onchange=()=>{selModel=sel.value;selTipo=sel.value.startsWith('Outro')?'Sob medida':'Modelo pronto';if(MODELS.some(m=>m.n===selModel))renderModels('todos');renderFeats();sync();};
 const _pm=new URLSearchParams(location.search).get('modelo');
 if(_pm&&MODELS.some(m=>m.n===_pm)){selModel=_pm;sel.value=_pm;renderModels('todos');}
 
@@ -591,8 +603,8 @@ function renderFeats(){
   });
 }
 renderFeats();
-document.querySelectorAll('.path').forEach(b=>b.onclick=()=>{selTipo=b.dataset.tipo;document.querySelectorAll('.path').forEach(x=>x.classList.toggle('on',x===b));sync();});
-if(new URLSearchParams(location.search).get('tipo')==='sob-medida'){document.querySelector('[data-tipo="Sob medida"]').click();}
+if(new URLSearchParams(location.search).get('tipo')==='sob-medida'){sel.value='Outro / quero sob medida';sel.onchange();}
+document.querySelectorAll('[data-pacote]').forEach(a=>a.onclick=()=>{document.getElementById('s-pacote').textContent=a.dataset.pacote;});
 document.getElementById('f-empresa').oninput=sync;
 document.getElementById('f-ideia').oninput=sync;
 function sync(){
