@@ -429,7 +429,22 @@ html,body{overflow-x:hidden}
 .bento-card{height:100%}
 .hero-giant{top:96px;font-size:clamp(120px,20vw,300px);opacity:.85}
 @media(max-width:760px){.hero-giant{top:84px;font-size:150px}}
-.hero-giant{left:auto;right:1%;top:110px;font-size:clamp(110px,16vw,240px)}@media(max-width:760px){.hero-giant{right:0;top:auto;bottom:6%;font-size:120px}}@media(max-width:760px){.hero-giant{top:150px;bottom:auto;right:2%;font-size:96px;color:rgba(200,241,105,.20)}}@media(max-width:760px){.hero-giant{top:452px;right:4%;font-size:72px;color:rgba(200,241,105,.22)}}@media(max-width:760px){.hero-giant{position:static;order:5;text-align:center;font-size:64px;line-height:1;margin:2px 0 -6px}.hero-phone{order:6}.hero-meta{order:7}}@media(max-width:760px){.hero-giant{width:100%;max-width:100%;justify-self:center;overflow:hidden;font-size:54px;letter-spacing:.08em;text-align:center}}@media(min-width:761px){.hero-giant{top:-24px;right:1%;z-index:3;font-size:clamp(110px,16vw,240px)}}</style>
+.hero-giant{left:auto;right:1%;top:110px;font-size:clamp(110px,16vw,240px)}@media(max-width:760px){.hero-giant{right:0;top:auto;bottom:6%;font-size:120px}}@media(max-width:760px){.hero-giant{top:150px;bottom:auto;right:2%;font-size:96px;color:rgba(200,241,105,.20)}}@media(max-width:760px){.hero-giant{top:452px;right:4%;font-size:72px;color:rgba(200,241,105,.22)}}@media(max-width:760px){.hero-giant{position:static;order:5;text-align:center;font-size:64px;line-height:1;margin:2px 0 -6px}.hero-phone{order:6}.hero-meta{order:7}}@media(max-width:760px){.hero-giant{width:100%;max-width:100%;justify-self:center;overflow:hidden;font-size:54px;letter-spacing:.08em;text-align:center}}@media(min-width:761px){.hero-giant{top:-24px;right:1%;z-index:3;font-size:clamp(110px,16vw,240px)}}
+.mensalidade{margin:10px 0 16px;font-size:13px;color:var(--mut)}
+.mensalidade summary{cursor:pointer;color:var(--lime);font-weight:600}
+.mensalidade ul{margin:10px 0;padding-left:18px;display:grid;gap:6px}
+.mensalidade p{margin:8px 0 0}
+.prateleira{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 30px}
+.prateleira h3{margin:0 0 14px}
+.prateleira ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;color:var(--mut)}
+.prateleira b{color:var(--txt)}
+/* modo leve: celular fraco / menos movimento */
+html.lite nav,html.lite .bottom-bar,html.lite .hero-phone,html.lite .model,html.lite .seg-tabs button,html.lite .bento-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite .hero::before,html.lite .hero::after{filter:none!important;animation:none!important;opacity:.25}
+html.lite .hero-phone,html.lite .show-phone{box-shadow:0 18px 36px rgba(0,0,0,.5)!important}
+html.lite .paused,html.lite .paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){nav,.bottom-bar,.hero-phone,.model,.seg-tabs button,.bento-card{backdrop-filter:none!important}.hero::before,.hero::after{filter:none!important}}
+</style>
 </head>
 <body>
 
@@ -520,16 +535,18 @@ html,body{overflow-x:hidden}
     <p>Pacote fechado, sem surpresa: antes de começar, tu recebes por escrito o que entra, o prazo e o investimento.</p>
   </div>
   <div class="plans">
-    <div class="plan reveal"><h3>Essencial</h3><p>Pra sair do papel e começar a receber pedido pelo teu próprio canal.</p>
-      <ul><li>Modelo do teu segmento</li><li>Tua marca, cores e logo</li><li>Catálogo ou cardápio</li><li>Pedido direto no teu WhatsApp</li><li>Painel de controle</li></ul>
-      <div class="price">Sob proposta <span>· implantação + mensalidade</span></div><a class="btn btn-ghost plan-btn" href="#montar" data-pacote="Essencial">Quero o Essencial</a></div>
-    <div class="plan hot reveal"><h3>Profissional</h3><p>Pra quem quer vender de verdade, com pagamento e entrega organizados.</p>
-      <ul><li>Tudo do Essencial</li><li>Pagamento via Pix no app</li><li>Entrega, retirada ou agenda</li><li>Cupons e promoções</li><li>Relatórios de venda</li></ul>
-      <div class="price">Sob proposta <span>· implantação + mensalidade</span></div><a class="btn plan-btn" href="#montar" data-pacote="Profissional">Quero o Profissional</a></div>
+    <div class="plan reveal"><h3>Essencial</h3><p>Pra quem já vende pelo WhatsApp e quer uma vitrine organizada</p>
+      <ul><li>Modelo do teu segmento</li><li>Tua marca, cores e logo</li><li>Catálogo ou cardápio</li><li>Pedido direto no teu WhatsApp</li><li>Painel de controle</li><li>Sem limite de pedidos</li></ul>
+      <div class="price">R$ 497 <span>de implantação + R$ 119/mês</span></div><details class="mensalidade"><summary>O que a mensalidade cobre</summary><ul><li>App no ar com hospedagem e domínio próprio</li><li>Atualizações e correções sem custo extra</li><li>Suporte pelo WhatsApp em horário comercial, com gente de Manaus</li><li>Ajustes simples sem limite (preço, foto, item, horário), feitos pela nossa equipe, é só pedir no WhatsApp</li><li>Painel pra tu mudares preço, produto e foto quando quiseres</li></ul><p>Implantação inclui montagem com tua marca, cadastro inicial e configuração do domínio.</p></details><a class="btn btn-ghost plan-btn" href="#montar" data-pacote="Essencial">Quero o Essencial</a></div>
+    <div class="plan hot reveal"><h3>Profissional</h3><p>Pra delivery de verdade ou agenda com horário livre e Pix</p>
+      <ul><li>Tudo do Essencial</li><li>Pagamento via Pix no app</li><li>Entrega, retirada ou agenda</li><li>Cupons e promoções</li><li>Relatórios de venda</li><li>Sem limite de pedidos</li></ul>
+      <div class="price">R$ 897 <span>de implantação + R$ 199/mês</span></div><details class="mensalidade"><summary>O que a mensalidade cobre</summary><ul><li>App no ar com hospedagem e domínio próprio</li><li>Atualizações e correções sem custo extra</li><li>Suporte pelo WhatsApp em horário comercial, com gente de Manaus</li><li>Ajustes simples sem limite (preço, foto, item, horário), feitos pela nossa equipe, é só pedir no WhatsApp</li><li>Painel pra tu mudares preço, produto e foto quando quiseres</li></ul><p>Implantação inclui montagem com tua marca, cadastro inicial e configuração do domínio.</p></details><a class="btn plan-btn" href="#montar" data-pacote="Profissional">Quero o Profissional</a></div>
     <div class="plan reveal"><h3>Sob medida</h3><p>Pra operação com regra própria: atacado, assinatura, várias lojas e mais.</p>
       <ul><li>Tudo do Profissional</li><li>Recursos exclusivos do teu negócio</li><li>Integrações e automações</li><li>Prioridade no suporte</li><li>Evolução contínua do app</li></ul>
       <div class="price">Sob proposta <span>· projeto fechado</span></div><a class="btn btn-ghost plan-btn" href="#montar" data-pacote="Sob medida">Falar do meu projeto</a></div>
   </div>
+</div>
+  <div class="prateleira reveal"><h3>Por que não um sistema de prateleira?</h3><ul><li><b>Sem limite de pedidos:</b> paga o mesmo vendendo 100 ou 1.000.</li><li><b>A gente monta e ajusta pra ti:</b> tu não cadastras nada.</li><li><b>App com a tua marca:</b> teu cliente vê teu negócio, não um sistema genérico.</li><li><b>Suporte de gente de Manaus.</b></li></ul></div>
 </div></section>
 
 <section id="montar"><div class="wrap">
@@ -570,7 +587,7 @@ html,body{overflow-x:hidden}
   <details><summary>O app fica com a minha marca mesmo?</summary><p>Fica. Nome, logo, cores e produtos são da tua empresa. Teu cliente baixa e usa o app da tua loja, não um app genérico nosso.</p></details>
   <details><summary>E se meu segmento não estiver nos modelos?</summary><p>A gente adapta o modelo mais próximo ou monta sob medida. Os 6 modelos são o ponto de partida, não o limite.</p></details>
   <details><summary>Meu cliente precisa baixar o app na loja?</summary><p>Não precisa. O app abre pelo link, direto no celular do cliente, sem baixar nada da loja de aplicativos.</p></details>
-  <details><summary>Quanto custa?</summary><p>Depende do modelo e dos recursos. Por isso a proposta é fechada depois do resumo aqui de cima: tu recebes prazo e valor antes de decidir, sem surpresa depois.</p></details>
+  <details><summary>Quanto custa?</summary><p>Essencial: R$ 497 de implantação + R$ 119 por mês. Profissional: R$ 897 de implantação + R$ 199 por mês. Os dois sem limite de pedidos e sem comissão por venda. Sob medida vai por proposta.</p></details>
 </div></section>
 
 <div class="cta-final"><div class="wrap">
@@ -653,7 +670,7 @@ function renderModels(cat){
         <div class="app-name">${m.app}</div><div class="app-sub">${m.sub}</div>
         <div class="mini-rate">★★★★★ 4,9 · Aberto agora</div>
         <div class="mini-search">🔍 Buscar…</div>
-        <div class="mini-banner" style="background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.55)),url(https://images.unsplash.com/${MINIIMG[m.n]}?auto=format&fit=crop&w=600&q=70) center/cover;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end"><b>${(MINI2[m.n]||[])[0]||''}</b><span>${(MINI2[m.n]||[])[1]||''}</span><i>${(MINI2[m.n]||[])[2]||''}</i></div>
+        <div class="mini-banner" style="background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.55)),url(https://images.unsplash.com/${MINIIMG[m.n]}?auto=format&fit=crop&w=480&q=70) center/cover;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end"><b>${(MINI2[m.n]||[])[0]||''}</b><span>${(MINI2[m.n]||[])[1]||''}</span><i>${(MINI2[m.n]||[])[2]||''}</i></div>
         <div class="mini-chips">${((MINI2[m.n]||[])[4]||[]).map((c,i)=>`<span class="${i==0?'on':''}">${c}</span>`).join('')}</div>
         <div class="mini-grid">${(MINI[m.n]||[]).slice(0,2).map(r=>`<div class="mini-card"><div class="th" style="background:rgba(255,255,255,.09)">${r[0]}</div><b>${r[1]}</b><em>${r[2]}</em><span class="plus">+</span></div>`).join('')}</div>
         <div class="mini-nav"><span>🏠</span><span>🔍</span><span>🧺</span><span>👤</span></div>
@@ -763,14 +780,14 @@ document.querySelectorAll('section,.model').forEach(el=>{el.classList.add('revea
  bind();new MutationObserver(bind).observe(document.getElementById('grid'),{childList:true});
  // Parallax leve do hero ao rolar
  const hero=document.querySelector('.hero h1');
- addEventListener('scroll',()=>{const y=scrollY;if(y<700&&hero)hero.style.translate=`0 ${y*0.08}px`;},{passive:true});
+ let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY;if(y<700&&hero)hero.style.translate=`0 ${y*0.08}px`;});},{passive:true});
 })();
 </script>
 <script>
 // teste: celular do topo gira conforme scroll (respeita reduzir movimento)
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var ph=document.querySelector('.hero-phone');if(!ph)return;
-addEventListener('scroll',function(){var y=Math.min(scrollY,700);ph.style.rotate=(y/700*-14)+'deg';var cart=ph.querySelector('.hp-cart'),done=ph.querySelector('.hp-done');if(cart)cart.classList.toggle('on',y>180&&y<=460);if(done)done.classList.toggle('on',y>460);},{passive:true});})();
+var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var y=Math.min(scrollY,700);ph.style.rotate=(y/700*-14)+'deg';var cart=ph.querySelector('.hp-cart'),done=ph.querySelector('.hp-done');if(cart)cart.classList.toggle('on',y>180&&y<=460);if(done)done.classList.toggle('on',y>460);});},{passive:true});})();
 </script>
-<script>(function(){var r=document.getElementById('baRange');if(!r)return;var good=document.querySelector('.ba .good'),h=document.getElementById('baHandle');var bad=document.querySelector('.ba .bad');function set(v){bad.style.flexBasis=v+'%';good.style.flexBasis=(100-v)+'%';h.style.left=v+'%'}r.addEventListener('input',function(){set(r.value)});set(50);})();</script></body>
+<script>(function(){var r=document.getElementById('baRange');if(!r)return;var good=document.querySelector('.ba .good'),h=document.getElementById('baHandle');var bad=document.querySelector('.ba .bad');function set(v){bad.style.flexBasis=v+'%';good.style.flexBasis=(100-v)+'%';h.style.left=v+'%'}r.addEventListener('input',function(){set(r.value)});set(50);})();</script><script>(function(){var weak=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||matchMedia('(prefers-reduced-motion: reduce)').matches;if(!weak)return;document.documentElement.classList.add('lite');var els=document.querySelectorAll('.hero,.marquee,.hero-phone,.show-phone,.btn');var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting)})},{rootMargin:'80px'});els.forEach(function(el){io.observe(el)});})();</script></body>
 </html>
