@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Aqui Manaus — Teu app nasce aqui</title>
+<meta name="description" content="Escolhe o modelo do teu negócio e a gente constrói o app da tua empresa: loja, delivery, assinatura, agendamento e muito mais. Feito em Manaus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d; --bg2:#101216; --card:#14171d; --line:rgba(255,255,255,.09);
+  --txt:#f4f5f2; --mut:#9aa1ab; --lime:#c8f169; --lime-d:#9fd63a;
+  --r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Sora',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+::selection{background:var(--lime);color:#0a0b0d}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,11,13,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--lime);display:grid;place-items:center;color:#0a0b0d;font-size:17px;font-weight:800}
+.logo span{color:var(--lime)}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--mut);font-weight:500}
+.nav-links a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#0a0b0d;font-weight:600;font-size:14px;padding:12px 22px;border-radius:100px;border:0;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.btn:hover{background:#d8ff85;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* hero */
+.hero{padding:158px 0 70px;position:relative}
+.hero::before{content:"";position:absolute;top:-260px;left:50%;transform:translateX(-50%);width:900px;height:560px;background:radial-gradient(closest-side,rgba(200,241,105,.16),transparent);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:100px;padding:7px 15px;font-size:12.5px;color:var(--mut);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);display:block}
+.hero h1{font-size:clamp(44px,7.4vw,86px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:26px 0 22px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--mut);line-height:1.65;max-width:620px}
+.hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:34px;margin-top:52px;flex-wrap:wrap}
+.hero-meta div b{font-family:'Sora';font-size:22px;display:block}
+.hero-meta div span{font-size:13px;color:var(--mut)}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-block;animation:mq 30s linear infinite}
+.marquee span{font-family:'Sora';font-weight:600;font-size:15px;color:var(--mut);margin:0 22px}
+.marquee span::after{content:"✦";color:var(--lime);margin-left:44px;font-size:11px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head .kicker{color:var(--lime);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.03em;line-height:1.08;margin:14px 0 14px}
+.sec-head p{color:var(--mut);line-height:1.65;font-size:16.5px}
+
+/* filters + models */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--mut);padding:10px 19px;border-radius:100px;font-size:14px;font-weight:500;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.chip:hover{color:var(--txt)}
+.chip.on{background:var(--lime);color:#0a0b0d;border-color:var(--lime);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.model{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:.25s;text-align:left;color:var(--txt);font-family:'Inter',sans-serif;padding:0;width:100%}
+.model:hover{transform:translateY(-4px);border-color:rgba(200,241,105,.45)}
+.model.sel{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.phone-zone{height:212px;display:grid;place-items:end center;padding-top:26px;overflow:hidden;position:relative}
+.phone{width:128px;height:196px;background:#0d0f12;border:1px solid rgba(255,255,255,.16);border-radius:22px 22px 0 0;padding:12px 10px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.phone .notch{width:38px;height:5px;border-radius:4px;background:rgba(255,255,255,.22);margin:0 auto 12px}
+.phone .app-name{font-family:'Sora';font-weight:700;font-size:11.5px;margin-bottom:3px}
+.phone .app-sub{font-size:9px;color:var(--mut);margin-bottom:11px}
+.phone .bar{height:22px;border-radius:7px;background:rgba(255,255,255,.08);margin-bottom:8px}
+.phone .row{display:flex;gap:7px;margin-bottom:8px}
+.phone .tile{flex:1;height:44px;border-radius:9px;background:rgba(255,255,255,.07);position:relative}
+.phone .tile::after{content:"+";position:absolute;right:5px;bottom:3px;width:15px;height:15px;border-radius:50%;background:var(--lime);color:#0a0b0d;font-size:11px;font-weight:700;display:grid;place-items:center}
+.phone .cta{height:26px;border-radius:8px;background:var(--lime);color:#0a0b0d;font-size:9.5px;font-weight:700;display:grid;place-items:center;margin-top:4px}
+.model-body{padding:20px 20px 22px}
+.model-body h3{font-size:17.5px;letter-spacing:-.01em;margin-bottom:6px}
+.model-body p{font-size:13.5px;color:var(--mut);line-height:1.55}
+.model-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.model-tags span{font-size:11px;color:var(--mut);border:1px solid var(--line);padding:4px 10px;border-radius:100px}
+.model-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;font-weight:600}
+.model-foot .go{color:var(--lime)}
+.badge{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:100px}
+.badge.ready{background:rgba(200,241,105,.14);color:var(--lime)}
+.badge.order{background:rgba(255,255,255,.07);color:var(--mut)}
+
+/* how */
+.how{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px}
+.step .num{font-family:'Sora';font-size:13px;font-weight:700;color:#0a0b0d;background:var(--lime);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px}
+.step h3{font-size:18px;margin-bottom:9px}
+.step p{color:var(--mut);font-size:14.5px;line-height:1.65}
+
+/* builder */
+.builder{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+@media(max-width:880px){.builder{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px}
+.panel h3{font-size:20px;margin-bottom:6px}
+.panel .sub{color:var(--mut);font-size:14px;margin-bottom:24px;line-height:1.55}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
+.field input,.field select{width:100%;background:#0d0f12;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:14px 16px;font-size:15px;font-family:'Inter',sans-serif;outline:none}
+.field input:focus,.field select:focus{border-color:var(--lime)}
+.feats{display:flex;gap:8px;flex-wrap:wrap}
+.feat{border:1px solid var(--line);background:transparent;color:var(--mut);padding:9px 15px;border-radius:100px;font-size:13.5px;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
+.feat.on{background:rgba(200,241,105,.14);color:var(--lime);border-color:rgba(200,241,105,.5);font-weight:600}
+.summary{background:linear-gradient(160deg,#171b12,#101216 55%);border:1px solid rgba(200,241,105,.3)}
+.summary .line{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.summary .line span{color:var(--mut)}
+.summary .line b{text-align:right;font-weight:600}
+.summary .btn{width:100%;justify-content:center;margin-top:24px;padding:16px;font-size:15px}
+.summary small{display:block;text-align:center;color:var(--mut);margin-top:13px;font-size:12.5px;line-height:1.5}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 30px}
+.plan.hot{border-color:var(--lime);position:relative}
+.plan.hot::before{content:"MAIS PEDIDO";position:absolute;top:-11px;left:28px;background:var(--lime);color:#0a0b0d;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:100px}
+.plan h3{font-size:19px;margin-bottom:8px}
+.plan>p{color:var(--mut);font-size:14px;line-height:1.6;margin-bottom:22px}
+.plan ul{list-style:none}
+.plan li{font-size:14.5px;padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--lime);font-weight:700}
+.plan .price{font-family:'Sora';font-size:15px;font-weight:700;margin-top:22px}
+.plan .price span{color:var(--mut);font-weight:400;font-size:13px}
+
+/* faq + footer */
+.faq details{border-top:1px solid var(--line);padding:22px 0}
+.faq summary{font-family:'Sora';font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--lime);font-size:22px}
+.faq p{color:var(--mut);line-height:1.7;margin-top:13px;max-width:760px;font-size:15px}
+.cta-final{text-align:center;padding:110px 0;position:relative}
+.cta-final::before{content:"";position:absolute;bottom:-200px;left:50%;transform:translateX(-50%);width:820px;height:460px;background:radial-gradient(closest-side,rgba(200,241,105,.15),transparent);pointer-events:none}
+.cta-final h2{font-size:clamp(36px,6vw,64px);letter-spacing:-.03em;line-height:1.05;margin-bottom:18px}
+.cta-final h2 em{font-style:normal;color:var(--lime)}
+.cta-final p{color:var(--mut);margin-bottom:34px;font-size:16.5px}
+footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-size:13.5px}
+.foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><span class="logo-mark">A</span>App&nbsp;Aqui<span>&nbsp;Manaus</span></a>
+  <div class="nav-links">
+    <a href="#modelos">Modelos</a><a href="#como">Como funciona</a><a href="#montar">Montar o meu</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
+  </div>
+  <a class="btn" href="#montar">Quero meu app</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><i></i> Feito em Manaus · Para empresas de Manaus</span>
+  <h1>Teu negócio merece um app. <em>Ele nasce aqui.</em></h1>
+  <p class="lead">Escolhe o modelo do teu segmento, coloca tua marca e começa a vender, agendar e fidelizar pelo celular do cliente — sem depender só de marketplace e sem projeto infinito de agência.</p>
+  <div class="hero-cta">
+    <a class="btn" href="#modelos">Ver os modelos ↓</a>
+    <a class="btn btn-ghost" href="#como">Como funciona</a>
+  </div>
+  <div class="hero-meta">
+    <div><b>12</b><span>modelos por segmento</span></div>
+    <div><b>Pix</b><span>pagamento dentro do app</span></div>
+    <div><b>Tua marca</b><span>nome, cores e logo teus</span></div>
+    <div><b>Painel</b><span>tu controlas tudo</span></div>
+  </div>
+</div></header>
+
+<div class="marquee"><div class="marquee-track" id="mq"></div></div>
+
+<section id="modelos"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Vitrine de modelos</span>
+    <h2>Qual é o teu negócio?</h2>
+    <p>Cada modelo já nasce com a estrutura do segmento: telas, fluxo de pedido ou agenda, pagamento e painel. Tu escolhes, a gente coloca tua marca e ajusta do teu jeito.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="how" id="como"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Como funciona</span>
+    <h2>Do modelo ao app no ar, sem enrolação.</h2>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="num">1</div><h3>Escolhe o modelo</h3><p>Mercado, loja, delivery, assinatura, agenda… Tu vês a estrutura pronta do teu segmento antes de gastar um real.</p></div>
+    <div class="step reveal"><div class="num">2</div><h3>Coloca tua marca</h3><p>Nome, logo, cores, produtos ou serviços e preços. O app fica com a cara da tua empresa, não com a nossa.</p></div>
+    <div class="step reveal"><div class="num">3</div><h3>Recebe e controla</h3><p>Pedidos, pagamentos via Pix e clientes chegam no teu painel. Tu acompanhas tudo pelo celular.</p></div>
+    <div class="step reveal"><div class="num">4</div><h3>Cresce com suporte</h3><p>Atualizações, novos recursos e ajuda de gente daqui, que conhece a realidade do comércio de Manaus.</p></div>
+  </div>
+</div></section>
+
+<section id="montar"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Monte o teu</span>
+    <h2>Desenha teu app em 1 minuto.</h2>
+    <p>Responde o básico e a gente volta com proposta fechada: prazo, investimento e o que entra em cada etapa.</p>
+  </div>
+  <div class="builder">
+    <div class="panel reveal">
+      <h3>Teu projeto</h3>
+      <p class="sub">Sem compromisso. É só pra gente entender teu negócio.</p>
+      <div class="field"><label>Nome da empresa</label><input id="f-empresa" placeholder="Ex.: Mercado do Bairro"></div>
+      <div class="field"><label>Modelo escolhido</label><select id="f-modelo"></select></div>
+      <div class="field"><label>O que teu app precisa ter?</label><div class="feats" id="feats"></div></div>
+      <div class="field"><label>Teu WhatsApp</label><input id="f-zap" placeholder="(92) 9 0000-0000" inputmode="tel"></div>
+    </div>
+    <div class="panel summary reveal">
+      <h3>Resumo do pedido</h3>
+      <p class="sub">É isso que chega pra nossa equipe.</p>
+      <div class="line"><span>Empresa</span><b id="s-empresa">—</b></div>
+      <div class="line"><span>Modelo</span><b id="s-modelo">—</b></div>
+      <div class="line"><span>Recursos</span><b id="s-feats">Nenhum ainda</b></div>
+      <div class="line"><span>Próximo passo</span><b>Proposta com prazo e valor</b></div>
+      <button class="btn" id="send">Pedir minha proposta →</button>
+      <small>Resposta em horário comercial. Teus dados servem só pra montar a proposta.</small>
+    </div>
+  </div>
+</div></section>
+
+<section id="planos" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Planos</span>
+    <h2>Começa simples. Cresce quando vender.</h2>
+  </div>
+  <div class="plans">
+    <div class="plan reveal"><h3>Essencial</h3><p>Pra sair do papel e começar a receber pedido pelo teu próprio canal.</p>
+      <ul><li>Modelo do teu segmento</li><li>Tua marca, cores e logo</li><li>Catálogo ou cardápio</li><li>Pedido direto no teu WhatsApp</li><li>Painel de controle</li></ul>
+      <div class="price">Sob proposta <span>· implantação + mensalidade</span></div></div>
+    <div class="plan hot reveal"><h3>Profissional</h3><p>Pra quem quer vender de verdade, com pagamento e entrega organizados.</p>
+      <ul><li>Tudo do Essencial</li><li>Pagamento via Pix no app</li><li>Entrega, retirada ou agenda</li><li>Cupons e promoções</li><li>Relatórios de venda</li></ul>
+      <div class="price">Sob proposta <span>· implantação + mensalidade</span></div></div>
+    <div class="plan reveal"><h3>Sob medida</h3><p>Pra operação com regra própria: atacado, assinatura, várias lojas e mais.</p>
+      <ul><li>Tudo do Profissional</li><li>Recursos exclusivos do teu negócio</li><li>Integrações e automações</li><li>Prioridade no suporte</li><li>Evolução contínua do app</li></ul>
+      <div class="price">Sob proposta <span>· projeto fechado</span></div></div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Dúvidas</span><h2>Perguntas de quem tá começando.</h2></div>
+  <details><summary>Preciso entender de tecnologia?</summary><p>Não. Tu cuidas do teu negócio; a gente monta, publica e te ensina a usar o painel. Se travar em alguma coisa, o suporte é daqui de Manaus.</p></details>
+  <details><summary>O app fica com a minha marca mesmo?</summary><p>Fica. Nome, logo, cores e produtos são da tua empresa. Teu cliente baixa e usa o app da tua loja, não um app genérico nosso.</p></details>
+  <details><summary>E se meu segmento não estiver nos modelos?</summary><p>A gente adapta o modelo mais próximo ou monta sob medida. Os 12 modelos são o ponto de partida, não o limite.</p></details>
+  <details><summary>Quanto custa?</summary><p>Depende do modelo e dos recursos. Por isso a proposta é fechada depois do resumo aqui de cima: tu recebes prazo e valor antes de decidir, sem surpresa depois.</p></details>
+</div></section>
+
+<div class="cta-final"><div class="wrap">
+  <h2>Teu concorrente já tá<br>no celular do cliente. <em>E tu?</em></h2>
+  <p>Escolhe teu modelo e pede a proposta. Leva um minuto.</p>
+  <a class="btn" href="#montar" style="padding:16px 34px;font-size:15.5px">Montar meu app →</a>
+</div></div>
+
+<footer><div class="wrap foot-in">
+  <span><b style="color:var(--txt)">App Aqui Manaus</b> · Teu app nasce aqui.</span>
+  <span>Manaus — Amazonas · Feito para o comércio daqui</span>
+</div></footer>
+
+<script>
+const MODELS=[
+ {n:"Mercado & Feira",c:"vender",d:"Catálogo por setor, cesta de compras, retirada na loja e entrega no bairro.",t:["Catálogo","Entrega","Pix"],ready:1,g:"linear-gradient(150deg,#1d2b12,#101216)",app:"Mercado Bom Preço",sub:"Feira em casa, todo dia",cta:"Pedir agora"},
+ {n:"Loja & Catálogo",c:"vender",d:"Roupas, utilidades, cosméticos e variedades com vitrine bonita e pedido fácil.",t:["Vitrine","Tamanhos","Pix"],ready:1,g:"linear-gradient(150deg,#2b1a2e,#101216)",app:"Loja da Ana",sub:"Novidades toda semana",cta:"Ver coleção"},
+ {n:"Marketplace",c:"vender",d:"Muitos produtos, busca rápida, avaliações de clientes e checkout completo.",t:["Busca","Avaliações","Checkout"],ready:1,g:"linear-gradient(150deg,#2e2110,#101216)",app:"Achados da Cidade",sub:"Pediu, chegou hoje",cta:"Comprar"},
+ {n:"Restaurante & Delivery",c:"vender",d:"Cardápio com adicionais, combo, tempo de preparo e entrega organizada.",t:["Cardápio","Adicionais","Delivery"],ready:1,g:"linear-gradient(150deg,#2e1414,#101216)",app:"Sabor da Casa",sub:"Aberto até às 23h",cta:"Fazer pedido"},
+ {n:"Distribuidora & Atacado",c:"vender",d:"Pedido B2B com tabela de preço, quantidade mínima e rota de entrega.",t:["Atacado","Tabela","Rota"],ready:0,g:"linear-gradient(150deg,#12242e,#101216)",app:"Distribuidora Norte",sub:"Preço de atacado",cta:"Montar pedido"},
+ {n:"Assinatura & Recorrência",c:"fidelizar",d:"Plano semanal ou mensal com entrega programada: pão, cesta, água, gás e mais.",t:["Planos","Recorrência","Pix"],ready:1,g:"linear-gradient(150deg,#2e2610,#101216)",app:"Assinatura da Manhã",sub:"Todo dia na tua porta",cta:"Assinar plano"},
+ {n:"Barbearia, Salão & Estética",c:"agendar",d:"Agenda por profissional, escolha de serviço e lembrete automático pro cliente.",t:["Agenda","Profissional","Lembrete"],ready:0,g:"linear-gradient(150deg,#1a1a2e,#101216)",app:"Studio Corte Fino",sub:"Agende seu horário",cta:"Agendar"},
+ {n:"Clínica & Profissionais",c:"agendar",d:"Horários, confirmação de consulta e retorno sem depender de ligação.",t:["Horários","Confirmação","Retorno"],ready:0,g:"linear-gradient(150deg,#10262b,#101216)",app:"Clínica Vida",sub:"Cuidado perto de ti",cta:"Marcar consulta"},
+ {n:"Pet Shop & Veterinária",c:"agendar",d:"Produtos, banho e tosa com agenda e histórico do pet num lugar só.",t:["Produtos","Banho e tosa","Agenda"],ready:0,g:"linear-gradient(150deg,#122e1e,#101216)",app:"Pet Amigo",sub:"Tudo pro teu pet",cta:"Agendar banho"},
+ {n:"Serviços & Orçamento",c:"agendar",d:"Oficina, assistência e reformas: cliente pede orçamento e acompanha o serviço.",t:["Orçamento","Status","WhatsApp"],ready:0,g:"linear-gradient(150deg,#26262b,#101216)",app:"Oficina Central",sub:"Orçamento sem sair de casa",cta:"Pedir orçamento"},
+ {n:"Academia & Personal",c:"fidelizar",d:"Planos, check-in, aulas e acompanhamento do aluno direto no app.",t:["Planos","Check-in","Aulas"],ready:0,g:"linear-gradient(150deg,#2b1212,#101216)",app:"Academia Força",sub:"Treina com a gente",cta:"Ver planos"},
+ {n:"Mídia, Igreja & Comunidade",c:"fidelizar",d:"Conteúdo, avisos, eventos e membros reunidos num canal que é só teu.",t:["Conteúdo","Eventos","Membros"],ready:1,g:"linear-gradient(150deg,#24122e,#101216)",app:"Comunidade Viva",sub:"Avisos e encontros",cta:"Participar"}
+];
+const CATS=[["todos","Todos"],["vender","Pra vender"],["agendar","Pra agendar"],["fidelizar","Pra fidelizar"]];
+const FEATS=["Pagamento via Pix","Entrega","Retirada na loja","Agendamento","Assinatura / planos","Cupons e promoções","Avaliações de clientes","Painel de relatórios"];
+let selModel=MODELS[0].n, selFeats=new Set(["Pagamento via Pix"]);
+
+const mq=document.getElementById('mq');
+const words=["Mercado","Loja","Delivery","Barbearia","Clínica","Pet Shop","Academia","Distribuidora","Assinatura","Igreja","Oficina","Marketplace"];
+mq.innerHTML=(words.concat(words)).map(w=>`<span>${w}</span>`).join('');
+
+const filters=document.getElementById('filters'), grid=document.getElementById('grid');
+filters.innerHTML=CATS.map(([k,l],i)=>`<button class="chip${i==0?' on':''}" data-c="${k}">${l}</button>`).join('');
+function renderModels(cat){
+  grid.innerHTML=MODELS.filter(m=>cat=='todos'||m.c==cat).map(m=>`
+  <button class="model${m.n==selModel?' sel':''}" data-n="${m.n}">
+    <div class="phone-zone" style="background:${m.g}">
+      <div class="phone"><div class="notch"></div>
+        <div class="app-name">${m.app}</div><div class="app-sub">${m.sub}</div>
+        <div class="bar"></div>
+        <div class="row"><div class="tile"></div><div class="tile"></div></div>
+        <div class="cta">${m.cta}</div>
+      </div>
+    </div>
+    <div class="model-body">
+      <h3>${m.n}</h3><p>${m.d}</p>
+      <div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div>
+      <div class="model-foot"><span class="badge ${m.ready?'ready':'order'}">${m.ready?'Pronto pra adaptar':'Sob encomenda'}</span><span class="go">Quero esse →</span></div>
+    </div>
+  </button>`).join('');
+  grid.querySelectorAll('.model').forEach(el=>el.onclick=()=>{
+    selModel=el.dataset.n;
+    document.getElementById('f-modelo').value=selModel;
+    renderModels(cat); sync();
+    document.getElementById('montar').scrollIntoView({behavior:'smooth'});
+  });
+}
+filters.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+  filters.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  ch.classList.add('on'); renderModels(ch.dataset.c);
+});
+renderModels('todos');
+
+const sel=document.getElementById('f-modelo');
+sel.innerHTML=MODELS.map(m=>`<option>${m.n}</option>`).join('');
+sel.onchange=()=>{selModel=sel.value;renderModels(document.querySelector('.chip.on').dataset.c);sync();};
+
+const featsEl=document.getElementById('feats');
+featsEl.innerHTML=FEATS.map(f=>`<button class="feat${selFeats.has(f)?' on':''}" data-f="${f}">${f}</button>`).join('');
+featsEl.querySelectorAll('.feat').forEach(b=>b.onclick=()=>{
+  selFeats.has(b.dataset.f)?selFeats.delete(b.dataset.f):selFeats.add(b.dataset.f);
+  b.classList.toggle('on'); sync();
+});
+document.getElementById('f-empresa').oninput=sync;
+function sync(){
+  document.getElementById('s-empresa').textContent=document.getElementById('f-empresa').value||'—';
+  document.getElementById('s-modelo').textContent=selModel;
+  document.getElementById('s-feats').textContent=selFeats.size?[...selFeats].join(', '):'Nenhum ainda';
+}
+sync();
+document.getElementById('send').onclick=()=>{
+  const emp=document.getElementById('f-empresa').value.trim();
+  const zap=document.getElementById('f-zap').value.trim();
+  if(!emp||!zap){alert('Preenche o nome da empresa e teu WhatsApp pra gente montar a proposta.');return;}
+  alert('Pedido registrado, '+emp+'! Modelo: '+selModel+'. A gente te chama no WhatsApp com a proposta.');
+};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
