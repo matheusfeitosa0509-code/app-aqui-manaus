@@ -223,6 +223,25 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 .step,.plan,.compare>div{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
 .step:hover,.plan:hover{transform:translateY(-6px) rotateX(2deg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Portfólio deslizante 3D — modelos flutuando pro lado */
+#modelos{overflow:hidden}
+.grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 14% 26px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;perspective:1200px}
+.grid::-webkit-scrollbar{display:none}
+.model{flex:0 0 72%;max-width:350px;scroll-snap-align:center;box-shadow:0 38px 65px rgba(0,0,0,.55);will-change:transform,opacity}
+.model-body{display:none}
+.model-detail{text-align:center;max-width:520px;margin:6px auto 0;min-height:150px;padding:0 10px}
+.model-detail .badge{display:inline-block}
+.model-detail h3{font-family:'Sora';font-size:27px;margin:10px 0 8px}
+.model-detail p{color:var(--mut);font-size:15px;line-height:1.6}
+.model-detail .model-tags{justify-content:center;margin:14px 0 18px}
+.cf-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
+.cf-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:22px;cursor:pointer}
+.cf-dots{display:flex;gap:7px}
+.cf-dots i{width:8px;height:8px;border-radius:50%;background:#343a42;transition:.25s;cursor:pointer}
+.cf-dots i.on{background:var(--lime);width:26px;border-radius:100px}
+.cf-hint{text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px;letter-spacing:.04em}
+@media(min-width:760px){.model{flex-basis:38%}.grid{padding-left:31%;padding-right:31%}}
 </style>
 </head>
 <body>
@@ -288,6 +307,9 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
   </div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
+  <div class="model-detail" id="modelDetail"></div>
+  <div class="cf-nav"><button class="cf-arrow" id="mPrev" aria-label="Anterior">‹</button><div class="cf-dots" id="mDots"></div><button class="cf-arrow" id="mNext" aria-label="Próximo">›</button></div>
+  <p class="cf-hint">← arrasta pro lado e flutua entre os modelos →</p>
 </div></section>
 
 <section class="how" id="como"><div class="wrap">
@@ -466,6 +488,34 @@ function renderModels(cat){
   grid.querySelectorAll('.model').forEach(el=>el.onclick=()=>{
     location.href='demo.html?m='+SLUGS[el.dataset.n];
   });
+  setupModelFlow(SLUGS);
+}
+
+function setupModelFlow(SLUGS){
+ const cards=[...grid.querySelectorAll('.model')],dots=document.getElementById('mDots'),det=document.getElementById('modelDetail');
+ dots.innerHTML=cards.map((c,i)=>`<i data-i="${i}"></i>`).join('');
+ function go(i){const c=cards[Math.max(0,Math.min(i,cards.length-1))];if(c)c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}
+ dots.querySelectorAll('i').forEach(d=>d.onclick=()=>go(+d.dataset.i));
+ document.getElementById('mPrev').onclick=()=>go((+grid.dataset.idx||0)-1);
+ document.getElementById('mNext').onclick=()=>go((+grid.dataset.idx||0)+1);
+ function paint(){
+  const mid=grid.scrollLeft+grid.clientWidth/2;let best=0,bd=1e9;
+  cards.forEach((c,i)=>{const center=c.offsetLeft+c.offsetWidth/2;const dist=(center-mid)/c.offsetWidth;
+   const cl=Math.max(-1.5,Math.min(1.5,dist));
+   c.style.transform=`rotateY(${-cl*34}deg) scale(${1-Math.min(Math.abs(cl),1)*0.13}) translateZ(${-Math.abs(cl)*110}px)`;
+   c.style.opacity=String(1-Math.min(Math.abs(cl),1)*0.5);
+   c.style.zIndex=String(100-Math.round(Math.abs(cl)*10));
+   if(Math.abs(dist)<bd){bd=Math.abs(dist);best=i}});
+  dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===best));
+  grid.dataset.idx=best;
+  const m=MODELS.find(x=>x.n===cards[best].dataset.n);
+  if(m&&det.dataset.n!==m.n){det.dataset.n=m.n;selModel=m.n;
+   const selEl=document.getElementById('f-modelo');if(selEl)selEl.value=m.n;
+   det.innerHTML=`<span class="badge ready">★ Mais procurado</span><h3>${m.n}</h3><p>${m.d}</p><div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="demo.html?m=${SLUGS[m.n]}">Testar esse modelo →</a>`;
+   try{renderFeats();sync();}catch(e){}}
+ }
+ grid.onscroll=()=>requestAnimationFrame(paint);
+ paint();setTimeout(paint,300);
 }
 filters.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
   filters.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
@@ -524,7 +574,7 @@ document.querySelectorAll('section,.model').forEach(el=>{el.classList.add('revea
    function leave(){el.style.transform='';}
    el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);el.addEventListener('pointercancel',leave);
  }
- function bind(){document.querySelectorAll('.model').forEach(el=>{if(!el.dataset.tilt){el.dataset.tilt=1;tilt(el,7)}});
+ function bind(){
    document.querySelectorAll('.show-phone').forEach(el=>{if(!el.dataset.tilt){el.dataset.tilt=1;tilt(el,10)}});}
  bind();new MutationObserver(bind).observe(document.getElementById('grid'),{childList:true});
  // Parallax leve do hero ao rolar
