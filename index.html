@@ -111,6 +111,7 @@ section{padding:96px 0}
 .field{margin-bottom:22px}
 .field label{display:block;font-size:13px;font-weight:600;margin-bottom:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
 .field input,.field select{width:100%;background:#0d0f12;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:14px 16px;font-size:15px;font-family:'Inter',sans-serif;outline:none}
+.field textarea{width:100%;background:#0d0f12;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--txt);font-family:Inter,sans-serif;font-size:15px;resize:vertical}
 .field input:focus,.field select:focus{border-color:var(--lime)}
 .feats{display:flex;gap:8px;flex-wrap:wrap}
 .feat{border:1px solid var(--line);background:transparent;color:var(--mut);padding:9px 15px;border-radius:100px;font-size:13.5px;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
@@ -282,7 +283,8 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
       </div>
       <div class="field"><label>Nome da empresa</label><input id="f-empresa" placeholder="Ex.: Mercado do Bairro"></div>
       <div class="field"><label>Modelo escolhido</label><select id="f-modelo"></select></div>
-      <div class="field"><label>O que teu app precisa ter?</label><div class="feats" id="feats"></div></div>
+      <div class="field"><label>O que teu app precisa ter? <span style="text-transform:none;letter-spacing:0;color:var(--mut);font-weight:400">(só o que faz sentido pro teu segmento)</span></label><div class="feats" id="feats"></div></div>
+      <div class="field"><label>Descreve como tu queres</label><textarea id="f-ideia" rows="3" placeholder="Conta tua ideia do teu jeito: o que teu cliente mais pede, o que hoje te dá trabalho, como tu imaginas o app…"></textarea></div>
       <div class="field"><label>Teu WhatsApp</label><input id="f-zap" placeholder="(92) 9 0000-0000" inputmode="tel"></div>
     </div>
     <div class="panel summary reveal">
@@ -291,6 +293,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
       <div class="line"><span>Caminho</span><b id="s-tipo">Modelo pronto</b></div><div class="line"><span>Empresa</span><b id="s-empresa">—</b></div>
       <div class="line"><span>Modelo</span><b id="s-modelo">—</b></div>
       <div class="line"><span>Recursos</span><b id="s-feats">Nenhum ainda</b></div>
+      <div class="line"><span>Tua ideia</span><b id="s-ideia">—</b></div>
       <div class="line"><span>Próximo passo</span><b>Proposta com prazo e valor</b></div>
       <button class="btn" id="send">Pedir minha proposta →</button>
       <small>Resposta em horário comercial. Teus dados servem só pra montar a proposta.</small>
@@ -387,8 +390,15 @@ MODELS.splice(6);
 
 const MINIIMG={"Restaurante & Delivery":"photo-1568901346375-23c9450c58cd","Barbearia":"photo-1503951914875-452162b0f3f1","Estética & Massagem":"photo-1544161515-4ab6ce6db874","Salão de Beleza":"photo-1560066984-138dadb4c035","Academia & Personal":"photo-1534438327276-14e5300c3a48","Loja & Catálogo":"photo-1441986300917-64674bd600d8"};
 const CATS=[["todos","Todos"],["vender","Pra vender"],["agendar","Pra agendar"],["fidelizar","Pra fidelizar"]];
-const FEATS=["Pagamento via Pix","Entrega","Retirada na loja","Agendamento","Assinatura / planos","Cupons e promoções","Avaliações de clientes","Painel de relatórios"];
-let selTipo='Modelo pronto';let selModel=MODELS[0].n, selFeats=new Set(["Pagamento via Pix"]);
+const FEATS_BY={
+"Restaurante & Delivery":["Cardápio com adicionais","Combos e promoções","Pagamento via Pix","Entrega com taxa por bairro","Retirada no balcão","Acompanhar o pedido","Cupom de primeira compra","Avaliações de clientes"],
+"Barbearia":["Agenda por barbeiro","Escolher serviço e horário","Lembrete automático","Clube de assinatura","Pagamento via Pix","Fila de espera","Avaliações de clientes","Painel de horários"],
+"Estética & Massagem":["Agenda de sessões","Pacotes de sessões","Ficha de avaliação","Lembrete automático","Pagamento via Pix","Vale-presente","Avaliações de clientes","Painel de horários"],
+"Salão de Beleza":["Agenda por profissional","Escolher serviço e horário","Lembrete automático","Pacotes (unha + cabelo)","Pagamento via Pix","Vale-presente","Avaliações de clientes","Painel de horários"],
+"Academia & Personal":["Planos e mensalidade","Check-in pelo app","Grade de aulas","Treino do aluno","Avaliação física","Pagamento via Pix","Lembrete de vencimento","Painel de alunos"],
+"Loja & Catálogo":["Catálogo com fotos","Tamanhos e cores","Pagamento via Pix","Entrega ou retirada","Cupons e promoções","Troca fácil","Avaliações de clientes","Painel de vendas"]};
+const FEATS=FEATS_BY["Restaurante & Delivery"];
+let selTipo='Modelo pronto';let selModel=MODELS[0].n, selFeats=new Set(["Cardápio com adicionais","Pagamento via Pix"]);
 
 const mq=document.getElementById('mq');
 const words=["Hamburgueria","Barbearia","Estética","Massagem","Salão de Beleza","Loja","Academia","Delivery","Unhas","Pizzaria","Lanchonete","Boutique"];
@@ -429,23 +439,30 @@ renderModels('todos');
 
 const sel=document.getElementById('f-modelo');
 sel.innerHTML=MODELS.map(m=>`<option>${m.n}</option>`).join('');
-sel.onchange=()=>{selModel=sel.value;renderModels(document.querySelector('.chip.on').dataset.c);sync();};
+sel.onchange=()=>{selModel=sel.value;renderModels(document.querySelector('.chip.on').dataset.c);renderFeats();sync();};
 const _pm=new URLSearchParams(location.search).get('modelo');
 if(_pm&&MODELS.some(m=>m.n===_pm)){selModel=_pm;sel.value=_pm;renderModels('todos');}
 
 const featsEl=document.getElementById('feats');
-featsEl.innerHTML=FEATS.map(f=>`<button class="feat${selFeats.has(f)?' on':''}" data-f="${f}">${f}</button>`).join('');
-featsEl.querySelectorAll('.feat').forEach(b=>b.onclick=()=>{
-  selFeats.has(b.dataset.f)?selFeats.delete(b.dataset.f):selFeats.add(b.dataset.f);
-  b.classList.toggle('on'); sync();
-});
+function renderFeats(){
+  const list=FEATS_BY[selModel]||FEATS;
+  selFeats=new Set([...selFeats].filter(f=>list.includes(f)));
+  featsEl.innerHTML=list.map(f=>`<button type="button" class="feat${selFeats.has(f)?' on':''}" data-f="${f}">${f}</button>`).join('');
+  featsEl.querySelectorAll('.feat').forEach(b=>b.onclick=()=>{
+    selFeats.has(b.dataset.f)?selFeats.delete(b.dataset.f):selFeats.add(b.dataset.f);
+    b.classList.toggle('on'); sync();
+  });
+}
+renderFeats();
 document.querySelectorAll('.path').forEach(b=>b.onclick=()=>{selTipo=b.dataset.tipo;document.querySelectorAll('.path').forEach(x=>x.classList.toggle('on',x===b));sync();});
 if(new URLSearchParams(location.search).get('tipo')==='sob-medida'){document.querySelector('[data-tipo="Sob medida"]').click();}
 document.getElementById('f-empresa').oninput=sync;
+document.getElementById('f-ideia').oninput=sync;
 function sync(){
   document.getElementById('s-tipo').textContent=selTipo;document.getElementById('s-empresa').textContent=document.getElementById('f-empresa').value||'—';
   document.getElementById('s-modelo').textContent=selModel;
   document.getElementById('s-feats').textContent=selFeats.size?[...selFeats].join(', '):'Nenhum ainda';
+  const _id=document.getElementById('f-ideia').value.trim();document.getElementById('s-ideia').textContent=_id?(_id.length>90?_id.slice(0,90)+'…':_id):'—';
 }
 sync();
 document.getElementById('send').onclick=()=>{
