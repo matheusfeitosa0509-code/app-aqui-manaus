@@ -319,7 +319,117 @@ html,body{overflow-x:hidden}
 .mini-grid>*{min-width:0}
 .mini-card b{overflow-wrap:break-word}
 .phone .app-name{white-space:normal}
-</style>
+
+/* TESTE visual futurista/cinematográfico — topo + vitrine */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(900px 520px at 72% 42%,rgba(200,241,105,.16),transparent 60%),radial-gradient(700px 500px at 15% 85%,rgba(200,241,105,.07),transparent 60%),#07080a}
+.hero::before{content:"APP";position:absolute;right:-2%;top:6%;font-family:'Sora';font-weight:800;font-size:clamp(180px,30vw,430px);line-height:.85;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(200,241,105,.14);pointer-events:none}
+.hero h1{font-weight:600;letter-spacing:-.035em}
+.hero-phone{box-shadow:0 0 0 1px rgba(200,241,105,.35),0 0 90px rgba(200,241,105,.28),0 50px 100px rgba(0,0,0,.75);background:rgba(17,20,26,.72);backdrop-filter:blur(14px);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
+#modelos{position:relative;background:radial-gradient(900px 520px at 50% 38%,rgba(200,241,105,.10),transparent 62%)}
+#modelos::before{content:"MODELOS";position:absolute;left:50%;top:26px;transform:translateX(-50%);font-family:'Sora';font-weight:800;font-size:clamp(90px,17vw,240px);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;white-space:nowrap}
+#modelos .wrap{position:relative}
+.model{background:rgba(20,24,30,.62);backdrop-filter:blur(12px);border-color:rgba(200,241,105,.18)}
+.model.sel{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 0 55px rgba(200,241,105,.25),0 38px 65px rgba(0,0,0,.55)}
+.seg-tabs button{background:rgba(20,24,30,.55);backdrop-filter:blur(10px)}
+@media(prefers-reduced-motion:reduce){.hero-phone{animation:none}}
+
+/* correções teste v2 */
+.hero::before{-webkit-text-stroke:1.5px rgba(200,241,105,.38);z-index:0}
+.hero-grid{position:relative;z-index:1}
+.hp-notif{left:-118px;right:auto;bottom:auto;top:34%}
+@media(max-width:820px){
+ .grid{padding-left:calc(50% - 130px);padding-right:calc(50% - 130px)}
+ .model{flex:0 0 260px;max-width:260px}
+ .hp-notif{left:auto;right:-4px;top:-20px;bottom:auto}
+}
+
+/* item3 forte: troca de tela no scroll + giro + brilho */
+.hero{background:radial-gradient(1000px 600px at 74% 40%,rgba(200,241,105,.30),transparent 62%),radial-gradient(700px 500px at 12% 88%,rgba(200,241,105,.12),transparent 60%),#07080a}
+.hero-phone{box-shadow:0 0 0 1px rgba(200,241,105,.55),0 0 140px rgba(200,241,105,.45),0 50px 100px rgba(0,0,0,.8)}
+.hp-screen{position:absolute;inset:0;background:#10131a;border-radius:38px;padding:64px 20px 20px;opacity:0;transform:translateY(26px) scale(.97);transition:opacity .45s,transform .45s;pointer-events:none;text-align:left}
+.hp-screen.on{opacity:1;transform:none}
+.hp-line{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.hp-line em{font-style:normal;font-weight:800;color:var(--lime)}
+.hp-line.total{font-weight:800;border-bottom:0;margin-bottom:14px}
+.hp-done{text-align:center;padding-top:110px}
+.hp-check{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:var(--lime);color:#0c1206;font-size:38px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 60px rgba(200,241,105,.6)}
+.hp-done small{color:var(--mut);line-height:1.6}
+
+/* 4 efeitos teste */
+.ba{position:relative;max-width:860px;margin:0 auto}
+.ba .compare{grid-template-columns:1fr}
+.ba .good{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--lime);color:#0c1206;font-weight:900;display:grid;place-items:center;box-shadow:0 0 40px rgba(200,241,105,.55);pointer-events:none}
+.bento{grid-template-columns:1.35fr 1fr 1fr}
+.bento-card{background:rgba(22,27,34,.55);backdrop-filter:blur(12px);border-color:rgba(200,241,105,.20)}
+.bento-card.big{grid-column:span 2;grid-row:span 2}
+.bento-card:nth-child(4){grid-column:span 2}
+@media(max-width:760px){.bento{grid-template-columns:1fr 1fr}.bento-card.big{grid-column:span 2}.bento-card:nth-child(4){grid-column:span 2}}
+.bento{align-items:start}
+
+/* correções prévia: slider antes/depois legível em qualquer posição.
+   Cada lado vira uma coluna ancorada na sua borda (título e itens longe
+   do corte, com fundo próprio), então no meio os dois lados aparecem
+   inteiros e, ao arrastar, o lado revelado continua legível. */
+.ba .bad h3,.ba .bad ul{max-width:calc(50% - 34px)}
+.ba .good h3,.ba .good ul{max-width:calc(50% - 34px);margin-left:auto;text-align:right}
+.ba .compare h3{font-size:17px;line-height:1.35}
+.ba .compare li{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.5;display:flex;align-items:center;min-height:48px}
+.ba .good li{border-color:rgba(200,241,105,.24);justify-content:flex-end}
+@media(max-width:760px){
+ .ba .compare>div{padding:20px 18px}
+ .ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{max-width:calc(50% - 26px)}
+ .ba .compare h3{font-size:14.5px;min-height:60px}
+ .ba .compare li{font-size:12.5px;padding:9px 10px;min-height:60px}
+ .ba-handle{width:44px;height:44px}
+ /* bento no celular: uma coluna, altura justa ao conteúdo
+    (tamanhos diferentes seguem no desktop) */
+ .bento{grid-template-columns:1fr}
+ .bento-card,.bento-card.big,.bento-card:nth-child(4){grid-column:auto;grid-row:auto;padding:22px}
+}
+/* correções prévia v2 */
+.hero::before{color:rgba(200,241,105,.13);-webkit-text-stroke:2px rgba(200,241,105,.55);right:auto;left:-1%;top:2%}
+.ba .compare{display:flex;gap:0}
+.ba .bad,.ba .good{position:relative;inset:auto;clip-path:none;flex:0 0 50%;overflow:hidden;min-width:0}
+.ba .bad{border-radius:24px 0 0 24px}.ba .good{border-radius:0 24px 24px 0}
+.ba .bad ul,.ba .good ul,.ba h3{min-width:240px}
+.bento{grid-auto-flow:dense}
+@media(max-width:760px){.bento-card:nth-child(5){grid-column:span 2}}
+/* integração das correções: as colunas do slider vivem dentro das
+   metades flex da v2. Largura mínima do conteúdo evita a altura
+   explodir ao arrastar, sem cortar o texto com o slider no meio;
+   respiro interno maior mantém o handle longe dos chips. */
+.ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{max-width:none;min-width:300px}
+.ba .compare>.bad{padding-right:30px}
+.ba .compare>.good{padding-left:30px}
+@media(max-width:760px){
+ .ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{min-width:124px}
+ .ba .compare>.bad{padding:20px 26px 20px 18px}
+ .ba .compare>.good{padding:20px 18px 20px 26px}
+ .bento{grid-template-columns:1fr}
+ .bento-card:nth-child(5){grid-column:auto}
+}
+
+.hero-giant{position:absolute;left:-1%;top:1%;font-family:'Sora';font-weight:800;font-size:clamp(170px,28vw,400px);line-height:.85;letter-spacing:-.04em;color:rgba(200,241,105,.14);-webkit-text-stroke:2px rgba(200,241,105,.55);pointer-events:none;z-index:0}
+@media(max-width:760px){.ba .bad ul,.ba .good ul,.ba h3{min-width:150px}.ba li{font-size:12.5px}.ba h3{font-size:15px}}
+.bento{grid-template-areas:"big big cel" "big big google" "checkout checkout suporte"}
+.bento-card.big{grid-area:big}.bento-card:nth-child(2){grid-area:cel}.bento-card:nth-child(3){grid-area:google}.bento-card:nth-child(4){grid-area:checkout}.bento-card:nth-child(5){grid-area:suporte}
+@media(max-width:760px){.bento{grid-template-columns:1fr 1fr;grid-template-areas:"big big" "cel google" "checkout checkout" "suporte suporte"}}
+/* integração final (mobile): slider sem corte no meio e bento em
+   coluna única com altura justa; áreas do desktop ficam como estão */
+@media(max-width:760px){
+ .ba .bad ul,.ba .good ul{min-width:124px}
+ .bento{grid-template-columns:1fr;grid-template-areas:none}
+ .bento>.bento-card{grid-area:auto}
+}
+
+.bento{align-items:stretch}
+.bento-card{height:100%}
+.hero-giant{top:96px;font-size:clamp(120px,20vw,300px);opacity:.85}
+@media(max-width:760px){.hero-giant{top:84px;font-size:150px}}
+.hero-giant{left:auto;right:1%;top:110px;font-size:clamp(110px,16vw,240px)}@media(max-width:760px){.hero-giant{right:0;top:auto;bottom:6%;font-size:120px}}@media(max-width:760px){.hero-giant{top:150px;bottom:auto;right:2%;font-size:96px;color:rgba(200,241,105,.20)}}@media(max-width:760px){.hero-giant{top:452px;right:4%;font-size:72px;color:rgba(200,241,105,.22)}}@media(max-width:760px){.hero-giant{position:static;order:5;text-align:center;font-size:64px;line-height:1;margin:2px 0 -6px}.hero-phone{order:6}.hero-meta{order:7}}@media(max-width:760px){.hero-giant{width:100%;max-width:100%;justify-self:center;overflow:hidden;font-size:54px;letter-spacing:.08em;text-align:center}}@media(min-width:761px){.hero-giant{top:-24px;right:1%;z-index:3;font-size:clamp(110px,16vw,240px)}}</style>
 </head>
 <body>
 
@@ -331,7 +441,7 @@ html,body{overflow-x:hidden}
   <a class="btn nav-cta" href="#montar">Solicitar orçamento</a><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
 </div><div class="mobile-menu" id="mobileMenu"><a href="#modelos">Modelos</a><a href="#diferenciais">Soluções</a><a href="#como">Como funciona</a><a href="#planos">Pacotes</a><a href="#faq">Dúvidas</a><a href="#montar">Solicitar orçamento</a></div></nav>
 
-<header class="hero"><div class="wrap hero-grid"><div class="hero-copy">
+<header class="hero"><div class="wrap hero-grid"><div class="hero-giant" aria-hidden="true">APP</div><div class="hero-copy">
   <span class="eyebrow"><i></i> Feito em Manaus · Para empresas de Manaus</span>
   <h1>Teu app pronto pra vender. <em>Sem comissão de marketplace.</em></h1>
   <p class="lead">Escolhe o modelo do teu segmento, coloca tua marca e vende pelo celular do cliente. <b style="color:var(--txt)">Modelo pronto ou sob medida — tu escolhes.</b></p>
@@ -350,6 +460,8 @@ html,body{overflow-x:hidden}
     <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=75" alt="Modelo restaurante">
     <div class="hp-chips"><span class="on">Pratos</span><span>Lanches</span><span>Bebidas</span></div>
     <div class="hp-notif">● Pedido novo<small>Pix caiu direto no teu app</small></div>
+    <div class="hp-screen hp-cart"><b>Tua sacola</b><div class="hp-line"><span>Cheddar Bacon</span><em>R$ 38,50</em></div><div class="hp-line"><span>Batata rústica</span><em>R$ 16,00</em></div><div class="hp-line total"><span>Total no Pix</span><em>R$ 54,50</em></div><span class="hp-cta">Confirmar pedido</span></div>
+    <div class="hp-screen hp-done"><div class="hp-check">✓</div><b>Pedido confirmado</b><small>Pix caiu direto no teu app<br>Sem comissão de marketplace</small></div>
     <span class="hp-cta">Testar esse modelo →</span>
   </a>
 </div></header>
@@ -372,14 +484,14 @@ html,body{overflow-x:hidden}
 
 
 <section><div class="wrap"><div class="sec-head"><span class="kicker">Por que app próprio</span><h2>Marketplace aluga cliente.<br>App próprio constrói clientela.</h2></div>
- <div class="compare">
+ <div class="ba" id="ba"><div class="compare">
   <div class="bad"><h3>❌ Só no marketplace / WhatsApp</h3><ul>
    <li>Comissão em cada pedido, pra sempre</li><li>Cliente é da plataforma, não teu</li>
    <li>Pedido perdido no meio da conversa</li><li>Preço e vitrine do jeito deles</li></ul></div>
   <div class="good"><h3>✅ Com teu app</h3><ul>
    <li>Pedido direto, sem comissão por venda</li><li>Lista de clientes tua, pra chamar de volta</li>
    <li>Checkout próprio: pagamento cai direto pra ti</li><li>Tua marca, teus preços, tuas regras</li></ul></div>
- </div></div></section>
+ </div><input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Comparar marketplace e app próprio"><div class="ba-handle" id="baHandle">‹ ›</div></div></div></section>
 <section id="diferenciais" style="padding-top:0"><div class="wrap">
   <div class="sec-head reveal"><span class="kicker">O que vem pronto</span><h2>A gente entrega tudo pronto.<br>Tu só começas a vender.</h2></div>
   <div class="bento">
@@ -653,5 +765,12 @@ document.querySelectorAll('section,.model').forEach(el=>{el.classList.add('revea
  const hero=document.querySelector('.hero h1');
  addEventListener('scroll',()=>{const y=scrollY;if(y<700&&hero)hero.style.translate=`0 ${y*0.08}px`;},{passive:true});
 })();
-</script></body>
+</script>
+<script>
+// teste: celular do topo gira conforme scroll (respeita reduzir movimento)
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var ph=document.querySelector('.hero-phone');if(!ph)return;
+addEventListener('scroll',function(){var y=Math.min(scrollY,700);ph.style.rotate=(y/700*-14)+'deg';var cart=ph.querySelector('.hp-cart'),done=ph.querySelector('.hp-done');if(cart)cart.classList.toggle('on',y>180&&y<=460);if(done)done.classList.toggle('on',y>460);},{passive:true});})();
+</script>
+<script>(function(){var r=document.getElementById('baRange');if(!r)return;var good=document.querySelector('.ba .good'),h=document.getElementById('baHandle');var bad=document.querySelector('.ba .bad');function set(v){bad.style.flexBasis=v+'%';good.style.flexBasis=(100-v)+'%';h.style.left=v+'%'}r.addEventListener('input',function(){set(r.value)});set(50);})();</script></body>
 </html>
