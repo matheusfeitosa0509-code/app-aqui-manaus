@@ -417,6 +417,18 @@ html,body{overflow-x:hidden}
 .bento{grid-template-areas:"big big cel" "big big google" "checkout checkout suporte"}
 .bento-card.big{grid-area:big}.bento-card:nth-child(2){grid-area:cel}.bento-card:nth-child(3){grid-area:google}.bento-card:nth-child(4){grid-area:checkout}.bento-card:nth-child(5){grid-area:suporte}
 @media(max-width:760px){.bento{grid-template-columns:1fr 1fr;grid-template-areas:"big big" "cel google" "checkout checkout" "suporte suporte"}}
+/* integração final (mobile): slider sem corte no meio e bento em
+   coluna única com altura justa; áreas do desktop ficam como estão */
+@media(max-width:760px){
+ .ba .bad ul,.ba .good ul{min-width:124px}
+ .bento{grid-template-columns:1fr;grid-template-areas:none}
+ .bento>.bento-card{grid-area:auto}
+}
+
+.bento{align-items:stretch}
+.bento-card{height:100%}
+.hero-giant{top:96px;font-size:clamp(120px,20vw,300px);opacity:.85}
+@media(max-width:760px){.hero-giant{top:84px;font-size:150px}}
 </style>
 </head>
 <body>
