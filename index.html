@@ -158,6 +158,26 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 .mini-row span{font-size:8px;color:#9aa3ad}
 .mini-row em{margin-left:auto;font-style:normal;font-size:8.5px;font-weight:700;color:var(--lime)}
 .mini-rate{font-size:8.5px;color:#f5c518;font-weight:700;margin-top:2px}
+
+/* v11 vitrine rica */
+.phone-zone{height:356px;padding-top:22px}
+.phone{width:196px;height:336px;border-radius:30px 30px 0 0;padding:14px 13px;text-align:left}
+.phone .app-name{font-size:14px}
+.phone .app-sub{font-size:10px;color:#9aa3ad}
+.mini-banner{border-radius:14px;padding:11px 12px;margin:9px 0;color:#fff;position:relative;overflow:hidden}
+.mini-banner b{font-family:'Sora';font-size:11.5px;display:block;line-height:1.3}
+.mini-banner span{font-size:9px;opacity:.88}
+.mini-banner i{position:absolute;right:6px;bottom:-10px;font-size:38px;font-style:normal;opacity:.35}
+.mini-chips{display:flex;gap:5px;margin-bottom:9px}
+.mini-chips span{font-size:8.5px;font-weight:700;background:rgba(255,255,255,.09);border-radius:100px;padding:4px 8px;color:#d6dbe2}
+.mini-chips span.on{background:var(--lime);color:#0a0b0d}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mini-card{background:rgba(255,255,255,.06);border-radius:13px;padding:8px}
+.mini-card .th{height:44px;border-radius:9px;display:grid;place-items:center;font-size:24px;margin-bottom:6px}
+.mini-card b{font-size:9px;display:block;line-height:1.3;min-height:23px}
+.mini-card em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--lime)}
+.mini-card .plus{float:right;width:17px;height:17px;border-radius:50%;background:var(--lime);color:#0a0b0d;font-weight:800;font-size:12px;display:grid;place-items:center}
+.mini-nav{display:flex;justify-content:space-around;margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
 </style>
 </head>
 <body>
@@ -315,6 +335,19 @@ const MINI={"Restaurante & Delivery":[["🍔","X-salada artesanal","R$ 29,90"],[
 "Serviços & Orçamento":[["🔧","Revisão completa","R$ 250"],["🛢️","Troca de óleo","R$ 189"],["💻","Diagnóstico","R$ 120"]],
 "Assinatura & Recorrência":[["📦","Box Essencial","R$ 49,90/mês"],["⭐","Box Premium","R$ 139,90/mês"],["🎁","Indique e ganhe","1 mês"]],
 "Comunidade & Grupos":[["📣","Avisos","Hoje 8h"],["🎥","Ao vivo","Dom 9h"],["🤝","Mutirão","Sábado"]]};
+
+const MINI2={"Restaurante & Delivery":["Combo da casa","2 pratos + bebida hoje","🍔","linear-gradient(120deg,#7f1d1d,#dc2626)",["Pratos","Lanches","Bebidas"]],
+"Barbearia, Salão & Estética":["Corte + barba · R$ 65","Encaixe hoje quando tem vaga","💈","linear-gradient(120deg,#292524,#57534e)",["Cortes","Barba","Combo"]],
+"Clínica & Profissionais":["Próximo horário: hoje 15h","Confirmação automática","🩺","linear-gradient(120deg,#155e75,#0891b2)",["Consultas","Exames","Retorno"]],
+"Pet Shop & Veterinária":["Oi, Thor! 🐶","Banho vencido há 6 dias","🐾","linear-gradient(120deg,#0e7490,#06b6d4)",["Banho","Tosa","Vet"]],
+"Academia & Personal":["🔥 12 dias de sequência","Funcional hoje às 18h30","🏋️","linear-gradient(120deg,#450a0a,#b91c1c)",["Aulas","Planos","Treino"]],
+"Loja & Catálogo":["Nova coleção","Troca fácil em 7 dias","👗","linear-gradient(120deg,#831843,#db2777)",["Vestidos","Blusas","Calças"]],
+"Supermercado & Mercearia":["Entrega hoje, 16h–18h","Tua lista de sempre em 1 toque","🧺","linear-gradient(120deg,#1f5a3d,#2e7d4f)",["Hortifruti","Mercearia","Bebidas"]],
+"Farmácia & Manipulação":["Tem receita? Envia a foto","Uso contínuo lembrado todo mês","💊","linear-gradient(120deg,#115e59,#0d9488)",["Vitaminas","Higiene","Beleza"]],
+"Distribuidora & Atacado":["Pedido mínimo R$ 200","Tabela de preço do lojista","📦","linear-gradient(120deg,#0c4a6e,#0284c7)",["Bebidas","Limpeza","Alimentos"]],
+"Serviços & Orçamento":["Acompanha teu serviço","Recebido → Pronto, ao vivo","🔧","linear-gradient(120deg,#27272a,#3f3f46)",["Revisão","Óleo","Diagnóstico"]],
+"Assinatura & Recorrência":["Teu box do mês","Troca itens antes do envio","📦","linear-gradient(120deg,#92400e,#ca8a04)",["Box","Planos","Extras"]],
+"Comunidade & Grupos":["Encontro domingo, 9h","Confirma tua presença","📣","linear-gradient(120deg,#7c3aed,#db2777)",["Avisos","Eventos","Conteúdo"]]};
 const CATS=[["todos","Todos"],["vender","Pra vender"],["agendar","Pra agendar"],["fidelizar","Pra fidelizar"]];
 const FEATS=["Pagamento via Pix","Entrega","Retirada na loja","Agendamento","Assinatura / planos","Cupons e promoções","Avaliações de clientes","Painel de relatórios"];
 let selTipo='Modelo pronto';let selModel=MODELS[0].n, selFeats=new Set(["Pagamento via Pix"]);
@@ -331,10 +364,12 @@ function renderModels(cat){
     <div class="phone-zone" style="background:${m.g}">
       <div class="phone"><div class="notch"></div>
         <div class="app-name">${m.app}</div><div class="app-sub">${m.sub}</div>
-        <div class="mini-rate">★★★★★ 4,9</div>
+        <div class="mini-rate">★★★★★ 4,9 · Aberto agora</div>
         <div class="mini-search">🔍 Buscar…</div>
-        ${(MINI[m.n]||[]).map(r=>`<div class="mini-row"><i>${r[0]}</i><div><b>${r[1]}</b></div><em>${r[2]}</em></div>`).join('')}
-        <div class="cta">${m.cta}</div>
+        <div class="mini-banner" style="background:${(MINI2[m.n]||[])[3]||'#333'}"><b>${(MINI2[m.n]||[])[0]||''}</b><span>${(MINI2[m.n]||[])[1]||''}</span><i>${(MINI2[m.n]||[])[2]||''}</i></div>
+        <div class="mini-chips">${((MINI2[m.n]||[])[4]||[]).map((c,i)=>`<span class="${i==0?'on':''}">${c}</span>`).join('')}</div>
+        <div class="mini-grid">${(MINI[m.n]||[]).slice(0,2).map(r=>`<div class="mini-card"><div class="th" style="background:rgba(255,255,255,.09)">${r[0]}</div><b>${r[1]}</b><em>${r[2]}</em><span class="plus">+</span></div>`).join('')}</div>
+        <div class="mini-nav"><span>🏠</span><span>🔍</span><span>🧺</span><span>👤</span></div>
       </div>
     </div>
     <div class="model-body">
