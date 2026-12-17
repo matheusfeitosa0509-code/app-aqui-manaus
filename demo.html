@@ -188,12 +188,23 @@ img{display:block;max-width:100%}
 .lj-perks{display:flex;gap:10px;padding:4px 22px 32px}
 .lj-perk{flex:1;background:#fff;border:1px solid #ece5da;border-radius:16px;padding:15px;text-align:center;font-size:11.5px;font-weight:600;color:#57534e}
 .lj-perk b{display:block;font-size:19px;margin-bottom:5px}
+
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.sheet-bg.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%) translateY(105%);width:min(480px,100%);background:#fff;color:#14161a;border-radius:28px 28px 0 0;padding:26px 24px calc(26px + env(safe-area-inset-bottom));transition:.38s cubic-bezier(.2,.8,.2,1);z-index:61}
+.sheet.show{transform:translateX(-50%)}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#e2e5ea;margin:0 auto 18px}
+.sheet h3{font-family:'Sora';font-size:21px;margin-bottom:8px}
+.sheet p{font-size:14px;color:#5b6470;line-height:1.6}
+.sheet .line{display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-bottom:1px solid #eef0f3}
+.sheet .total{display:flex;justify-content:space-between;font-family:'Sora';font-weight:800;font-size:18px;padding:14px 0}
+.sheet button{width:100%;background:#0a0b0d;color:#c8ff3d;font-weight:800;padding:16px;border-radius:100px;font-size:15px;margin-top:8px}
 </style></head>
 <body><div class="wrap">
 <div class="topbar"><a href="index.html#modelos">← Modelos</a><span id="seg"></span><span>Demonstração</span></div>
 <div id="app"></div>
 <div class="cta-bar"><a class="cta-alt" id="ctaSob" href="#">Quero sob medida</a><a class="cta-main" id="ctaMain" href="#">Quero esse modelo</a></div>
-</div><div class="toast" id="toast"></div>
+</div><div class="toast" id="toast"></div><div class="sheet-bg" id="sheetBg"></div><div class="sheet" id="sheet"></div>
 <script>
 const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
 const VIEWS={
@@ -322,12 +333,18 @@ document.getElementById('seg').textContent=v.seg;
 document.getElementById('app').innerHTML=v.html;
 document.getElementById('ctaMain').href=`index.html?modelo=${encodeURIComponent(v.seg)}#montar`;
 document.getElementById('ctaSob').href=`index.html?modelo=${encodeURIComponent(v.seg)}&tipo=sob-medida#montar`;
-let total=0,count=0;const toast=document.getElementById('toast');let tt;
+let total=0,count=0;const items=[];const toast=document.getElementById('toast');let tt;
 function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)}
-document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{total+=parseFloat(b.dataset.p||0);count++;
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{total+=parseFloat(b.dataset.p||0);count++;items.push([b.closest('.r-card,.lj-item')?.querySelector('h3')?.textContent||'Item em destaque',parseFloat(b.dataset.p||0)]);
  const bag=document.getElementById('bag');if(bag)bag.textContent=`Sacola · ${count} ${count>1?'itens':'item'} · R$ ${total.toFixed(2).replace('.',',')}`;
  show('Adicionado à sacola ✓')});
-document.querySelectorAll('.act,.pick').forEach(b=>b.onclick=()=>show('Na demonstração é simulado — no teu app, funciona de verdade ✓'));
+const sheet=document.getElementById('sheet'),sheetBg=document.getElementById('sheetBg');
+function openSheet(html){sheet.innerHTML='<div class="grab"></div>'+html;sheet.classList.add('show');sheetBg.classList.add('show')}
+function closeSheet(){sheet.classList.remove('show');sheetBg.classList.remove('show')}
+sheetBg.onclick=closeSheet;
+document.querySelectorAll('.act,.pick').forEach(b=>b.onclick=()=>openSheet(`<h3>Quase lá ✓</h3><p>Na demonstração, a confirmação para por aqui. No app do teu negócio, o cliente confirma, recebe lembrete automático e tu vês tudo organizado num painel.</p><button onclick="closeSheet()">Entendi</button>`));
+const bagBtn=document.getElementById('bag');
+if(bagBtn)bagBtn.onclick=()=>openSheet(items.length?`<h3>Tua sacola</h3>${items.map(i=>`<div class="line"><span>${i[0]}</span><b>R$ ${i[1].toFixed(2).replace('.',',')}</b></div>`).join('')}<div class="total"><span>Total</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div><p>Entrega ou retirada, Pix ou cartão — no teu app, o pagamento cai direto pra ti.</p><button onclick="closeSheet()">Finalizar pedido</button>`:`<h3>Sacola vazia</h3><p>Adiciona um item do cardápio pra ver como fica.</p><button onclick="closeSheet()">Voltar ao cardápio</button>`);
 document.querySelectorAll('.r-cat,.bb-day,.bb-slot,.lj-cats span,.lj-sizes span').forEach(el=>el.onclick=()=>{
  const sib=el.parentElement.querySelectorAll('.on');sib.forEach(s=>s.classList.remove('on'));el.classList.add('on')});
 </script></body></html>
