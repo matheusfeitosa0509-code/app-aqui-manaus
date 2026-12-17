@@ -376,13 +376,13 @@ html,body{overflow-x:hidden}
 .ba .bad h3,.ba .bad ul{max-width:calc(50% - 34px)}
 .ba .good h3,.ba .good ul{max-width:calc(50% - 34px);margin-left:auto;text-align:right}
 .ba .compare h3{font-size:17px;line-height:1.35}
-.ba .compare li{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.5}
-.ba .good li{border-color:rgba(200,241,105,.24)}
+.ba .compare li{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.5;display:flex;align-items:center;min-height:48px}
+.ba .good li{border-color:rgba(200,241,105,.24);justify-content:flex-end}
 @media(max-width:760px){
  .ba .compare>div{padding:20px 18px}
  .ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{max-width:calc(50% - 26px)}
  .ba .compare h3{font-size:14.5px;min-height:60px}
- .ba .compare li{font-size:12.5px;padding:9px 10px}
+ .ba .compare li{font-size:12.5px;padding:9px 10px;min-height:60px}
  .ba-handle{width:44px;height:44px}
  /* bento no celular: uma coluna, altura justa ao conteúdo
     (tamanhos diferentes seguem no desktop) */
@@ -397,6 +397,26 @@ html,body{overflow-x:hidden}
 .ba .bad ul,.ba .good ul,.ba h3{min-width:240px}
 .bento{grid-auto-flow:dense}
 @media(max-width:760px){.bento-card:nth-child(5){grid-column:span 2}}
+/* integração das correções: as colunas do slider vivem dentro das
+   metades flex da v2. Largura mínima do conteúdo evita a altura
+   explodir ao arrastar, sem cortar o texto com o slider no meio;
+   respiro interno maior mantém o handle longe dos chips. */
+.ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{max-width:none;min-width:300px}
+.ba .compare>.bad{padding-right:30px}
+.ba .compare>.good{padding-left:30px}
+@media(max-width:760px){
+ .ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{min-width:124px}
+ .ba .compare>.bad{padding:20px 26px 20px 18px}
+ .ba .compare>.good{padding:20px 18px 20px 26px}
+ .bento{grid-template-columns:1fr}
+ .bento-card:nth-child(5){grid-column:auto}
+}
+
+.hero-giant{position:absolute;left:-1%;top:1%;font-family:'Sora';font-weight:800;font-size:clamp(170px,28vw,400px);line-height:.85;letter-spacing:-.04em;color:rgba(200,241,105,.14);-webkit-text-stroke:2px rgba(200,241,105,.55);pointer-events:none;z-index:0}
+@media(max-width:760px){.ba .bad ul,.ba .good ul,.ba h3{min-width:150px}.ba li{font-size:12.5px}.ba h3{font-size:15px}}
+.bento{grid-template-areas:"big big cel" "big big google" "checkout checkout suporte"}
+.bento-card.big{grid-area:big}.bento-card:nth-child(2){grid-area:cel}.bento-card:nth-child(3){grid-area:google}.bento-card:nth-child(4){grid-area:checkout}.bento-card:nth-child(5){grid-area:suporte}
+@media(max-width:760px){.bento{grid-template-columns:1fr 1fr;grid-template-areas:"big big" "cel google" "checkout checkout" "suporte suporte"}}
 </style>
 </head>
 <body>
@@ -409,7 +429,7 @@ html,body{overflow-x:hidden}
   <a class="btn nav-cta" href="#montar">Solicitar orçamento</a><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
 </div><div class="mobile-menu" id="mobileMenu"><a href="#modelos">Modelos</a><a href="#diferenciais">Soluções</a><a href="#como">Como funciona</a><a href="#planos">Pacotes</a><a href="#faq">Dúvidas</a><a href="#montar">Solicitar orçamento</a></div></nav>
 
-<header class="hero"><div class="wrap hero-grid"><div class="hero-copy">
+<header class="hero"><div class="hero-giant" aria-hidden="true">APP</div><div class="wrap hero-grid"><div class="hero-copy">
   <span class="eyebrow"><i></i> Feito em Manaus · Para empresas de Manaus</span>
   <h1>Teu app pronto pra vender. <em>Sem comissão de marketplace.</em></h1>
   <p class="lead">Escolhe o modelo do teu segmento, coloca tua marca e vende pelo celular do cliente. <b style="color:var(--txt)">Modelo pronto ou sob medida — tu escolhes.</b></p>
