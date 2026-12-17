@@ -309,7 +309,7 @@ function renderModels(cat){
     <div class="model-body">
       <h3>${m.n}</h3><p>${m.d}</p>
       <div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div>
-      <div class="model-foot"><span class="badge ready">'+(MODELS.index(m)<6?'★ Mais procurado':'Demo pronta')+'</span><span class="go">Testar modelo →</span></div>
+      <div class="model-foot"><span class="badge ready">${MODELS.index(m)<6?'★ Mais procurado':'Demo pronta'}</span><span class="go">Testar modelo →</span></div>
     </div>
   </button>`).join('');
   const SLUGS={"Supermercado & Mercearia":"mercado","Loja & Catálogo":"loja","Farmácia & Manipulação":"farmacia","Restaurante & Delivery":"restaurante","Distribuidora & Atacado":"distribuidora","Assinatura & Recorrência":"assinatura","Barbearia, Salão & Estética":"barbearia","Clínica & Profissionais":"clinica","Pet Shop & Veterinária":"pet","Serviços & Orçamento":"servicos","Academia & Personal":"academia","Comunidade & Grupos":"midia"};
