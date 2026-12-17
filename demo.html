@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demonstração — App Aqui Manaus</title>
+<meta name="description" content="Teste o modelo do teu negócio funcionando: navegue, monte o pedido, agende e veja como fica com a tua marca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0d;--card:#14171d;--line:rgba(255,255,255,.09);--txt:#f4f5f2;--mut:#9aa1ab;--lime:#c8f169;--acc:#22c55e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Sora',sans-serif}
+.layout{max-width:1120px;margin:0 auto;padding:34px 22px 60px;display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:start}
+@media(max-width:880px){.layout{grid-template-columns:1fr;padding-top:18px;gap:26px}}
+.back{color:var(--mut);font-size:14px;font-weight:500}
+.back:hover{color:var(--txt)}
+.info{padding-top:44px}
+@media(max-width:880px){.info{padding-top:6px;order:2}}
+.kicker{color:var(--lime);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.info h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.03em;line-height:1.06;margin:14px 0 16px}
+.info p{color:var(--mut);line-height:1.7;font-size:16px;max-width:480px}
+.feats{margin:28px 0;display:grid;gap:0;max-width:480px}
+.feats li{list-style:none;padding:13px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:11px}
+.feats li::before{content:"✓";color:var(--lime);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#0a0b0d;font-weight:600;font-size:15px;padding:15px 28px;border-radius:100px;border:0;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line);margin-left:10px}
+.note{color:var(--mut);font-size:13px;margin-top:20px;line-height:1.6;max-width:460px}
+
+/* phone */
+.phone-wrap{position:sticky;top:26px}
+@media(max-width:880px){.phone-wrap{position:static;order:1}}
+.phone{width:min(400px,100%);margin:0 auto;height:min(800px,calc(100vh - 52px));min-height:620px;background:#f7f7f4;color:#14161a;border-radius:44px;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 8px #0d0f12;overflow:hidden;display:flex;flex-direction:column;position:relative}
+@media(max-width:880px){.phone{height:78vh}}
+.app-scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.app-scroll::-webkit-scrollbar{display:none}
+.app-head{padding:30px 20px 16px;background:#fff;border-bottom:1px solid #eceee8}
+.demo-tag{display:inline-block;background:#14161a;color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px;margin-bottom:12px}
+.app-head h2{font-size:23px;letter-spacing:-.02em}
+.app-head .tag{color:#6b7280;font-size:13px;margin-top:3px}
+.search{margin-top:15px;background:#f0f1ec;border-radius:13px;padding:12px 15px;color:#8a9099;font-size:13.5px}
+.cats{display:flex;gap:8px;padding:15px 20px 4px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1px solid #e3e6de;background:#fff;padding:8px 15px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;color:#3c424b}
+.cat.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sec-t{font-family:'Sora';font-size:16px;padding:20px 20px 12px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px 24px}
+.item{background:#fff;border:1px solid #eceee8;border-radius:18px;padding:12px;display:flex;flex-direction:column}
+.thumb{height:82px;border-radius:13px;display:grid;place-items:center;font-size:38px;margin-bottom:11px}
+.item h3{font-size:13.5px;line-height:1.3}
+.item .d{font-size:11.5px;color:#8a9099;line-height:1.45;margin:4px 0 10px;flex:1}
+.item .pr{display:flex;align-items:center;justify-content:space-between}
+.item .pr b{font-size:14.5px}
+.add{width:32px;height:32px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:18px;font-weight:700;cursor:pointer;line-height:1}
+.add:active{transform:scale(.92)}
+.qty{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+.qty button{width:28px;height:28px;border-radius:50%;border:0;background:#eef0ea;font-size:16px;cursor:pointer;font-weight:700}
+.list{padding:0 20px 24px;display:grid;gap:11px}
+.rowcard{background:#fff;border:1px solid #eceee8;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer;text-align:left;width:100%;font-family:'Inter',sans-serif;color:#14161a}
+.rowcard.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.rowcard .thumb{width:56px;height:56px;flex:none;margin:0;font-size:27px;border-radius:14px}
+.rowcard h3{font-size:14.5px}
+.rowcard .d{font-size:12px;color:#8a9099;margin-top:3px;line-height:1.45}
+.rowcard .pr{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 6px}
+.chip{border:1px solid #e3e6de;background:#fff;padding:9px 15px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;color:#3c424b}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.post{background:#fff;border:1px solid #eceee8;border-radius:18px;padding:17px}
+.post .who{display:flex;gap:11px;align-items:center;margin-bottom:11px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:19px;flex:none}
+.post .who b{font-size:13.5px;display:block}
+.post .who span{font-size:11.5px;color:#8a9099}
+.post p{font-size:14px;line-height:1.6}
+.post .acts{display:flex;gap:16px;margin-top:13px}
+.post .acts button{border:0;background:none;font-size:13px;font-weight:600;color:#6b7280;cursor:pointer;font-family:'Inter',sans-serif}
+.post .acts button.liked{color:#e11d48}
+.bottombar{padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eceee8}
+.cta{width:100%;background:var(--acc);color:#fff;border:0;border-radius:16px;padding:16px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;display:flex;justify-content:space-between}
+.cta:disabled{background:#d8dcd2;cursor:default}
+.sheet{position:absolute;inset:0;background:rgba(10,11,13,.55);display:none;align-items:flex-end;z-index:5}
+.sheet.open{display:flex}
+.sheet-in{background:#fff;width:100%;border-radius:26px 26px 0 0;padding:24px 22px 30px;max-height:88%;overflow-y:auto}
+.sheet-in h3{font-size:19px;margin-bottom:16px}
+.sline{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px solid #f0f1ec;color:#3c424b}
+.sline.total{font-weight:700;color:#14161a;font-size:15.5px}
+.pay{display:flex;gap:9px;margin:17px 0}
+.pay button{flex:1;border:1px solid #e3e6de;background:#fff;border-radius:13px;padding:13px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:'Inter',sans-serif}
+.pay button.on{border-color:var(--acc);background:#f2fbf5;color:#14532d}
+.success{text-align:center;padding:16px 0 4px}
+.success .ok{width:74px;height:74px;border-radius:50%;background:var(--acc);color:#fff;font-size:36px;display:grid;place-items:center;margin:0 auto 18px}
+.success h3{font-size:21px;margin-bottom:8px}
+.success p{color:#6b7280;font-size:14px;line-height:1.65}
+.close-x{float:right;border:0;background:#f0f1ec;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="info">
+    <a class="back" href="index.html#modelos">← Voltar pra vitrine</a>
+    <div style="height:30px"></div>
+    <span class="kicker" id="i-kicker">Modelo demonstrativo</span>
+    <h1 id="i-title"></h1>
+    <p id="i-desc"></p>
+    <ul class="feats" id="i-feats"></ul>
+    <a class="btn" id="i-cta" href="index.html#montar">Quero esse modelo →</a>
+    <a class="btn btn-ghost" href="index.html#modelos">Ver outros</a>
+    <p class="note">Isso é uma demonstração com marca e produtos fictícios. No teu app entram teu nome, tua logo, teus produtos e teus preços — e o pedido chega de verdade no teu painel.</p>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="app-scroll" id="scroll"></div>
+      <div class="bottombar" id="bottombar"></div>
+      <div class="sheet" id="sheet"><div class="sheet-in" id="sheet-in"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEMOS={
+mercado:{model:"Mercado & Feira",brand:"Mercado Bom Preço",tag:"Feira em casa, todo dia · Seg a sáb, 6h às 13h",acc:"#16a34a",type:"shop",desc:"O cliente monta a cesta pelo celular, paga no Pix e escolhe retirada ou entrega. Tu recebes o pedido pronto, sem anotar nada no caderno.",feats:["Catálogo por setor, com busca","Cesta, Pix e entrega ou retirada","Painel com pedidos e preços","Promoções e cesta da semana"],cats:["Tudo","Frutas","Verduras","Mercearia","Padaria"],items:[
+["Banana prata","Cacho · aprox. 1kg",8.99,"Frutas","🍌","#fef3c7"],["Maçã gala","Unidade selecionada",3.49,"Frutas","🍎","#fee2e2"],["Tomate","Kg · maduro no ponto",9.99,"Verduras","🍅","#fee2e2"],["Cenoura","Kg · fresca do dia",6.99,"Verduras","🥕","#ffedd5"],["Arroz branco 5kg","Tipo 1 · pacote",24.99,"Mercearia","🍚","#f3f4f6"],["Café torrado 500g","Moído na hora",18.99,"Mercearia","☕","#ede9fe"],["Pão francês","Unidade · sai às 6h",1.25,"Padaria","🥖","#fef3c7"],["Bolo de milho","Fatia generosa",7.99,"Padaria","🍰","#fef9c3"]]},
+loja:{model:"Loja & Catálogo",brand:"Loja da Ana",tag:"Novidades toda semana · Enviamos pra toda Manaus",acc:"#db2777",type:"shop",desc:"Vitrine bonita com tamanhos, cores e pedido direto. O cliente escolhe, paga e tu só separa e entrega.",feats:["Vitrine com fotos e tamanhos","Pedido e Pix dentro do app","Cupom de primeira compra","Painel de produtos e vendas"],cats:["Tudo","Vestidos","Blusas","Calças","Acessórios"],items:[
+["Vestido midi floral","P, M e G · 3 cores",119.99,"Vestidos","👗","#fce7f3"],["Vestido longo festa","Tamanhos 36 ao 44",189.99,"Vestidos","👗","#ede9fe"],["Blusa canelada","P ao GG · básica",49.99,"Blusas","👚","#fef3c7"],["Camisa social","Algodão · slim",89.99,"Blusas","👔","#dbeafe"],["Calça jeans reta","36 ao 46",139.99,"Calças","👖","#dbeafe"],["Short alfaiataria","P, M e G",79.99,"Calças","🩳","#f3f4f6"],["Bolsa transversal","Couro sintético",99.99,"Acessórios","👜","#ffedd5"],["Brinco argola","Folheado a ouro",34.99,"Acessórios","✨","#fef9c3"]]},
+marketplace:{model:"Marketplace",brand:"Achados da Cidade",tag:"Pediu até às 13h, chegou hoje",acc:"#ea580c",type:"shop",desc:"Catálogo grande com busca rápida, avaliações e checkout completo — a experiência dos grandes marketplaces, com a tua marca.",feats:["Busca e categorias rápidas","Avaliações de clientes","Frete fixo e regra de horário","Checkout com Pix"],cats:["Tudo","Eletrônicos","Casa","Beleza","Esporte"],items:[
+["Fone bluetooth","Até 30h de bateria",129.99,"Eletrônicos","🎧","#dbeafe"],["Caixa de som portátil","À prova de respingos",179.99,"Eletrônicos","🔊","#ede9fe"],["Air fryer 5L","Digital · 127V",429.99,"Casa","🍟","#ffedd5"],["Jogo de panelas","5 peças antiaderentes",299.99,"Casa","🍳","#f3f4f6"],["Perfume importado","100ml · original",249.99,"Beleza","🧴","#fce7f3"],["Kit skincare","3 passos · todos os tipos",119.99,"Beleza","🧖","#fef3c7"],["Tênis corrida","34 ao 43",219.99,"Esporte","👟","#dcfce7"],["Garrafa térmica 1L","Gelada por 24h",69.99,"Esporte","🍶","#dbeafe"]]},
+restaurante:{model:"Restaurante & Delivery",brand:"Sabor da Casa",tag:"Aberto até às 23h · Entrega em 40–60 min",acc:"#dc2626",type:"shop",desc:"Cardápio com adicionais, combo e pedido organizado por horário. Chega de pedido perdido no meio da conversa do WhatsApp.",feats:["Cardápio com adicionais","Combo e promoção do dia","Pix e taxa de entrega","Painel de pedidos em tempo real"],cats:["Tudo","Pratos","Lanches","Bebidas","Sobremesas"],items:[
+["Pirarucu de casaca","Serve 2 pessoas",89.99,"Pratos","🐟","#dbeafe"],["Frango grelhado","Com arroz e salada",34.99,"Pratos","🍗","#fef3c7"],["X-salada artesanal","Blend 180g · brioche",29.99,"Lanches","🍔","#ffedd5"],["Pizza calabresa","Grande · 8 fatias",64.99,"Lanches","🍕","#fee2e2"],["Suco de cupuaçu","500ml · natural",14.99,"Bebidas","🥤","#fef9c3"],["Refrigerante 1L","Gelado",9.99,"Bebidas","🥤","#fee2e2"],["Pudim de leite","Fatia",12.99,"Sobremesas","🍮","#fef3c7"],["Açaí 500ml","Com granola e banana",24.99,"Sobremesas","🫐","#ede9fe"]]},
+distribuidora:{model:"Distribuidora & Atacado",brand:"Distribuidora Norte",tag:"Preço de atacado · Pedido mínimo R$ 200",acc:"#0284c7",type:"shop",desc:"Teu cliente lojista monta o pedido B2B com tabela de preço e quantidade, e tu organizas a rota de entrega sem planilha.",feats:["Tabela de preço por cliente","Quantidade mínima por item","Rota e dia de entrega","Histórico de pedidos do lojista"],cats:["Tudo","Bebidas","Limpeza","Alimentos","Descartáveis"],items:[
+["Refrigerante 2L","Fardo com 6",41.94,"Bebidas","🥤","#fee2e2"],["Água mineral 500ml","Pacote com 12",14.99,"Bebidas","💧","#dbeafe"],["Detergente 500ml","Caixa com 24",59.99,"Limpeza","🧴","#dcfce7"],["Sabão em pó 1kg","Fardo com 10",119.99,"Limpeza","🧺","#ede9fe"],["Arroz 5kg","Fardo com 6",139.99,"Alimentos","🍚","#f3f4f6"],["Óleo de soja 900ml","Caixa com 20",149.99,"Alimentos","🫙","#fef3c7"],["Copo descartável","Pacote 100un · 300ml",12.99,"Descartáveis","🥤","#f3f4f6"],["Marmita alumínio","Pacote 100un",44.99,"Descartáveis","🍱","#ffedd5"]]},
+assinatura:{model:"Assinatura & Recorrência",brand:"Assinatura da Manhã",tag:"Todo dia na tua porta · Seg a sáb",acc:"#ca8a04",type:"plan",desc:"O cliente assina o plano, escolhe os dias e a janela de entrega, e paga uma vez por semana. Receita previsível pra ti, comodidade pra ele.",feats:["Planos semanais e mensais","Dias e janela de entrega","Pix recorrente","Cliente pausa quando viajar"],plans:[
+["Plano Essencial","O básico todo dia, sem pensar",19.99,"/semana","🥖"],["Plano Família","Pra casa cheia, com reforço no sábado",39.99,"/semana","🧺"],["Plano Premium","Completo, com itens especiais",59.99,"/semana","⭐"]]},
+barbearia:{model:"Barbearia, Salão & Estética",brand:"Studio Corte Fino",tag:"Agende seu horário · Ter a sáb",acc:"#4f46e5",type:"agenda",desc:"O cliente escolhe serviço, profissional e horário, e recebe lembrete. Tua agenda cheia sem depender de responder mensagem o dia todo.",feats:["Agenda por profissional","Lembrete automático","Sinal via Pix pra garantir","Histórico do cliente"],pros:["Rafael","Diego","Lucas"],items:[
+["Corte social","Tesoura e máquina · 40 min",40,"💈","#e0e7ff"],["Barba completa","Toalha quente · 30 min",35,"🧔","#f3f4f6"],["Corte + barba","Combo · 1h10",65,"✂️","#fef3c7"],["Pigmentação","Acabamento natural · 30 min",45,"🎨","#ede9fe"]]},
+clinica:{model:"Clínica & Profissionais",brand:"Clínica Vida",tag:"Cuidado perto de ti · Seg a sex",acc:"#0891b2",type:"agenda",desc:"Horários, confirmação e retorno organizados. O paciente marca sozinho e tua recepção respira.",feats:["Agenda por especialidade","Confirmação automática","Lembrete de retorno","Ficha do paciente"],pros:["Dra. Paula","Dr. André","Dra. Camila"],items:[
+["Consulta clínica geral","Primeira vez · 40 min",180,"🩺","#cffafe"],["Retorno","Em até 30 dias · 20 min",0,"🔁","#dcfce7"],["Avaliação completa","Exames + consulta",320,"📋","#dbeafe"],["Teleconsulta","Por vídeo · 30 min",150,"📱","#ede9fe"]]},
+pet:{model:"Pet Shop & Veterinária",brand:"Pet Amigo",tag:"Tudo pro teu pet · Banho, tosa e produtos",acc:"#059669",type:"agenda",desc:"Agenda de banho e tosa, produtos e histórico do pet num lugar só. O tutor marca em segundos e volta sempre.",feats:["Agenda de banho e tosa","Produtos com entrega","Histórico e vacinas do pet","Lembrete de banho vencido"],pros:["Equipe banho","Dra. Júlia (vet)"],items:[
+["Banho completo","Com hidratação · 1h",55,"🛁","#d1fae5"],["Banho + tosa","Tesoura · 2h",95,"✂️","#fef3c7"],["Consulta veterinária","Avaliação geral",150,"🐾","#dcfce7"],["Vacina V10","Com carteirinha",120,"💉","#fee2e2"]]},
+servicos:{model:"Serviços & Orçamento",brand:"Oficina Central",tag:"Orçamento sem sair de casa",acc:"#57534e",type:"agenda",desc:"O cliente pede orçamento, acompanha o status do serviço e aprova pelo app. Transparência que vira confiança — e retorno.",feats:["Pedido de orçamento com foto","Status do serviço em tempo real","Aprovação pelo app","Histórico do cliente"],pros:["Equipe técnica"],items:[
+["Revisão completa","Freios, óleo e suspensão",250,"🔧","#f3f4f6"],["Troca de óleo","Óleo + filtro inclusos",189,"🛢️","#fef3c7"],["Diagnóstico eletrônico","Scanner completo",120,"💻","#dbeafe"],["Alinhamento e balanceamento","Os 4 pneus",160,"🛞","#e7e5e4"]]},
+academia:{model:"Academia & Personal",brand:"Academia Força",tag:"Treina com a gente · 5h às 23h",acc:"#b91c1c",type:"plan",desc:"Planos, check-in e aulas no app do aluno. Menos inadimplência, mais gente treinando — e pagando em dia.",feats:["Planos com Pix recorrente","Check-in e grade de aulas","Acompanhamento do aluno","Aviso de vencimento automático"],plans:[
+["Mensal","Sem fidelidade",99.99,"/mês","🏋️"],["Trimestral","Economiza 15%",254.99,"/trimestre","💪"],["Anual","Melhor custo do ano",839.99,"/ano","🏆"]]},
+midia:{model:"Mídia, Igreja & Comunidade",brand:"Comunidade Viva",tag:"Avisos, encontros e conteúdo",acc:"#7c3aed",type:"feed",desc:"Teu canal próprio: conteúdo, avisos e eventos sem depender do algoritmo de rede social. Quem é da comunidade, tá dentro.",feats:["Feed de conteúdo próprio","Eventos com confirmação","Avisos direto no celular","Membros e grupos"],posts:[
+["Equipe Comunidade Viva","Hoje, 8h","📣","#ede9fe","Domingo tem encontro especial às 9h, com café compartilhado depois. Confirma tua presença aqui no app pra gente se organizar."],
+["Equipe Comunidade Viva","Ontem, 19h","🎥","#fce7f3","A gravação do último encontro já tá disponível na área de conteúdo. Assiste quando quiser, de onde estiver."],
+["Equipe Comunidade Viva","Segunda, 12h","🤝","#dcfce7","Mutirão de sábado confirmado: vamos organizar o salão e montar as cestas do mês. Quem puder ajudar, chega às 8h."]]}
+};
+
+const slug=new URLSearchParams(location.search).get('m')||'mercado';
+const D=DEMOS[slug]||DEMOS.mercado;
+document.documentElement.style.setProperty('--acc',D.acc);
+document.title=D.model+' — Demonstração App Aqui Manaus';
+document.getElementById('i-title').textContent=D.model;
+document.getElementById('i-desc').textContent=D.desc;
+document.getElementById('i-feats').innerHTML=D.feats.map(f=>'<li>'+f+'</li>').join('');
+document.getElementById('i-cta').href='index.html?modelo='+encodeURIComponent(D.model)+'#montar';
+const money=v=>'R$ '+v.toFixed(2).replace('.',',');
+const scroll=document.getElementById('scroll'), bar=document.getElementById('bottombar');
+const sheet=document.getElementById('sheet'), sheetIn=document.getElementById('sheet-in');
+let cart={}, cat='Tudo', selService=null, selPro=null, selDay=null, selTime=null, selPlan=null;
+const head=()=>'<div class="app-head"><span class="demo-tag">Demonstração</span><h2>'+D.brand+'</h2><div class="tag">'+D.tag+'</div>'+(D.type=='shop'?'<div class="search">🔍 Buscar produto…</div>':'')+'</div>';
+function openSheet(html){sheetIn.innerHTML=html;sheet.classList.add('open');}
+function closeSheet(){sheet.classList.remove('open');}
+sheet.onclick=e=>{if(e.target===sheet)closeSheet();};
+function success(t,p){openSheet('<div class="success"><div class="ok">✓</div><h3>'+t+'</h3><p>'+p+'</p><button class="cta" style="margin-top:22px;justify-content:center" onclick="closeSheet()">Continuar explorando</button></div>');}
+
+function renderShop(){
+  const items=D.items.filter(i=>cat=='Tudo'||i[3]==cat);
+  scroll.innerHTML=head()+'<div class="cats">'+D.cats.map(c=>'<button class="cat'+(c==cat?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join('')+'</div>'
+    +'<div class="sec-t">'+(cat=='Tudo'?'Destaques de hoje':cat)+'</div><div class="items">'
+    +items.map(i=>{const idx=D.items.indexOf(i),q=cart[idx]||0;return '<div class="item"><div class="thumb" style="background:'+i[5]+'">'+i[4]+'</div><h3>'+i[0]+'</h3><div class="d">'+i[1]+'</div><div class="pr"><b>'+money(i[2])+'</b>'
+      +(q?'<span class="qty"><button onclick="chg('+idx+',-1)">−</button>'+q+'<button onclick="chg('+idx+',1)">+</button></span>':'<button class="add" onclick="chg('+idx+',1)">+</button>')
+      +'</div></div>';}).join('')+'</div>';
+  const n=Object.values(cart).reduce((a,b)=>a+b,0),tot=Object.entries(cart).reduce((a,[i,q])=>a+D.items[i][2]*q,0);
+  bar.innerHTML='<button class="cta" '+(n?'':'disabled')+' onclick="checkout()"><span>'+(n?'Ver pedido · '+n+(n>1?' itens':' item'):'Adiciona um item pra começar')+'</span><span>'+(n?money(tot):'')+'</span></button>';
+}
+function setCat(c){cat=c;renderShop();}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderShop();}
+function checkout(){
+  const rows=Object.entries(cart).map(([i,q])=>'<div class="sline"><span>'+q+'× '+D.items[i][0]+'</span><b>'+money(D.items[i][2]*q)+'</b></div>').join('');
+  const tot=Object.entries(cart).reduce((a,[i,q])=>a+D.items[i][2]*q,0);
+  openSheet('<button class="close-x" onclick="closeSheet()">✕</button><h3>Teu pedido</h3>'+rows
+    +'<div class="sline"><span>Entrega</span><b>'+money(7.99)+'</b></div><div class="sline total"><span>Total</span><b>'+money(tot+7.99)+'</b></div>'
+    +'<div class="pay"><button class="on">Pix</button><button>Cartão</button><button>Na entrega</button></div>'
+    +'<button class="cta" style="justify-content:center" onclick="success(\'Pedido confirmado!\',\'Na demonstração é só um teste — no teu app, esse pedido chega na hora no teu painel, com pagamento confirmado.\')">Confirmar pedido</button>');
+}
+function renderAgenda(){
+  const days=['Hoje','Amanhã','Sábado','Segunda'],times=['9h','10h','11h','14h','15h','16h','17h'];
+  scroll.innerHTML=head()+'<div class="sec-t">Escolhe o serviço</div><div class="list">'
+    +D.items.map((i,idx)=>'<button class="rowcard'+(selService==idx?' sel':'')+'" onclick="selService='+idx+';renderAgenda()"><span class="thumb" style="background:'+i[4]+'">'+i[3]+'</span><span><h3>'+i[0]+'</h3><span class="d">'+i[1]+'</span></span><span class="pr">'+(i[2]?money(i[2]):'Grátis')+'</span></button>').join('')
+    +'</div><div class="sec-t">Com quem?</div><div class="chips">'+D.pros.map(p=>'<button class="chip'+(selPro==p?' on':'')+'" onclick="selPro=\''+p+'\';renderAgenda()">'+p+'</button>').join('')+'</div>'
+    +'<div class="sec-t">Qual dia?</div><div class="chips">'+days.map(d=>'<button class="chip'+(selDay==d?' on':'')+'" onclick="selDay=\''+d+'\';renderAgenda()">'+d+'</button>').join('')+'</div>'
+    +'<div class="sec-t">Que horas?</div><div class="chips" style="padding-bottom:26px">'+times.map(t=>'<button class="chip'+(selTime==t?' on':'')+'" onclick="selTime=\''+t+'\';renderAgenda()">'+t+'</button>').join('')+'</div>';
+  const ok=selService!=null&&selPro&&selDay&&selTime;
+  bar.innerHTML='<button class="cta" '+(ok?'':'disabled')+' onclick="success(\'Horário reservado!\',\''+(ok?D.items[selService][0]+' com '+selPro+', '+selDay.toLowerCase()+' às '+selTime+'. Na demonstração é um teste — no teu app, a reserva cai direto na tua agenda com lembrete pro cliente.':'')+'\')"><span>'+(ok?'Confirmar horário':'Escolhe serviço, dia e hora')+'</span><span>'+(ok?selDay+' · '+selTime:'')+'</span></button>';
+}
+function renderPlan(){
+  scroll.innerHTML=head()+'<div class="sec-t">Escolhe teu plano</div><div class="list">'
+    +D.plans.map((p,idx)=>'<button class="rowcard'+(selPlan==idx?' sel':'')+'" onclick="selPlan='+idx+';renderPlan()"><span class="thumb" style="background:#fef3c7">'+p[4]+'</span><span><h3>'+p[0]+'</h3><span class="d">'+p[1]+'</span></span><span class="pr">'+money(p[2])+'<small style="color:#8a9099;font-weight:500">'+p[3]+'</small></span></button>').join('')
+    +'</div><div class="sec-t">Como funciona</div><div class="list">'
+    +[['1','Assina em 1 minuto','Escolhe o plano e paga no Pix.'],['2','A gente entrega / libera','No ritmo do plano, sem tu pedir de novo.'],['3','Pausa quando quiser','Viajou? Pausa no app, sem multa.']].map(s=>'<div class="rowcard" style="cursor:default"><span class="thumb" style="background:#f0f1ec;font-family:Sora;font-weight:800;font-size:18px">'+s[0]+'</span><span><h3>'+s[1]+'</h3><span class="d">'+s[2]+'</span></span></div>').join('')+'</div>';
+  bar.innerHTML='<button class="cta" '+(selPlan!=null?'':'disabled')+' onclick="success(\'Assinatura ativada!\',\'Na demonstração é um teste — no teu app, o cliente assina, paga no Pix e a cobrança se repete sozinha.\')"><span>'+(selPlan!=null?'Assinar '+D.plans[selPlan][0]:'Escolhe um plano')+'</span><span>'+(selPlan!=null?money(D.plans[selPlan][2])+D.plans[selPlan][3]:'')+'</span></button>';
+}
+function renderFeed(){
+  scroll.innerHTML=head()+'<div class="sec-t">Novidades</div><div class="list">'
+    +D.posts.map((p,idx)=>'<article class="post"><div class="who"><span class="avatar" style="background:'+p[3]+'">'+p[2]+'</span><span><b>'+p[0]+'</b><span>'+p[1]+'</span></span></div><p>'+p[4]+'</p><div class="acts"><button id="like'+idx+'" onclick="this.classList.toggle(\'liked\');this.textContent=this.classList.contains(\'liked\')?\'♥ Curtido\':\'♡ Curtir\'">♡ Curtir</button><button onclick="success(\'Presença confirmada!\',\'Na demonstração é um teste — no teu app, tu vês quem confirmou e te organizas com número real.\')">✓ Vou participar</button></div></article>').join('')+'</div>';
+  bar.innerHTML='<button class="cta" style="justify-content:center" onclick="success(\'Bem-vindo à comunidade!\',\'Na demonstração é um teste — no teu app, cada membro entra no teu canal próprio, sem depender de rede social.\')">Entrar pra comunidade</button>';
+}
+({shop:renderShop,agenda:renderAgenda,plan:renderPlan,feed:renderFeed})[D.type]();
+</script>
+</body>
+</html>

@@ -165,11 +165,11 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
   <h1>Teu negócio merece um app. <em>Ele nasce aqui.</em></h1>
   <p class="lead">Escolhe o modelo do teu segmento, coloca tua marca e começa a vender, agendar e fidelizar pelo celular do cliente — sem depender só de marketplace e sem projeto infinito de agência.</p>
   <div class="hero-cta">
-    <a class="btn" href="#modelos">Ver os modelos ↓</a>
+    <a class="btn" href="#modelos">Testar um modelo ↓</a>
     <a class="btn btn-ghost" href="#como">Como funciona</a>
   </div>
   <div class="hero-meta">
-    <div><b>12</b><span>modelos por segmento</span></div>
+    <div><b>12</b><span>modelos pra testar agora</span></div>
     <div><b>Pix</b><span>pagamento dentro do app</span></div>
     <div><b>Tua marca</b><span>nome, cores e logo teus</span></div>
     <div><b>Painel</b><span>tu controlas tudo</span></div>
@@ -182,7 +182,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
   <div class="sec-head reveal">
     <span class="kicker">Vitrine de modelos</span>
     <h2>Qual é o teu negócio?</h2>
-    <p>Cada modelo já nasce com a estrutura do segmento: telas, fluxo de pedido ou agenda, pagamento e painel. Tu escolhes, a gente coloca tua marca e ajusta do teu jeito.</p>
+    <p>Cada modelo já nasce com a estrutura do segmento: telas, fluxo de pedido ou agenda, pagamento e painel. <b style="color:var(--txt)">Clica num modelo e testa ele funcionando</b> — depois a gente coloca tua marca e ajusta do teu jeito.</p>
   </div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
@@ -305,14 +305,12 @@ function renderModels(cat){
     <div class="model-body">
       <h3>${m.n}</h3><p>${m.d}</p>
       <div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div>
-      <div class="model-foot"><span class="badge ${m.ready?'ready':'order'}">${m.ready?'Pronto pra adaptar':'Sob encomenda'}</span><span class="go">Quero esse →</span></div>
+      <div class="model-foot"><span class="badge ready">Demo pronta</span><span class="go">Testar modelo →</span></div>
     </div>
   </button>`).join('');
+  const SLUGS={"Mercado & Feira":"mercado","Loja & Catálogo":"loja","Marketplace":"marketplace","Restaurante & Delivery":"restaurante","Distribuidora & Atacado":"distribuidora","Assinatura & Recorrência":"assinatura","Barbearia, Salão & Estética":"barbearia","Clínica & Profissionais":"clinica","Pet Shop & Veterinária":"pet","Serviços & Orçamento":"servicos","Academia & Personal":"academia","Mídia, Igreja & Comunidade":"midia"};
   grid.querySelectorAll('.model').forEach(el=>el.onclick=()=>{
-    selModel=el.dataset.n;
-    document.getElementById('f-modelo').value=selModel;
-    renderModels(cat); sync();
-    document.getElementById('montar').scrollIntoView({behavior:'smooth'});
+    location.href='demo.html?m='+SLUGS[el.dataset.n];
   });
 }
 filters.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
@@ -324,6 +322,8 @@ renderModels('todos');
 const sel=document.getElementById('f-modelo');
 sel.innerHTML=MODELS.map(m=>`<option>${m.n}</option>`).join('');
 sel.onchange=()=>{selModel=sel.value;renderModels(document.querySelector('.chip.on').dataset.c);sync();};
+const _pm=new URLSearchParams(location.search).get('modelo');
+if(_pm&&MODELS.some(m=>m.n===_pm)){selModel=_pm;sel.value=_pm;renderModels('todos');}
 
 const featsEl=document.getElementById('feats');
 featsEl.innerHTML=FEATS.map(f=>`<button class="feat${selFeats.has(f)?' on':''}" data-f="${f}">${f}</button>`).join('');
