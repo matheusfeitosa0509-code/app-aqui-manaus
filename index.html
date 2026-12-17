@@ -242,6 +242,15 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 .cf-dots i.on{background:var(--lime);width:26px;border-radius:100px}
 .cf-hint{text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px;letter-spacing:.04em}
 @media(min-width:760px){.model{flex-basis:38%}.grid{padding-left:31%;padding-right:31%}}
+
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bento-card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:26px;padding:28px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.bento-card:hover{transform:translateY(-5px);border-color:rgba(163,230,53,.45)}
+.bento-card.big{grid-column:span 2;background:radial-gradient(600px 260px at 15% 0%,rgba(163,230,53,.16),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.b-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(163,230,53,.13);color:var(--lime);font-size:20px;margin-bottom:16px}
+.bento-card h3{font-family:'Sora';font-size:19px;margin-bottom:9px}
+.bento-card p{color:var(--mut);font-size:14.5px;line-height:1.65}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.bento-card.big{grid-column:span 1}}
 </style>
 </head>
 <body>
@@ -249,9 +258,9 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 <nav><div class="wrap nav-in">
   <a class="logo" href="#"><span class="logo-mark">A</span>App&nbsp;Aqui<span>&nbsp;Manaus</span></a>
   <div class="nav-links">
-    <a href="#modelos">Modelos</a><a href="#como">Como funciona</a><a href="#montar">Montar o meu</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
+    <a href="#modelos">Portfólio</a><a href="#diferenciais">Soluções</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
   </div>
-  <a class="btn" href="#montar">Quero meu app</a>
+  <a class="btn" href="#montar">Solicitar orçamento</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -312,6 +321,16 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
   <p class="cf-hint">← arrasta pro lado e flutua entre os modelos →</p>
 </div></section>
 
+<section id="diferenciais" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Diferenciais</span><h2>Não é só bonito.<br>É feito pra vender.</h2></div>
+  <div class="bento">
+    <div class="bento-card big reveal"><span class="b-ico">✦</span><h3>Design exclusivo do teu segmento</h3><p>Nada de template genérico mudando só a cor: cada modelo nasce do jeito que o cliente daquele ramo compra — cardápio que desliza, agenda que encaixa, catálogo que flutua.</p></div>
+    <div class="bento-card reveal"><span class="b-ico">▣</span><h3>100% no celular</h3><p>Rápido, leve e pensado pro polegar do cliente, do primeiro toque ao Pix.</p></div>
+    <div class="bento-card reveal"><span class="b-ico">◎</span><h3>Encontrado no Google</h3><p>Teu app com domínio próprio e estrutura pra aparecer quando procurarem teu negócio em Manaus.</p></div>
+    <div class="bento-card reveal"><span class="b-ico">⬢</span><h3>Checkout próprio, sem comissão</h3><p>Pix e cartão caem direto pra ti. Sem terceiro no meio do teu dinheiro.</p></div>
+    <div class="bento-card reveal"><span class="b-ico">↻</span><h3>Suporte e manutenção contínua</h3><p>Atualização, ajuste e ajuda de gente daqui — teu app evolui junto com a loja.</p></div>
+  </div>
+</div></section>
 <section class="how" id="como"><div class="wrap">
   <div class="sec-head reveal">
     <span class="kicker">Como funciona</span>
@@ -512,7 +531,7 @@ function setupModelFlow(SLUGS){
   const m=MODELS.find(x=>x.n===cards[best].dataset.n);
   if(m&&det.dataset.n!==m.n){det.dataset.n=m.n;selModel=m.n;
    const selEl=document.getElementById('f-modelo');if(selEl)selEl.value=m.n;
-   det.innerHTML=`<span class="badge ready">★ Mais procurado</span><h3>${m.n}</h3><p>${m.d}</p><div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="demo.html?m=${SLUGS[m.n]}">Testar ao vivo →</a>`;
+   det.innerHTML=`<span class="badge ready">★ Mais procurado</span><h3>${m.n}</h3><p>${m.d}</p><div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="demo.html?m=${SLUGS[m.n]}">Testar ao vivo →</a> <a class="btn btn-ghost" href="#montar">Quero um igual</a>`;
    try{renderFeats();sync();}catch(e){}}
  }
  grid.onscroll=()=>requestAnimationFrame(paint);
