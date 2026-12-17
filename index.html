@@ -231,7 +231,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 <div class="showcase">
  <a class="show-phone" href="demo.html?m=restaurante"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=75"><b>Sabor da Casa</b><span>Restaurante · cardápio e sacola</span></a>
  <a class="show-phone" href="demo.html?m=barbearia"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=75"><b>Studio Corte Fino</b><span>Barbearia · agenda e preços</span></a>
- <a class="show-phone" href="demo.html?m=pet"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=75"><b>Amigo Fiel</b><span>Pet · perfil e histórico</span></a>
+ <a class="show-phone" href="demo.html?m=estetica"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=75"><b>Espaço Serena</b><span>Estética · tratamentos e pacotes</span></a>
 </div>
 
 <section><div class="wrap"><div class="sec-head"><span class="kicker">Por que app próprio</span><h2>Marketplace aluga cliente.<br>App próprio constrói clientela.</h2></div>
@@ -345,9 +345,9 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 <script>
 const MODELS=[
 {n:"Restaurante & Delivery",c:"vender",d:"Cardápio com adicionais, combo, tempo de preparo e entrega organizada.",t:["Cardápio","Adicionais","Delivery"],ready:1,g:"linear-gradient(150deg,#2e1414,#101216)",app:"Sabor da Casa",sub:"Aberto até às 23h",cta:"Fazer pedido"},
-{n:"Barbearia, Salão & Estética",c:"agendar",d:"Agenda por profissional, escolha de serviço e lembrete automático pro cliente.",t:["Agenda","Profissional","Lembrete"],ready:0,g:"linear-gradient(150deg,#1a1a2e,#101216)",app:"Studio Corte Fino",sub:"Agende seu horário",cta:"Agendar"},
-{n:"Clínica & Profissionais",c:"agendar",d:"Horários, confirmação de consulta e retorno sem depender de ligação.",t:["Horários","Confirmação","Retorno"],ready:0,g:"linear-gradient(150deg,#10262b,#101216)",app:"Clínica Vida",sub:"Cuidado perto de ti",cta:"Marcar consulta"},
-{n:"Pet Shop & Veterinária",c:"agendar",d:"Produtos, banho e tosa com agenda e histórico do pet num lugar só.",t:["Produtos","Banho e tosa","Agenda"],ready:0,g:"linear-gradient(150deg,#122e1e,#101216)",app:"Pet Amigo",sub:"Tudo pro teu pet",cta:"Agendar banho"},
+{n:"Barbearia",c:"agendar",d:"Quadro de preços, agenda por barbeiro e lembrete automático pro cliente não faltar.",t:["Agenda","Barbeiro","Lembrete"],ready:0,g:"linear-gradient(150deg,#1a1a2e,#101216)",app:"Studio Corte Fino",sub:"Agende seu horário",cta:"Agendar"},
+{n:"Estética & Massagem",c:"agendar",d:"Tratamentos com preço, pacotes de sessões e agenda sem depender de resposta no WhatsApp.",t:["Tratamentos","Pacotes","Agenda"],ready:0,g:"linear-gradient(150deg,#22301c,#101216)",app:"Espaço Serena",sub:"Teu momento de pausa",cta:"Agendar sessão"},
+{n:"Salão de Beleza",c:"agendar",d:"Unha, cabelo e sobrancelha com agenda por profissional e lembrete pra cliente voltar.",t:["Serviços","Profissional","Agenda"],ready:0,g:"linear-gradient(150deg,#33182a,#101216)",app:"Studio Bela",sub:"Agenda teu horário",cta:"Agendar"},
 {n:"Academia & Personal",c:"fidelizar",d:"Planos, check-in, aulas e acompanhamento do aluno direto no app.",t:["Planos","Check-in","Aulas"],ready:0,g:"linear-gradient(150deg,#2b1212,#101216)",app:"Academia Força",sub:"Treina com a gente",cta:"Ver planos"},
 {n:"Loja & Catálogo",c:"vender",d:"Roupas, utilidades, cosméticos e variedades com vitrine bonita e pedido fácil.",t:["Vitrine","Tamanhos","Pix"],ready:1,g:"linear-gradient(150deg,#2b1a2e,#101216)",app:"Loja da Ana",sub:"Novidades toda semana",cta:"Ver coleção"},
 {n:"Supermercado & Mercearia",c:"vender",d:"Compras da casa com lista salva, recompra rápida e entrega agendada.",t:["Catálogo","Entrega","Pix"],ready:1,g:"linear-gradient(150deg,#1d2b12,#101216)",app:"Super Vale",sub:"Tuas compras em minutos",cta:"Pedir agora"},
@@ -359,9 +359,9 @@ const MODELS=[
 ];
 
 const MINI={"Restaurante & Delivery":[["🍔","X-salada artesanal","R$ 29,90"],["🍕","Pizza calabresa","R$ 64,90"],["🥤","Suco natural 500ml","R$ 14,90"]],
-"Barbearia, Salão & Estética":[["💈","Corte social","R$ 40"],["🧔","Barba completa","R$ 35"],["✂️","Corte + barba","R$ 65"]],
-"Clínica & Profissionais":[["🩺","Consulta geral","Hoje 15h"],["🔁","Retorno","30 dias"],["📱","Teleconsulta","Por vídeo"]],
-"Pet Shop & Veterinária":[["🛁","Banho completo","R$ 55"],["✂️","Banho + tosa","R$ 95"],["💉","Vacina V10","R$ 120"]],
+"Barbearia":[["💈","Corte social","R$ 40"],["🧔","Barba completa","R$ 35"],["✂️","Corte + barba","R$ 65"]],
+"Estética & Massagem":[["💆","Massagem relaxante","R$ 120"],["🌿","Drenagem linfática","R$ 110"],["✨","Limpeza de pele","R$ 140"]],
+"Salão de Beleza":[["💅","Unha em gel","R$ 90"],["💇‍♀️","Escova + hidratação","R$ 80"],["✨","Sobrancelha","R$ 45"]],
 "Academia & Personal":[["🏋️","Funcional","Hoje 18h30"],["💪","Musculação","Livre"],["🏆","Plano anual","-30%"]],
 "Loja & Catálogo":[["👗","Vestido midi","R$ 119,90"],["👖","Calça jeans reta","R$ 139,90"],["👜","Bolsa transversal","R$ 99,90"]],
 "Supermercado & Mercearia":[["🍌","Banana prata kg","R$ 8,99"],["🍚","Arroz 5kg","R$ 24,99"],["☕","Café 500g","R$ 18,99"]],
@@ -372,9 +372,9 @@ const MINI={"Restaurante & Delivery":[["🍔","X-salada artesanal","R$ 29,90"],[
 "Comunidade & Grupos":[["📣","Avisos","Hoje 8h"],["🎥","Ao vivo","Dom 9h"],["🤝","Mutirão","Sábado"]]};
 
 const MINI2={"Restaurante & Delivery":["Combo da casa","2 pratos + bebida hoje","🍔","linear-gradient(120deg,#7f1d1d,#dc2626)",["Pratos","Lanches","Bebidas"]],
-"Barbearia, Salão & Estética":["Corte + barba · R$ 65","Encaixe hoje quando tem vaga","💈","linear-gradient(120deg,#292524,#57534e)",["Cortes","Barba","Combo"]],
-"Clínica & Profissionais":["Próximo horário: hoje 15h","Confirmação automática","🩺","linear-gradient(120deg,#155e75,#0891b2)",["Consultas","Exames","Retorno"]],
-"Pet Shop & Veterinária":["Oi, Thor! 🐶","Banho vencido há 6 dias","🐾","linear-gradient(120deg,#0e7490,#06b6d4)",["Banho","Tosa","Vet"]],
+"Barbearia":["Corte + barba · R$ 65","Encaixe hoje quando tem vaga","💈","linear-gradient(120deg,#292524,#57534e)",["Cortes","Barba","Combo"]],
+"Estética & Massagem":["Pacote 4 sessões","Drenagem com lembrete","💆","linear-gradient(120deg,#5b6b4f,#87986f)",["Massagem","Drenagem","Pele"]],
+"Salão de Beleza":["Sábado quase lotado","Garante teu horário","💅","linear-gradient(120deg,#c26d8a,#e8a2b8)",["Unhas","Cabelo","Sobrancelha"]],
 "Academia & Personal":["🔥 12 dias de sequência","Funcional hoje às 18h30","🏋️","linear-gradient(120deg,#450a0a,#b91c1c)",["Aulas","Planos","Treino"]],
 "Loja & Catálogo":["Nova coleção","Troca fácil em 7 dias","👗","linear-gradient(120deg,#831843,#db2777)",["Vestidos","Blusas","Calças"]],
 "Supermercado & Mercearia":["Entrega hoje, 16h–18h","Tua lista de sempre em 1 toque","🧺","linear-gradient(120deg,#1f5a3d,#2e7d4f)",["Hortifruti","Mercearia","Bebidas"]],
@@ -385,13 +385,13 @@ const MINI2={"Restaurante & Delivery":["Combo da casa","2 pratos + bebida hoje",
 "Comunidade & Grupos":["Encontro domingo, 9h","Confirma tua presença","📣","linear-gradient(120deg,#7c3aed,#db2777)",["Avisos","Eventos","Conteúdo"]]};
 MODELS.splice(6);
 
-const MINIIMG={"Restaurante & Delivery":"photo-1568901346375-23c9450c58cd","Barbearia, Salão & Estética":"photo-1503951914875-452162b0f3f1","Clínica & Profissionais":"photo-1559839734-2b71ea197ec2","Pet Shop & Veterinária":"photo-1543466835-00a7907e9de1","Academia & Personal":"photo-1534438327276-14e5300c3a48","Loja & Catálogo":"photo-1441986300917-64674bd600d8"};
+const MINIIMG={"Restaurante & Delivery":"photo-1568901346375-23c9450c58cd","Barbearia":"photo-1503951914875-452162b0f3f1","Estética & Massagem":"photo-1544161515-4ab6ce6db874","Salão de Beleza":"photo-1560066984-138dadb4c035","Academia & Personal":"photo-1534438327276-14e5300c3a48","Loja & Catálogo":"photo-1441986300917-64674bd600d8"};
 const CATS=[["todos","Todos"],["vender","Pra vender"],["agendar","Pra agendar"],["fidelizar","Pra fidelizar"]];
 const FEATS=["Pagamento via Pix","Entrega","Retirada na loja","Agendamento","Assinatura / planos","Cupons e promoções","Avaliações de clientes","Painel de relatórios"];
 let selTipo='Modelo pronto';let selModel=MODELS[0].n, selFeats=new Set(["Pagamento via Pix"]);
 
 const mq=document.getElementById('mq');
-const words=["Mercado","Loja","Delivery","Barbearia","Clínica","Pet Shop","Academia","Distribuidora","Assinatura","Igreja","Oficina","Farmácia"];
+const words=["Hamburgueria","Barbearia","Estética","Massagem","Salão de Beleza","Loja","Academia","Delivery","Unhas","Pizzaria","Lanchonete","Boutique"];
 mq.innerHTML=(words.concat(words)).map(w=>`<span>${w}</span>`).join('');
 
 const filters=document.getElementById('filters'), grid=document.getElementById('grid');
@@ -416,7 +416,7 @@ function renderModels(cat){
       <div class="model-foot"><span class="badge ready">${MODELS.indexOf(m)<6?'★ Mais procurado':'Demo pronta'}</span><span class="go">Testar modelo →</span></div>
     </div>
   </button>`).join('');
-  const SLUGS={"Supermercado & Mercearia":"mercado","Loja & Catálogo":"loja","Farmácia & Manipulação":"farmacia","Restaurante & Delivery":"restaurante","Distribuidora & Atacado":"distribuidora","Assinatura & Recorrência":"assinatura","Barbearia, Salão & Estética":"barbearia","Clínica & Profissionais":"clinica","Pet Shop & Veterinária":"pet","Serviços & Orçamento":"servicos","Academia & Personal":"academia","Comunidade & Grupos":"midia"};
+  const SLUGS={"Supermercado & Mercearia":"mercado","Loja & Catálogo":"loja","Farmácia & Manipulação":"farmacia","Restaurante & Delivery":"restaurante","Distribuidora & Atacado":"distribuidora","Assinatura & Recorrência":"assinatura","Barbearia":"barbearia","Estética & Massagem":"estetica","Salão de Beleza":"salao","Serviços & Orçamento":"servicos","Academia & Personal":"academia","Comunidade & Grupos":"midia"};
   grid.querySelectorAll('.model').forEach(el=>el.onclick=()=>{
     location.href='demo.html?m='+SLUGS[el.dataset.n];
   });
