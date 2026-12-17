@@ -198,6 +198,31 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 .compare h3{font-family:'Sora';font-size:19px;margin-bottom:14px}
 .compare li{list-style:none;font-size:14px;color:#c6ccd4;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);line-height:1.5}
 @media(max-width:640px){.compare{grid-template-columns:1fr}.show-phone{width:44%}.show-phone img{height:210px}}
+
+/* ===== Animações e 3D do site ===== */
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:orbFloat 9s ease-in-out infinite alternate}
+.hero::before{width:420px;height:420px;background:rgba(200,241,105,.28);top:-160px;right:-120px}
+.hero::after{width:340px;height:340px;background:rgba(255,59,48,.18);bottom:-180px;left:-120px;animation-delay:-4s}
+@keyframes orbFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-40px,36px,0) scale(1.14)}}
+.hero h1{animation:heroIn .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .lead{animation:heroIn .9s .12s cubic-bezier(.2,.8,.2,1) both}
+.hero-cta,.hero-meta{animation:heroIn .9s .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(34px) rotateX(12deg)}to{opacity:1;transform:none}}
+.showcase{perspective:1200px}
+.show-phone{transform-style:preserve-3d;box-shadow:0 34px 60px rgba(0,0,0,.55);animation:phoneFloat 6s ease-in-out infinite}
+.show-phone:nth-child(2){animation-delay:-2s}.show-phone:nth-child(3){animation-delay:-4s}
+@keyframes phoneFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.grid{perspective:1200px}
+.model{transform-style:preserve-3d;will-change:transform}
+.model .phone{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.model:hover .phone,.model:active .phone{transform:translateY(-8px) rotateY(-7deg) rotateX(3deg)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:btnShine 3.4s ease-in-out infinite}
+@keyframes btnShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.step,.plan,.compare>div{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.step:hover,.plan:hover{transform:translateY(-6px) rotateX(2deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -488,5 +513,23 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('section,.model').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+
+// Tilt 3D nos cards e showcase (segue o dedo/mouse, volta suave)
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ function tilt(el,max){
+   let raf;
+   function move(e){const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+     cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{el.style.transform=`perspective(900px) rotateY(${x*max}deg) rotateX(${-y*max}deg) translateY(-4px)`;});}
+   function leave(){el.style.transform='';}
+   el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);el.addEventListener('pointercancel',leave);
+ }
+ function bind(){document.querySelectorAll('.model').forEach(el=>{if(!el.dataset.tilt){el.dataset.tilt=1;tilt(el,7)}});
+   document.querySelectorAll('.show-phone').forEach(el=>{if(!el.dataset.tilt){el.dataset.tilt=1;tilt(el,10)}});}
+ bind();new MutationObserver(bind).observe(document.getElementById('grid'),{childList:true});
+ // Parallax leve do hero ao rolar
+ const hero=document.querySelector('.hero h1');
+ addEventListener('scroll',()=>{const y=scrollY;if(y<700&&hero)hero.style.translate=`0 ${y*0.08}px`;},{passive:true});
+})();
 </script></body>
 </html>
