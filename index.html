@@ -273,25 +273,24 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
 
 <script>
 const MODELS=[
- {n:"Supermercado & Mercearia",c:"vender",d:"Compras da casa com lista salva, recompra rápida e entrega agendada.",t:["Catálogo","Entrega","Pix"],ready:1,g:"linear-gradient(150deg,#1d2b12,#101216)",app:"Super Vale",sub:"Tuas compras em minutos",cta:"Pedir agora"},
- {n:"Loja & Catálogo",c:"vender",d:"Roupas, utilidades, cosméticos e variedades com vitrine bonita e pedido fácil.",t:["Vitrine","Tamanhos","Pix"],ready:1,g:"linear-gradient(150deg,#2b1a2e,#101216)",app:"Loja da Ana",sub:"Novidades toda semana",cta:"Ver coleção"},
- {n:"Marketplace",c:"vender",d:"Muitos produtos, busca rápida, avaliações de clientes e checkout completo.",t:["Busca","Avaliações","Checkout"],ready:1,g:"linear-gradient(150deg,#2e2110,#101216)",app:"LojaTotal",sub:"Ofertas todos os dias",cta:"Comprar"},
- {n:"Restaurante & Delivery",c:"vender",d:"Cardápio com adicionais, combo, tempo de preparo e entrega organizada.",t:["Cardápio","Adicionais","Delivery"],ready:1,g:"linear-gradient(150deg,#2e1414,#101216)",app:"Sabor da Casa",sub:"Aberto até às 23h",cta:"Fazer pedido"},
- {n:"Distribuidora & Atacado",c:"vender",d:"Pedido B2B com tabela de preço, quantidade mínima e rota de entrega.",t:["Atacado","Tabela","Rota"],ready:0,g:"linear-gradient(150deg,#12242e,#101216)",app:"Distribuidora Norte",sub:"Preço de atacado",cta:"Montar pedido"},
- {n:"Assinatura & Recorrência",c:"fidelizar",d:"Clube de produtos com entrega programada: café, cuidados, pet, vinhos e mais.",t:["Planos","Recorrência","Pix"],ready:1,g:"linear-gradient(150deg,#2e2610,#101216)",app:"Clube Essencial",sub:"Teu box todo mês",cta:"Assinar plano"},
- {n:"Barbearia, Salão & Estética",c:"agendar",d:"Agenda por profissional, escolha de serviço e lembrete automático pro cliente.",t:["Agenda","Profissional","Lembrete"],ready:0,g:"linear-gradient(150deg,#1a1a2e,#101216)",app:"Studio Corte Fino",sub:"Agende seu horário",cta:"Agendar"},
- {n:"Clínica & Profissionais",c:"agendar",d:"Horários, confirmação de consulta e retorno sem depender de ligação.",t:["Horários","Confirmação","Retorno"],ready:0,g:"linear-gradient(150deg,#10262b,#101216)",app:"Clínica Vida",sub:"Cuidado perto de ti",cta:"Marcar consulta"},
- {n:"Pet Shop & Veterinária",c:"agendar",d:"Produtos, banho e tosa com agenda e histórico do pet num lugar só.",t:["Produtos","Banho e tosa","Agenda"],ready:0,g:"linear-gradient(150deg,#122e1e,#101216)",app:"Pet Amigo",sub:"Tudo pro teu pet",cta:"Agendar banho"},
- {n:"Serviços & Orçamento",c:"agendar",d:"Oficina, assistência e reformas: cliente pede orçamento e acompanha o serviço.",t:["Orçamento","Status","WhatsApp"],ready:0,g:"linear-gradient(150deg,#26262b,#101216)",app:"Oficina Central",sub:"Orçamento sem sair de casa",cta:"Pedir orçamento"},
- {n:"Academia & Personal",c:"fidelizar",d:"Planos, check-in, aulas e acompanhamento do aluno direto no app.",t:["Planos","Check-in","Aulas"],ready:0,g:"linear-gradient(150deg,#2b1212,#101216)",app:"Academia Força",sub:"Treina com a gente",cta:"Ver planos"},
- {n:"Comunidade & Grupos",c:"fidelizar",d:"Conteúdo, avisos, eventos e membros reunidos num canal que é só teu.",t:["Conteúdo","Eventos","Membros"],ready:1,g:"linear-gradient(150deg,#24122e,#101216)",app:"Comunidade Viva",sub:"Avisos e encontros",cta:"Participar"}
+{n:"Restaurante & Delivery",c:"vender",d:"Cardápio com adicionais, combo, tempo de preparo e entrega organizada.",t:["Cardápio","Adicionais","Delivery"],ready:1,g:"linear-gradient(150deg,#2e1414,#101216)",app:"Sabor da Casa",sub:"Aberto até às 23h",cta:"Fazer pedido"},
+{n:"Barbearia, Salão & Estética",c:"agendar",d:"Agenda por profissional, escolha de serviço e lembrete automático pro cliente.",t:["Agenda","Profissional","Lembrete"],ready:0,g:"linear-gradient(150deg,#1a1a2e,#101216)",app:"Studio Corte Fino",sub:"Agende seu horário",cta:"Agendar"},
+{n:"Clínica & Profissionais",c:"agendar",d:"Horários, confirmação de consulta e retorno sem depender de ligação.",t:["Horários","Confirmação","Retorno"],ready:0,g:"linear-gradient(150deg,#10262b,#101216)",app:"Clínica Vida",sub:"Cuidado perto de ti",cta:"Marcar consulta"},
+{n:"Pet Shop & Veterinária",c:"agendar",d:"Produtos, banho e tosa com agenda e histórico do pet num lugar só.",t:["Produtos","Banho e tosa","Agenda"],ready:0,g:"linear-gradient(150deg,#122e1e,#101216)",app:"Pet Amigo",sub:"Tudo pro teu pet",cta:"Agendar banho"},
+{n:"Academia & Personal",c:"fidelizar",d:"Planos, check-in, aulas e acompanhamento do aluno direto no app.",t:["Planos","Check-in","Aulas"],ready:0,g:"linear-gradient(150deg,#2b1212,#101216)",app:"Academia Força",sub:"Treina com a gente",cta:"Ver planos"},
+{n:"Loja & Catálogo",c:"vender",d:"Roupas, utilidades, cosméticos e variedades com vitrine bonita e pedido fácil.",t:["Vitrine","Tamanhos","Pix"],ready:1,g:"linear-gradient(150deg,#2b1a2e,#101216)",app:"Loja da Ana",sub:"Novidades toda semana",cta:"Ver coleção"},
+{n:"Supermercado & Mercearia",c:"vender",d:"Compras da casa com lista salva, recompra rápida e entrega agendada.",t:["Catálogo","Entrega","Pix"],ready:1,g:"linear-gradient(150deg,#1d2b12,#101216)",app:"Super Vale",sub:"Tuas compras em minutos",cta:"Pedir agora"},
+{n:"Farmácia & Manipulação",c:"vender",d:"Pedido com envio de receita, remédio de uso contínuo lembrado todo mês e entrega rápida.",t:["Receita","Recorrência","Entrega"],ready:1,g:"linear-gradient(150deg,#0f2e2a,#101216)",app:"FarmaVida",sub:"Tua farmácia no celular",cta:"Pedir agora"},
+{n:"Distribuidora & Atacado",c:"vender",d:"Pedido B2B com tabela de preço, quantidade mínima e rota de entrega.",t:["Atacado","Tabela","Rota"],ready:0,g:"linear-gradient(150deg,#12242e,#101216)",app:"Distribuidora Norte",sub:"Preço de atacado",cta:"Montar pedido"},
+{n:"Serviços & Orçamento",c:"agendar",d:"Oficina, assistência e reformas: cliente pede orçamento e acompanha o serviço.",t:["Orçamento","Status","WhatsApp"],ready:0,g:"linear-gradient(150deg,#26262b,#101216)",app:"Oficina Central",sub:"Orçamento sem sair de casa",cta:"Pedir orçamento"},
+{n:"Assinatura & Recorrência",c:"fidelizar",d:"Clube de produtos com entrega programada: café, cuidados, pet, vinhos e mais.",t:["Planos","Recorrência","Pix"],ready:1,g:"linear-gradient(150deg,#2e2610,#101216)",app:"Clube Essencial",sub:"Teu box todo mês",cta:"Assinar plano"},
 ];
 const CATS=[["todos","Todos"],["vender","Pra vender"],["agendar","Pra agendar"],["fidelizar","Pra fidelizar"]];
 const FEATS=["Pagamento via Pix","Entrega","Retirada na loja","Agendamento","Assinatura / planos","Cupons e promoções","Avaliações de clientes","Painel de relatórios"];
 let selTipo='Modelo pronto';let selModel=MODELS[0].n, selFeats=new Set(["Pagamento via Pix"]);
 
 const mq=document.getElementById('mq');
-const words=["Mercado","Loja","Delivery","Barbearia","Clínica","Pet Shop","Academia","Distribuidora","Assinatura","Igreja","Oficina","Marketplace"];
+const words=["Mercado","Loja","Delivery","Barbearia","Clínica","Pet Shop","Academia","Distribuidora","Assinatura","Igreja","Oficina","Farmácia"];
 mq.innerHTML=(words.concat(words)).map(w=>`<span>${w}</span>`).join('');
 
 const filters=document.getElementById('filters'), grid=document.getElementById('grid');
@@ -310,10 +309,10 @@ function renderModels(cat){
     <div class="model-body">
       <h3>${m.n}</h3><p>${m.d}</p>
       <div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div>
-      <div class="model-foot"><span class="badge ready">Demo pronta</span><span class="go">Testar modelo →</span></div>
+      <div class="model-foot"><span class="badge ready">'+(MODELS.index(m)<6?'★ Mais procurado':'Demo pronta')+'</span><span class="go">Testar modelo →</span></div>
     </div>
   </button>`).join('');
-  const SLUGS={"Supermercado & Mercearia":"mercado","Loja & Catálogo":"loja","Marketplace":"marketplace","Restaurante & Delivery":"restaurante","Distribuidora & Atacado":"distribuidora","Assinatura & Recorrência":"assinatura","Barbearia, Salão & Estética":"barbearia","Clínica & Profissionais":"clinica","Pet Shop & Veterinária":"pet","Serviços & Orçamento":"servicos","Academia & Personal":"academia","Comunidade & Grupos":"midia"};
+  const SLUGS={"Supermercado & Mercearia":"mercado","Loja & Catálogo":"loja","Farmácia & Manipulação":"farmacia","Restaurante & Delivery":"restaurante","Distribuidora & Atacado":"distribuidora","Assinatura & Recorrência":"assinatura","Barbearia, Salão & Estética":"barbearia","Clínica & Profissionais":"clinica","Pet Shop & Veterinária":"pet","Serviços & Orçamento":"servicos","Academia & Personal":"academia","Comunidade & Grupos":"midia"};
   grid.querySelectorAll('.model').forEach(el=>el.onclick=()=>{
     location.href='demo.html?m='+SLUGS[el.dataset.n];
   });
