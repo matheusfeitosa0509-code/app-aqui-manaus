@@ -68,7 +68,7 @@ section{padding:96px 0}
 .chip{border:1px solid var(--line);background:transparent;color:var(--mut);padding:10px 19px;border-radius:100px;font-size:14px;font-weight:500;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
 .chip:hover{color:var(--txt)}
 .chip.on{background:var(--lime);color:#0a0b0d;border-color:var(--lime);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
 .model{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:.25s;text-align:left;color:var(--txt);font-family:'Inter',sans-serif;padding:0;width:100%}
 .model:hover{transform:translateY(-4px);border-color:rgba(200,241,105,.45)}
 .model.sel{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
@@ -292,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-siz
   <div class="sec-head reveal"><span class="kicker">Dúvidas</span><h2>Perguntas de quem tá começando.</h2></div>
   <details><summary>Preciso entender de tecnologia?</summary><p>Não. Tu cuidas do teu negócio; a gente monta, publica e te ensina a usar o painel. Se travar em alguma coisa, o suporte é daqui de Manaus.</p></details>
   <details><summary>O app fica com a minha marca mesmo?</summary><p>Fica. Nome, logo, cores e produtos são da tua empresa. Teu cliente baixa e usa o app da tua loja, não um app genérico nosso.</p></details>
-  <details><summary>E se meu segmento não estiver nos modelos?</summary><p>A gente adapta o modelo mais próximo ou monta sob medida. Os 12 modelos são o ponto de partida, não o limite.</p></details>
+  <details><summary>E se meu segmento não estiver nos modelos?</summary><p>A gente adapta o modelo mais próximo ou monta sob medida. Os 6 modelos são o ponto de partida, não o limite.</p></details>
   <details><summary>Quanto custa?</summary><p>Depende do modelo e dos recursos. Por isso a proposta é fechada depois do resumo aqui de cima: tu recebes prazo e valor antes de decidir, sem surpresa depois.</p></details>
 </div></section>
 
@@ -348,6 +348,9 @@ const MINI2={"Restaurante & Delivery":["Combo da casa","2 pratos + bebida hoje",
 "Serviços & Orçamento":["Acompanha teu serviço","Recebido → Pronto, ao vivo","🔧","linear-gradient(120deg,#27272a,#3f3f46)",["Revisão","Óleo","Diagnóstico"]],
 "Assinatura & Recorrência":["Teu box do mês","Troca itens antes do envio","📦","linear-gradient(120deg,#92400e,#ca8a04)",["Box","Planos","Extras"]],
 "Comunidade & Grupos":["Encontro domingo, 9h","Confirma tua presença","📣","linear-gradient(120deg,#7c3aed,#db2777)",["Avisos","Eventos","Conteúdo"]]};
+MODELS.splice(6);
+
+const MINIIMG={"Restaurante & Delivery":"photo-1568901346375-23c9450c58cd","Barbearia, Salão & Estética":"photo-1503951914875-452162b0f3f1","Clínica & Profissionais":"photo-1559839734-2b71ea197ec2","Pet Shop & Veterinária":"photo-1543466835-00a7907e9de1","Academia & Personal":"photo-1534438327276-14e5300c3a48","Loja & Catálogo":"photo-1441986300917-64674bd600d8"};
 const CATS=[["todos","Todos"],["vender","Pra vender"],["agendar","Pra agendar"],["fidelizar","Pra fidelizar"]];
 const FEATS=["Pagamento via Pix","Entrega","Retirada na loja","Agendamento","Assinatura / planos","Cupons e promoções","Avaliações de clientes","Painel de relatórios"];
 let selTipo='Modelo pronto';let selModel=MODELS[0].n, selFeats=new Set(["Pagamento via Pix"]);
@@ -366,7 +369,7 @@ function renderModels(cat){
         <div class="app-name">${m.app}</div><div class="app-sub">${m.sub}</div>
         <div class="mini-rate">★★★★★ 4,9 · Aberto agora</div>
         <div class="mini-search">🔍 Buscar…</div>
-        <div class="mini-banner" style="background:${(MINI2[m.n]||[])[3]||'#333'}"><b>${(MINI2[m.n]||[])[0]||''}</b><span>${(MINI2[m.n]||[])[1]||''}</span><i>${(MINI2[m.n]||[])[2]||''}</i></div>
+        <div class="mini-banner" style="background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.55)),url(https://images.unsplash.com/${MINIIMG[m.n]}?auto=format&fit=crop&w=600&q=70) center/cover;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end"><b>${(MINI2[m.n]||[])[0]||''}</b><span>${(MINI2[m.n]||[])[1]||''}</span><i>${(MINI2[m.n]||[])[2]||''}</i></div>
         <div class="mini-chips">${((MINI2[m.n]||[])[4]||[]).map((c,i)=>`<span class="${i==0?'on':''}">${c}</span>`).join('')}</div>
         <div class="mini-grid">${(MINI[m.n]||[]).slice(0,2).map(r=>`<div class="mini-card"><div class="th" style="background:rgba(255,255,255,.09)">${r[0]}</div><b>${r[1]}</b><em>${r[2]}</em><span class="plus">+</span></div>`).join('')}</div>
         <div class="mini-nav"><span>🏠</span><span>🔍</span><span>🧺</span><span>👤</span></div>
