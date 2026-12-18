@@ -568,14 +568,14 @@ html.lite .paused,html.lite .paused *{animation-play-state:paused!important}
     </div>
     <div class="panel summary reveal">
       <h3>Resumo do pedido</h3>
-      <p class="sub">É isso que chega pra nossa equipe.</p>
+      <p class="sub">Confere se tá tudo certo antes de pedir.</p>
       <div class="line"><span>Caminho</span><b id="s-tipo">Modelo pronto</b></div><div class="line"><span>Empresa</span><b id="s-empresa">—</b></div>
       <div class="line"><span>Modelo</span><b id="s-modelo">—</b></div>
       <div class="line"><span>Pacote</span><b id="s-pacote">—</b></div><div class="line"><span>Recursos</span><b id="s-feats">Nenhum ainda</b></div>
       <div class="line"><span>Tua ideia</span><b id="s-ideia">—</b></div>
       <div class="line"><span>Próximo passo</span><b>Proposta com prazo e valor</b></div>
       <button class="btn" id="send">Pedir minha proposta →</button>
-      <small>Resposta em horário comercial. Teus dados servem só pra montar a proposta.</small>
+      <small>Canal de envio em ativação: por enquanto, o pedido ainda não sai desta página.</small>
     </div>
   </div>
 </div></section>
@@ -584,7 +584,7 @@ html.lite .paused,html.lite .paused *{animation-play-state:paused!important}
 <section class="faq" id="faq" style="padding-top:0"><div class="wrap">
   <div class="sec-head reveal"><span class="kicker">Dúvidas</span><h2>Perguntas de quem tá começando.</h2></div>
   <details><summary>Preciso entender de tecnologia?</summary><p>Não. Tu cuidas do teu negócio; a gente monta, publica e te ensina a usar o painel. Se travar em alguma coisa, o suporte é daqui de Manaus.</p></details>
-  <details><summary>O app fica com a minha marca mesmo?</summary><p>Fica. Nome, logo, cores e produtos são da tua empresa. Teu cliente baixa e usa o app da tua loja, não um app genérico nosso.</p></details>
+  <details><summary>O app fica com a minha marca mesmo?</summary><p>Fica. Nome, logo, cores e produtos são da tua empresa. Teu cliente abre pelo link e usa o app da tua loja, não um app genérico nosso.</p></details>
   <details><summary>E se meu segmento não estiver nos modelos?</summary><p>A gente adapta o modelo mais próximo ou monta sob medida. Os 6 modelos são o ponto de partida, não o limite.</p></details>
   <details><summary>Meu cliente precisa baixar o app na loja?</summary><p>Não precisa. O app abre pelo link, direto no celular do cliente, sem baixar nada da loja de aplicativos.</p></details>
   <details><summary>Quanto custa?</summary><p>Essencial: R$ 497 de implantação + R$ 119 por mês. Profissional: R$ 897 de implantação + R$ 199 por mês. Os dois sem limite de pedidos e sem comissão por venda. Sob medida vai por proposta.</p></details>
@@ -756,7 +756,7 @@ document.getElementById('send').onclick=()=>{
   const emp=document.getElementById('f-empresa').value.trim();
   const zap=document.getElementById('f-zap').value.trim();
   if(!emp||!zap){alert('Preenche o nome da empresa e teu WhatsApp pra gente montar a proposta.');return;}
-  alert('Pedido registrado, '+emp+'! Caminho: '+selTipo+' · Modelo: '+selModel+'. A gente te chama no WhatsApp com a proposta.');
+  alert('Resumo montado, '+emp+'! Caminho: '+selTipo+' · Modelo: '+selModel+'. Canal de envio em ativação: teu pedido ainda não foi enviado nem guardado.');
 };
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));

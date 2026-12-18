@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Aqui Manaus — Teu app nasce aqui</title>
+<meta name="description" content="Escolhe o modelo do teu negócio e a gente constrói o app da tua empresa: loja, delivery, assinatura, agendamento e muito mais. Feito em Manaus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d; --bg2:#101216; --card:#14171d; --line:rgba(255,255,255,.09);
+  --txt:#f4f5f2; --mut:#9aa1ab; --lime:#c8f169; --lime-d:#9fd63a;
+  --r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Sora',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+::selection{background:var(--lime);color:#0a0b0d}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,11,13,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--lime);display:grid;place-items:center;color:#0a0b0d;font-size:17px;font-weight:800}
+.logo span{color:var(--lime)}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--mut);font-weight:500}
+.nav-links a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#0a0b0d;font-weight:600;font-size:14px;padding:12px 22px;border-radius:100px;border:0;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.btn:hover{background:#d8ff85;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* hero */
+.hero{padding:158px 0 70px;position:relative}
+.hero::before{content:"";position:absolute;top:-260px;left:50%;transform:translateX(-50%);width:900px;height:560px;background:radial-gradient(closest-side,rgba(200,241,105,.16),transparent);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:100px;padding:7px 15px;font-size:12.5px;color:var(--mut);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);display:block}
+.hero h1{font-size:clamp(44px,7.4vw,86px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:26px 0 22px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--mut);line-height:1.65;max-width:620px}
+.hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:34px;margin-top:52px;flex-wrap:wrap}
+.hero-meta div b{font-family:'Sora';font-size:22px;display:block}
+.hero-meta div span{font-size:13px;color:var(--mut)}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-block;animation:mq 30s linear infinite}
+.marquee span{font-family:'Sora';font-weight:600;font-size:15px;color:var(--mut);margin:0 22px}
+.marquee span::after{content:"✦";color:var(--lime);margin-left:44px;font-size:11px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head .kicker{color:var(--lime);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.03em;line-height:1.08;margin:14px 0 14px}
+.sec-head p{color:var(--mut);line-height:1.65;font-size:16.5px}
+
+/* filters + models */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--mut);padding:10px 19px;border-radius:100px;font-size:14px;font-weight:500;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.chip:hover{color:var(--txt)}
+.chip.on{background:var(--lime);color:#0a0b0d;border-color:var(--lime);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.model{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:.25s;text-align:left;color:var(--txt);font-family:'Inter',sans-serif;padding:0;width:100%}
+.model:hover{transform:translateY(-4px);border-color:rgba(200,241,105,.45)}
+.model.sel{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.phone-zone{height:212px;display:grid;place-items:end center;padding-top:26px;overflow:hidden;position:relative}
+.phone{width:128px;height:196px;background:#0d0f12;border:1px solid rgba(255,255,255,.16);border-radius:22px 22px 0 0;padding:12px 10px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.phone .notch{width:38px;height:5px;border-radius:4px;background:rgba(255,255,255,.22);margin:0 auto 12px}
+.phone .app-name{font-family:'Sora';font-weight:700;font-size:11.5px;margin-bottom:3px}
+.phone .app-sub{font-size:9px;color:var(--mut);margin-bottom:11px}
+.phone .bar{height:22px;border-radius:7px;background:rgba(255,255,255,.08);margin-bottom:8px}
+.phone .row{display:flex;gap:7px;margin-bottom:8px}
+.phone .tile{flex:1;height:44px;border-radius:9px;background:rgba(255,255,255,.07);position:relative}
+.phone .tile::after{content:"+";position:absolute;right:5px;bottom:3px;width:15px;height:15px;border-radius:50%;background:var(--lime);color:#0a0b0d;font-size:11px;font-weight:700;display:grid;place-items:center}
+.phone .cta{height:26px;border-radius:8px;background:var(--lime);color:#0a0b0d;font-size:9.5px;font-weight:700;display:grid;place-items:center;margin-top:4px}
+.model-body{padding:20px 20px 22px}
+.model-body h3{font-size:17.5px;letter-spacing:-.01em;margin-bottom:6px}
+.model-body p{font-size:13.5px;color:var(--mut);line-height:1.55}
+.model-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.model-tags span{font-size:11px;color:var(--mut);border:1px solid var(--line);padding:4px 10px;border-radius:100px}
+.model-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;font-weight:600}
+.model-foot .go{color:var(--lime)}
+.badge{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:100px}
+.badge.ready{background:rgba(200,241,105,.14);color:var(--lime)}
+.badge.order{background:rgba(255,255,255,.07);color:var(--mut)}
+
+/* how */
+.how{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px}
+.step .num{font-family:'Sora';font-size:13px;font-weight:700;color:#0a0b0d;background:var(--lime);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px}
+.step h3{font-size:18px;margin-bottom:9px}
+.step p{color:var(--mut);font-size:14.5px;line-height:1.65}
+
+/* builder */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}@media(max-width:560px){.paths{grid-template-columns:1fr}}.path{background:#0d0f12;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;color:var(--txt);cursor:pointer;font-family:'Inter',sans-serif;transition:.2s}.path:hover{border-color:rgba(200,241,105,.5)}.path.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime);background:rgba(200,241,105,.06)}.path b{font-family:'Sora';font-size:16px;display:block;margin-bottom:6px}.path span{color:var(--mut);font-size:13px;line-height:1.55;display:block}.path .tag{color:var(--lime);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}
+.builder{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+@media(max-width:880px){.builder{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px}
+.panel h3{font-size:20px;margin-bottom:6px}
+.panel .sub{color:var(--mut);font-size:14px;margin-bottom:24px;line-height:1.55}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
+.field input,.field select{width:100%;background:#0d0f12;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:14px 16px;font-size:15px;font-family:'Inter',sans-serif;outline:none}
+.field textarea{width:100%;background:#0d0f12;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--txt);font-family:Inter,sans-serif;font-size:15px;resize:vertical}
+.field input:focus,.field select:focus{border-color:var(--lime)}
+.feats{display:flex;gap:8px;flex-wrap:wrap}
+.feat{border:1px solid var(--line);background:transparent;color:var(--mut);padding:9px 15px;border-radius:100px;font-size:13.5px;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
+.feat.on{background:rgba(200,241,105,.14);color:var(--lime);border-color:rgba(200,241,105,.5);font-weight:600}
+.summary{background:linear-gradient(160deg,#171b12,#101216 55%);border:1px solid rgba(200,241,105,.3)}
+.summary .line{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.summary .line span{color:var(--mut)}
+.summary .line b{text-align:right;font-weight:600}
+.summary .btn{width:100%;justify-content:center;margin-top:24px;padding:16px;font-size:15px}
+.summary small{display:block;text-align:center;color:var(--mut);margin-top:13px;font-size:12.5px;line-height:1.5}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 30px}
+.plan.hot{border-color:var(--lime);position:relative}
+.plan.hot::before{content:"MAIS PEDIDO";position:absolute;top:-11px;left:28px;background:var(--lime);color:#0a0b0d;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:100px}
+.plan h3{font-size:19px;margin-bottom:8px}
+.plan>p{color:var(--mut);font-size:14px;line-height:1.6;margin-bottom:22px}
+.plan ul{list-style:none}
+.plan li{font-size:14.5px;padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--lime);font-weight:700}
+.plan .price{font-family:'Sora';font-size:15px;font-weight:700;margin-top:22px}
+.plan .price span{color:var(--mut);font-weight:400;font-size:13px}
+
+/* faq + footer */
+.faq details{border-top:1px solid var(--line);padding:22px 0}
+.faq summary{font-family:'Sora';font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--lime);font-size:22px}
+.faq p{color:var(--mut);line-height:1.7;margin-top:13px;max-width:760px;font-size:15px}
+.cta-final{text-align:center;padding:110px 0;position:relative}
+.cta-final::before{content:"";position:absolute;bottom:-200px;left:50%;transform:translateX(-50%);width:820px;height:460px;background:radial-gradient(closest-side,rgba(200,241,105,.15),transparent);pointer-events:none}
+.cta-final h2{font-size:clamp(36px,6vw,64px);letter-spacing:-.03em;line-height:1.05;margin-bottom:18px}
+.cta-final h2 em{font-style:normal;color:var(--lime)}
+.cta-final p{color:var(--mut);margin-bottom:34px;font-size:16.5px}
+footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut);font-size:13.5px}
+.foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.phone{width:148px;height:210px}
+.mini-search{background:rgba(255,255,255,.08);border-radius:100px;font-size:8.5px;color:#9aa3ad;padding:5px 9px;margin:7px 0}
+.mini-row{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border-radius:9px;padding:5px 7px;margin-bottom:5px;text-align:left}
+.mini-row i{font-style:normal;font-size:13px}
+.mini-row b{font-size:8.5px;display:block;line-height:1.25}
+.mini-row span{font-size:8px;color:#9aa3ad}
+.mini-row em{margin-left:auto;font-style:normal;font-size:8.5px;font-weight:700;color:var(--lime)}
+.mini-rate{font-size:8.5px;color:#f5c518;font-weight:700;margin-top:2px}
+
+/* v11 vitrine rica */
+.phone-zone{height:356px;padding-top:22px}
+.phone{width:196px;height:336px;border-radius:30px 30px 0 0;padding:14px 13px;text-align:left}
+.phone .app-name{font-size:14px}
+.phone .app-sub{font-size:10px;color:#9aa3ad}
+.mini-banner{border-radius:14px;padding:11px 12px;margin:9px 0;color:#fff;position:relative;overflow:hidden}
+.mini-banner b{font-family:'Sora';font-size:11.5px;display:block;line-height:1.3}
+.mini-banner span{font-size:9px;opacity:.88}
+.mini-banner i{position:absolute;right:6px;bottom:-10px;font-size:38px;font-style:normal;opacity:.35}
+.mini-chips{display:flex;gap:5px;margin-bottom:9px}
+.mini-chips span{font-size:8.5px;font-weight:700;background:rgba(255,255,255,.09);border-radius:100px;padding:4px 8px;color:#d6dbe2}
+.mini-chips span.on{background:var(--lime);color:#0a0b0d}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mini-card{background:rgba(255,255,255,.06);border-radius:13px;padding:8px}
+.mini-card .th{height:44px;border-radius:9px;display:grid;place-items:center;font-size:24px;margin-bottom:6px}
+.mini-card b{font-size:9px;display:block;line-height:1.3;min-height:23px}
+.mini-card em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--lime)}
+.mini-card .plus{float:right;width:17px;height:17px;border-radius:50%;background:var(--lime);color:#0a0b0d;font-weight:800;font-size:12px;display:grid;place-items:center}
+.mini-nav{display:flex;justify-content:space-around;margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+
+/* v13 */
+.showcase{display:flex;gap:18px;justify-content:center;padding:44px 20px 8px;flex-wrap:wrap}
+.show-phone{width:210px;border-radius:34px;border:1px solid #2b2f36;background:#111318;padding:10px;transform:rotate(-3deg);transition:.35s;text-decoration:none;color:#fff}
+.show-phone:nth-child(2){transform:translateY(-16px) rotate(1deg)}
+.show-phone:nth-child(3){transform:rotate(3deg)}
+.show-phone:hover{transform:translateY(-10px) rotate(0)}
+.show-phone img{width:100%;height:300px;object-fit:cover;border-radius:26px}
+.show-phone b{display:block;font-family:'Sora';font-size:15px;margin:13px 6px 2px}
+.show-phone span{display:block;font-size:12px;color:#9aa3ad;margin:0 6px 10px}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:0 auto}
+.compare>div{border-radius:24px;padding:26px}
+.compare .bad{background:#1a1214;border:1px solid #3a2028}
+.compare .good{background:#131a08;border:1px solid #334d0d}
+.compare h3{font-family:'Sora';font-size:19px;margin-bottom:14px}
+.compare li{list-style:none;font-size:14px;color:#c6ccd4;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);line-height:1.5}
+@media(max-width:640px){.compare{grid-template-columns:1fr}.show-phone{width:44%}.show-phone img{height:210px}}
+
+/* ===== Animações e 3D do site ===== */
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:orbFloat 9s ease-in-out infinite alternate}
+.hero::before{width:420px;height:420px;background:rgba(200,241,105,.28);top:-160px;right:-120px}
+.hero::after{width:340px;height:340px;background:rgba(255,59,48,.18);bottom:-180px;left:-120px;animation-delay:-4s}
+@keyframes orbFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-40px,36px,0) scale(1.14)}}
+.hero h1{animation:heroIn .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .lead{animation:heroIn .9s .12s cubic-bezier(.2,.8,.2,1) both}
+.hero-cta,.hero-meta{animation:heroIn .9s .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(34px) rotateX(12deg)}to{opacity:1;transform:none}}
+.showcase{perspective:1200px}
+.show-phone{transform-style:preserve-3d;box-shadow:0 34px 60px rgba(0,0,0,.55);animation:phoneFloat 6s ease-in-out infinite}
+.show-phone:nth-child(2){animation-delay:-2s}.show-phone:nth-child(3){animation-delay:-4s}
+@keyframes phoneFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.grid{perspective:1200px}
+.model{transform-style:preserve-3d;will-change:transform}
+.model .phone{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.model:hover .phone,.model:active .phone{transform:translateY(-8px) rotateY(-7deg) rotateX(3deg)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:btnShine 3.4s ease-in-out infinite}
+@keyframes btnShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.step,.plan,.compare>div{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.step:hover,.plan:hover{transform:translateY(-6px) rotateX(2deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Portfólio deslizante 3D — modelos flutuando pro lado */
+#modelos{overflow:hidden}
+.grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 14% 26px;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;perspective:1200px}
+.grid::-webkit-scrollbar{display:none}
+.model{flex:0 0 72%;max-width:350px;scroll-snap-align:center;box-shadow:0 38px 65px rgba(0,0,0,.55);will-change:transform,opacity}
+.model-body{display:none}
+.model-detail{text-align:center;max-width:520px;margin:6px auto 0;min-height:150px;padding:0 10px}
+.model-detail .badge{display:inline-block}
+.model-detail h3{font-family:'Sora';font-size:27px;margin:10px 0 8px}
+.model-detail p{color:var(--mut);font-size:15px;line-height:1.6}
+.model-detail .model-tags{justify-content:center;margin:14px 0 18px}
+.cf-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
+.cf-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:22px;cursor:pointer}
+.cf-dots{display:flex;gap:7px}
+.cf-dots i{width:8px;height:8px;border-radius:50%;background:#343a42;transition:.25s;cursor:pointer}
+.cf-dots i.on{background:var(--lime);width:26px;border-radius:100px}
+.cf-hint{text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px;letter-spacing:.04em}
+@media(min-width:760px){.model{flex-basis:38%}.grid{padding-left:31%;padding-right:31%}}
+
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bento-card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:26px;padding:28px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.bento-card:hover{transform:translateY(-5px);border-color:rgba(163,230,53,.45)}
+.bento-card.big{grid-column:span 2;background:radial-gradient(600px 260px at 15% 0%,rgba(163,230,53,.16),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.b-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(163,230,53,.13);color:var(--lime);font-size:20px;margin-bottom:16px}
+.bento-card h3{font-family:'Sora';font-size:19px;margin-bottom:9px}
+.bento-card p{color:var(--mut);font-size:14.5px;line-height:1.65}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.bento-card.big{grid-column:span 1}}
+
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero-phone{position:relative;display:block;background:#11141a;border:1px solid #2a3038;border-radius:38px;padding:22px 18px 18px;box-shadow:0 44px 80px rgba(0,0,0,.6);transform:rotate(2deg);transition:transform .4s;text-decoration:none;color:var(--txt)}
+.hero-phone:hover{transform:rotate(0) translateY(-6px)}
+.hp-notch{width:86px;height:5px;border-radius:100px;background:#2a3038;margin:0 auto 16px}
+.hero-phone b{font-family:'Sora';font-size:19px;display:block}
+.hero-phone small{color:var(--mut);font-size:12px}
+.hero-phone img{width:100%;height:210px;object-fit:cover;border-radius:20px;margin:14px 0 12px}
+.hp-chips{display:flex;gap:7px}.hp-chips span{font-size:11.5px;border:1px solid var(--line);border-radius:100px;padding:6px 11px;color:var(--mut)}.hp-chips .on{background:var(--lime);color:#0c1206;font-weight:700;border-color:var(--lime)}
+.hp-notif{position:absolute;left:-26px;bottom:74px;background:rgba(17,20,26,.92);border:1px solid rgba(163,230,53,.4);border-radius:16px;padding:10px 14px;font-size:12px;color:var(--lime);font-weight:700;box-shadow:0 18px 36px rgba(0,0,0,.5)}
+.hp-notif small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+.hp-cta{display:block;text-align:center;margin-top:16px;background:var(--lime);color:#0c1206;font-weight:800;border-radius:100px;padding:13px}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:12px;width:42px;height:42px;font-size:18px;cursor:pointer}
+.mobile-menu{display:none;flex-direction:column;gap:4px;padding:10px 20px 16px}
+.mobile-menu a{color:var(--txt);text-decoration:none;padding:11px 4px;border-top:1px solid rgba(255,255,255,.07);font-weight:600}
+.mobile-menu.open{display:flex}
+.bottom-bar{display:none}
+.seg-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.seg-tabs::-webkit-scrollbar{display:none}
+.seg-tabs button{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:100px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;transition:.25s}
+.seg-tabs button.on{background:var(--lime);color:#0c1206;border-color:var(--lime)}
+.plan-btn{display:block;text-align:center;margin-top:18px}
+.opt{margin:6px 0 14px}.opt summary{cursor:pointer;color:var(--lime);font-weight:700;font-size:13.5px;padding:8px 0}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-phone{max-width:340px;margin:6px auto 0}.menu-btn{display:block}.nav-cta{display:none}
+.bottom-bar{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:rgba(10,11,14,.88);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:100px;padding:8px}
+.bottom-bar .btn{flex:1;text-align:center;padding:13px 8px;font-size:13.5px}body{padding-bottom:78px}}
+
+html,body{overflow-x:hidden}
+.mobile-menu{background:#0d0f13;border-top:1px solid var(--line)}
+.mobile-menu a{color:#f2f4f6 !important;display:block}
+@media(max-width:820px){.hp-notif{left:8px}.nav-in{gap:10px}.logo{font-size:15px;white-space:nowrap}}
+/* v23.2 preparada: no celular o app do modelo entra na primeira tela */
+.hp-notif{bottom:118px}
+@media(max-width:820px){
+.hero{padding:92px 0 48px}
+.hero-grid{gap:18px}
+.hero-copy{display:contents}
+.hero .eyebrow{order:1;justify-self:start;font-size:10.5px;padding:6px 12px;white-space:nowrap}
+.hero h1{order:2;font-size:40px;margin:0}
+.hero p.lead{order:3;font-size:15px;line-height:1.55}
+.hero-cta{order:4;margin-top:2px;gap:10px}
+.hero-cta .btn{padding:12px 18px}
+.hero-phone{order:5;width:min(320px,100%);margin:4px auto 0;padding:16px 16px 14px}
+.hero-phone img{height:168px;margin:10px 0}
+.hp-notch{margin-bottom:10px}
+.hp-notif{bottom:104px}
+.hero-meta{order:6;margin-top:8px;gap:20px}
+.bottom-bar .btn{white-space:nowrap;font-size:13px;padding:13px 6px}
+}
+
+/* v24 correções */
+.hero-phone{width:min(300px,100%);justify-self:center;transform:none}
+.hero-phone:hover{transform:translateY(-6px)}
+.hp-notif{left:auto;right:-14px;bottom:132px}
+.hero-meta{display:grid;grid-template-columns:repeat(4,auto);gap:26px;justify-content:start}
+.model{border-color:var(--line)}
+.model.sel{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 38px 65px rgba(0,0,0,.55)}
+.seg-tabs button:not(.on){background:transparent;color:var(--mut);border-color:var(--line)}
+@media(min-width:760px){.model{flex-basis:32%}.grid{padding-left:34%;padding-right:34%}}
+@media(max-width:820px){.hero-meta{grid-template-columns:1fr 1fr}.hp-notif{right:8px;bottom:118px}}
+
+/* v25 vitrine computador */
+@media(min-width:760px){.model{flex:0 0 340px;max-width:340px}.grid{padding-left:calc(50% - 170px);padding-right:calc(50% - 170px)}}
+.phone{overflow:hidden;box-sizing:border-box}
+.mini-chips{flex-wrap:wrap}
+.mini-grid>*{min-width:0}
+.mini-card b{overflow-wrap:break-word}
+.phone .app-name{white-space:normal}
+
+/* TESTE visual futurista/cinematográfico — topo + vitrine */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(900px 520px at 72% 42%,rgba(200,241,105,.16),transparent 60%),radial-gradient(700px 500px at 15% 85%,rgba(200,241,105,.07),transparent 60%),#07080a}
+.hero::before{content:"APP";position:absolute;right:-2%;top:6%;font-family:'Sora';font-weight:800;font-size:clamp(180px,30vw,430px);line-height:.85;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(200,241,105,.14);pointer-events:none}
+.hero h1{font-weight:600;letter-spacing:-.035em}
+.hero-phone{box-shadow:0 0 0 1px rgba(200,241,105,.35),0 0 90px rgba(200,241,105,.28),0 50px 100px rgba(0,0,0,.75);background:rgba(17,20,26,.72);backdrop-filter:blur(14px);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
+#modelos{position:relative;background:radial-gradient(900px 520px at 50% 38%,rgba(200,241,105,.10),transparent 62%)}
+#modelos::before{content:"MODELOS";position:absolute;left:50%;top:26px;transform:translateX(-50%);font-family:'Sora';font-weight:800;font-size:clamp(90px,17vw,240px);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;white-space:nowrap}
+#modelos .wrap{position:relative}
+.model{background:rgba(20,24,30,.62);backdrop-filter:blur(12px);border-color:rgba(200,241,105,.18)}
+.model.sel{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 0 55px rgba(200,241,105,.25),0 38px 65px rgba(0,0,0,.55)}
+.seg-tabs button{background:rgba(20,24,30,.55);backdrop-filter:blur(10px)}
+@media(prefers-reduced-motion:reduce){.hero-phone{animation:none}}
+
+/* correções teste v2 */
+.hero::before{-webkit-text-stroke:1.5px rgba(200,241,105,.38);z-index:0}
+.hero-grid{position:relative;z-index:1}
+.hp-notif{left:-118px;right:auto;bottom:auto;top:34%}
+@media(max-width:820px){
+ .grid{padding-left:calc(50% - 130px);padding-right:calc(50% - 130px)}
+ .model{flex:0 0 260px;max-width:260px}
+ .hp-notif{left:auto;right:-4px;top:-20px;bottom:auto}
+}
+
+/* item3 forte: troca de tela no scroll + giro + brilho */
+.hero{background:radial-gradient(1000px 600px at 74% 40%,rgba(200,241,105,.30),transparent 62%),radial-gradient(700px 500px at 12% 88%,rgba(200,241,105,.12),transparent 60%),#07080a}
+.hero-phone{box-shadow:0 0 0 1px rgba(200,241,105,.55),0 0 140px rgba(200,241,105,.45),0 50px 100px rgba(0,0,0,.8)}
+.hp-screen{position:absolute;inset:0;background:#10131a;border-radius:38px;padding:64px 20px 20px;opacity:0;transform:translateY(26px) scale(.97);transition:opacity .45s,transform .45s;pointer-events:none;text-align:left}
+.hp-screen.on{opacity:1;transform:none}
+.hp-line{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.hp-line em{font-style:normal;font-weight:800;color:var(--lime)}
+.hp-line.total{font-weight:800;border-bottom:0;margin-bottom:14px}
+.hp-done{text-align:center;padding-top:110px}
+.hp-check{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:var(--lime);color:#0c1206;font-size:38px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 60px rgba(200,241,105,.6)}
+.hp-done small{color:var(--mut);line-height:1.6}
+
+/* 4 efeitos teste */
+.ba{position:relative;max-width:860px;margin:0 auto}
+.ba .compare{grid-template-columns:1fr}
+.ba .good{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--lime);color:#0c1206;font-weight:900;display:grid;place-items:center;box-shadow:0 0 40px rgba(200,241,105,.55);pointer-events:none}
+.bento{grid-template-columns:1.35fr 1fr 1fr}
+.bento-card{background:rgba(22,27,34,.55);backdrop-filter:blur(12px);border-color:rgba(200,241,105,.20)}
+.bento-card.big{grid-column:span 2;grid-row:span 2}
+.bento-card:nth-child(4){grid-column:span 2}
+@media(max-width:760px){.bento{grid-template-columns:1fr 1fr}.bento-card.big{grid-column:span 2}.bento-card:nth-child(4){grid-column:span 2}}
+.bento{align-items:start}
+
+/* correções prévia: slider antes/depois legível em qualquer posição.
+   Cada lado vira uma coluna ancorada na sua borda (título e itens longe
+   do corte, com fundo próprio), então no meio os dois lados aparecem
+   inteiros e, ao arrastar, o lado revelado continua legível. */
+.ba .bad h3,.ba .bad ul{max-width:calc(50% - 34px)}
+.ba .good h3,.ba .good ul{max-width:calc(50% - 34px);margin-left:auto;text-align:right}
+.ba .compare h3{font-size:17px;line-height:1.35}
+.ba .compare li{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.5;display:flex;align-items:center;min-height:48px}
+.ba .good li{border-color:rgba(200,241,105,.24);justify-content:flex-end}
+@media(max-width:760px){
+ .ba .compare>div{padding:20px 18px}
+ .ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{max-width:calc(50% - 26px)}
+ .ba .compare h3{font-size:14.5px;min-height:60px}
+ .ba .compare li{font-size:12.5px;padding:9px 10px;min-height:60px}
+ .ba-handle{width:44px;height:44px}
+ /* bento no celular: uma coluna, altura justa ao conteúdo
+    (tamanhos diferentes seguem no desktop) */
+ .bento{grid-template-columns:1fr}
+ .bento-card,.bento-card.big,.bento-card:nth-child(4){grid-column:auto;grid-row:auto;padding:22px}
+}
+/* correções prévia v2 */
+.hero::before{color:rgba(200,241,105,.13);-webkit-text-stroke:2px rgba(200,241,105,.55);right:auto;left:-1%;top:2%}
+.ba .compare{display:flex;gap:0}
+.ba .bad,.ba .good{position:relative;inset:auto;clip-path:none;flex:0 0 50%;overflow:hidden;min-width:0}
+.ba .bad{border-radius:24px 0 0 24px}.ba .good{border-radius:0 24px 24px 0}
+.ba .bad ul,.ba .good ul,.ba h3{min-width:240px}
+.bento{grid-auto-flow:dense}
+@media(max-width:760px){.bento-card:nth-child(5){grid-column:span 2}}
+/* integração das correções: as colunas do slider vivem dentro das
+   metades flex da v2. Largura mínima do conteúdo evita a altura
+   explodir ao arrastar, sem cortar o texto com o slider no meio;
+   respiro interno maior mantém o handle longe dos chips. */
+.ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{max-width:none;min-width:300px}
+.ba .compare>.bad{padding-right:30px}
+.ba .compare>.good{padding-left:30px}
+@media(max-width:760px){
+ .ba .bad h3,.ba .bad ul,.ba .good h3,.ba .good ul{min-width:124px}
+ .ba .compare>.bad{padding:20px 26px 20px 18px}
+ .ba .compare>.good{padding:20px 18px 20px 26px}
+ .bento{grid-template-columns:1fr}
+ .bento-card:nth-child(5){grid-column:auto}
+}
+
+.hero-giant{position:absolute;left:-1%;top:1%;font-family:'Sora';font-weight:800;font-size:clamp(170px,28vw,400px);line-height:.85;letter-spacing:-.04em;color:rgba(200,241,105,.14);-webkit-text-stroke:2px rgba(200,241,105,.55);pointer-events:none;z-index:0}
+@media(max-width:760px){.ba .bad ul,.ba .good ul,.ba h3{min-width:150px}.ba li{font-size:12.5px}.ba h3{font-size:15px}}
+.bento{grid-template-areas:"big big cel" "big big google" "checkout checkout suporte"}
+.bento-card.big{grid-area:big}.bento-card:nth-child(2){grid-area:cel}.bento-card:nth-child(3){grid-area:google}.bento-card:nth-child(4){grid-area:checkout}.bento-card:nth-child(5){grid-area:suporte}
+@media(max-width:760px){.bento{grid-template-columns:1fr 1fr;grid-template-areas:"big big" "cel google" "checkout checkout" "suporte suporte"}}
+/* integração final (mobile): slider sem corte no meio e bento em
+   coluna única com altura justa; áreas do desktop ficam como estão */
+@media(max-width:760px){
+ .ba .bad ul,.ba .good ul{min-width:124px}
+ .bento{grid-template-columns:1fr;grid-template-areas:none}
+ .bento>.bento-card{grid-area:auto}
+}
+
+.bento{align-items:stretch}
+.bento-card{height:100%}
+.hero-giant{top:96px;font-size:clamp(120px,20vw,300px);opacity:.85}
+@media(max-width:760px){.hero-giant{top:84px;font-size:150px}}
+.hero-giant{left:auto;right:1%;top:110px;font-size:clamp(110px,16vw,240px)}@media(max-width:760px){.hero-giant{right:0;top:auto;bottom:6%;font-size:120px}}@media(max-width:760px){.hero-giant{top:150px;bottom:auto;right:2%;font-size:96px;color:rgba(200,241,105,.20)}}@media(max-width:760px){.hero-giant{top:452px;right:4%;font-size:72px;color:rgba(200,241,105,.22)}}@media(max-width:760px){.hero-giant{position:static;order:5;text-align:center;font-size:64px;line-height:1;margin:2px 0 -6px}.hero-phone{order:6}.hero-meta{order:7}}@media(max-width:760px){.hero-giant{width:100%;max-width:100%;justify-self:center;overflow:hidden;font-size:54px;letter-spacing:.08em;text-align:center}}@media(min-width:761px){.hero-giant{top:-24px;right:1%;z-index:3;font-size:clamp(110px,16vw,240px)}}
+.mensalidade{margin:10px 0 16px;font-size:13px;color:var(--mut)}
+.mensalidade summary{cursor:pointer;color:var(--lime);font-weight:600}
+.mensalidade ul{margin:10px 0;padding-left:18px;display:grid;gap:6px}
+.mensalidade p{margin:8px 0 0}
+.prateleira{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 30px}
+.prateleira h3{margin:0 0 14px}
+.prateleira ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;color:var(--mut)}
+.prateleira b{color:var(--txt)}
+/* modo leve: celular fraco / menos movimento */
+html.lite nav,html.lite .bottom-bar,html.lite .hero-phone,html.lite .model,html.lite .seg-tabs button,html.lite .bento-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite .hero::before,html.lite .hero::after{filter:none!important;animation:none!important;opacity:.25}
+html.lite .hero-phone,html.lite .show-phone{box-shadow:0 18px 36px rgba(0,0,0,.5)!important}
+html.lite .paused,html.lite .paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){nav,.bottom-bar,.hero-phone,.model,.seg-tabs button,.bento-card{backdrop-filter:none!important}.hero::before,.hero::after{filter:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><span class="logo-mark">A</span>App&nbsp;Aqui<span>&nbsp;Manaus</span></a>
+  <div class="nav-links">
+    <a href="#modelos">Modelos</a><a href="#diferenciais">Soluções</a><a href="#como">Como funciona</a><a href="#planos">Pacotes</a><a href="#faq">Dúvidas</a>
+  </div>
+  <a class="btn nav-cta" href="#montar">Solicitar orçamento</a><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+</div><div class="mobile-menu" id="mobileMenu"><a href="#modelos">Modelos</a><a href="#diferenciais">Soluções</a><a href="#como">Como funciona</a><a href="#planos">Pacotes</a><a href="#faq">Dúvidas</a><a href="#montar">Solicitar orçamento</a></div></nav>
+
+<header class="hero"><div class="wrap hero-grid"><div class="hero-giant" aria-hidden="true">APP</div><div class="hero-copy">
+  <span class="eyebrow"><i></i> Feito em Manaus · Para empresas de Manaus</span>
+  <h1>Teu app pronto pra vender. <em>Sem comissão de marketplace.</em></h1>
+  <p class="lead">Escolhe o modelo do teu segmento, coloca tua marca e vende pelo celular do cliente. <b style="color:var(--txt)">Modelo pronto ou sob medida — tu escolhes.</b></p>
+  <div class="hero-cta">
+    <a class="btn" href="#modelos">Testar ao vivo ↓</a>
+    <a class="btn btn-ghost" href="#como">Como funciona</a>
+  </div>
+  <div class="hero-meta">
+    <div><b>6</b><span>modelos pra testar agora</span></div>
+    <div><b>Pix</b><span>pagamento dentro do app</span></div>
+    <div><b>Tua marca</b><span>nome, cores e logo teus</span></div>
+    <div><b>0%</b><span>comissão por venda</span></div>
+  </div></div>
+  <a class="hero-phone" href="demo.html?m=restaurante" aria-label="Testar modelo restaurante">
+    <div class="hp-notch"></div><b>Sabor da Casa</b><small>★★★★★ 4,9 · Aberto agora</small>
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=75" alt="Modelo restaurante">
+    <div class="hp-chips"><span class="on">Pratos</span><span>Lanches</span><span>Bebidas</span></div>
+    <div class="hp-notif">● Pedido novo<small>Pix caiu direto no teu app</small></div>
+    <div class="hp-screen hp-cart"><b>Tua sacola</b><div class="hp-line"><span>Cheddar Bacon</span><em>R$ 38,50</em></div><div class="hp-line"><span>Batata rústica</span><em>R$ 16,00</em></div><div class="hp-line total"><span>Total no Pix</span><em>R$ 54,50</em></div><span class="hp-cta">Confirmar pedido</span></div>
+    <div class="hp-screen hp-done"><div class="hp-check">✓</div><b>Pedido confirmado</b><small>Pix caiu direto no teu app<br>Sem comissão de marketplace</small></div>
+    <span class="hp-cta">Testar esse modelo →</span>
+  </a>
+</div></header>
+
+<div class="marquee"><div class="marquee-track" id="mq"></div></div>
+<section id="modelos"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Vitrine de modelos</span>
+    <h2>Qual é o teu negócio?</h2>
+    <p>Cada modelo já nasce com a estrutura do segmento: telas, fluxo de pedido ou agenda, pagamento e painel. <b style="color:var(--txt)">Clica num modelo e testa ele funcionando</b> — depois a gente coloca tua marca e ajusta do teu jeito.</p>
+  </div>
+  <div class="seg-tabs" id="segTabs"></div>
+  <div class="grid" id="grid"></div>
+  <div class="model-detail" id="modelDetail"></div>
+  <div class="cf-nav"><button class="cf-arrow" id="mPrev" aria-label="Anterior">‹</button><div class="cf-dots" id="mDots"></div><button class="cf-arrow" id="mNext" aria-label="Próximo">›</button></div>
+  <p class="cf-hint">← arrasta pro lado e flutua entre os modelos →</p>
+</div></section>
+
+
+
+
+<section><div class="wrap"><div class="sec-head"><span class="kicker">Por que app próprio</span><h2>Marketplace aluga cliente.<br>App próprio constrói clientela.</h2></div>
+ <div class="ba" id="ba"><div class="compare">
+  <div class="bad"><h3>❌ Só no marketplace / WhatsApp</h3><ul>
+   <li>Comissão em cada pedido, pra sempre</li><li>Cliente é da plataforma, não teu</li>
+   <li>Pedido perdido no meio da conversa</li><li>Preço e vitrine do jeito deles</li></ul></div>
+  <div class="good"><h3>✅ Com teu app</h3><ul>
+   <li>Pedido direto, sem comissão por venda</li><li>Lista de clientes tua, pra chamar de volta</li>
+   <li>Checkout próprio: pagamento cai direto pra ti</li><li>Tua marca, teus preços, tuas regras</li></ul></div>
+ </div><input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Comparar marketplace e app próprio"><div class="ba-handle" id="baHandle">‹ ›</div></div></div></section>
+<section id="diferenciais" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">O que vem pronto</span><h2>A gente entrega tudo pronto.<br>Tu só começas a vender.</h2></div>
+  <div class="bento">
+    <div class="bento-card big reveal"><span class="b-ico">✦</span><h3>Design exclusivo do teu segmento</h3><p>Nada de template genérico mudando só a cor: cada modelo nasce do jeito que o cliente daquele ramo compra — cardápio que desliza, agenda que encaixa, catálogo que flutua.</p></div>
+    <div class="bento-card reveal"><span class="b-ico">▣</span><h3>100% no celular</h3><p>Rápido, leve e pensado pro polegar do cliente, do primeiro toque ao Pix.</p></div>
+    <div class="bento-card reveal"><span class="b-ico">◎</span><h3>Encontrado no Google</h3><p>Teu app com domínio próprio e estrutura pra aparecer quando procurarem teu negócio em Manaus.</p></div>
+    <div class="bento-card reveal"><span class="b-ico">⬢</span><h3>Checkout próprio, sem comissão</h3><p>Pix e cartão caem direto pra ti. Sem terceiro no meio do teu dinheiro.</p></div>
+    <div class="bento-card reveal"><span class="b-ico">↻</span><h3>Suporte e manutenção contínua</h3><p>Atualização, ajuste e ajuda de gente daqui — teu app evolui junto com a loja.</p></div>
+  </div>
+</div></section>
+<section class="how" id="como"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Como funciona</span>
+  <h2>Não é promessa.<br>É demonstração.</h2>
+  <p>A gente monta primeiro e te mostra pronto: teu negócio, tua marca, funcionando no celular. Tu testas antes de decidir.</p></div>
+  <div class="steps">
+    <div class="step reveal"><div class="num">1</div><h3>Briefing e escolha do modelo</h3><p>Tu contas como tua operação funciona e escolhes o modelo do teu segmento — ou pedes sob medida.</p></div>
+    <div class="step reveal"><div class="num">2</div><h3>Montamos a tua demonstração</h3><p>Tua marca, teus produtos ou serviços e preços, num app funcionando de verdade.</p></div>
+    <div class="step reveal"><div class="num">3</div><h3>Tu testas no teu celular</h3><p>Link direto, sem instalar nada. Pedido, agenda ou plano — do jeito que teu cliente vai usar.</p></div>
+    <div class="step reveal"><div class="num">4</div><h3>Entrega no ar, domínio próprio</h3><p>Gostou, publicamos com checkout próprio: pedidos e Pix caem direto pra ti, no teu painel.</p></div>
+  </div>
+</div></section>
+<section id="planos" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Pacotes fechados</span>
+    <h2>Começa simples. Cresce quando vender.</h2>
+    <p>Pacote fechado, sem surpresa: antes de começar, tu recebes por escrito o que entra, o prazo e o investimento.</p>
+  </div>
+  <div class="plans">
+    <div class="plan reveal"><h3>Essencial</h3><p>Pra quem já vende pelo WhatsApp e quer uma vitrine organizada</p>
+      <ul><li>Modelo do teu segmento</li><li>Tua marca, cores e logo</li><li>Catálogo ou cardápio</li><li>Pedido direto no teu WhatsApp</li><li>Painel de controle</li><li>Sem limite de pedidos</li></ul>
+      <div class="price">R$ 497 <span>de implantação + R$ 119/mês</span></div><details class="mensalidade"><summary>O que a mensalidade cobre</summary><ul><li>App no ar com hospedagem e domínio próprio</li><li>Atualizações e correções sem custo extra</li><li>Suporte pelo WhatsApp em horário comercial, com gente de Manaus</li><li>Ajustes simples sem limite (preço, foto, item, horário), feitos pela nossa equipe, é só pedir no WhatsApp</li><li>Painel pra tu mudares preço, produto e foto quando quiseres</li></ul><p>Implantação inclui montagem com tua marca, cadastro inicial e configuração do domínio.</p></details><a class="btn btn-ghost plan-btn" href="#montar" data-pacote="Essencial">Quero o Essencial</a></div>
+    <div class="plan hot reveal"><h3>Profissional</h3><p>Pra delivery de verdade ou agenda com horário livre e Pix</p>
+      <ul><li>Tudo do Essencial</li><li>Pagamento via Pix no app</li><li>Entrega, retirada ou agenda</li><li>Cupons e promoções</li><li>Relatórios de venda</li><li>Sem limite de pedidos</li></ul>
+      <div class="price">R$ 897 <span>de implantação + R$ 199/mês</span></div><details class="mensalidade"><summary>O que a mensalidade cobre</summary><ul><li>App no ar com hospedagem e domínio próprio</li><li>Atualizações e correções sem custo extra</li><li>Suporte pelo WhatsApp em horário comercial, com gente de Manaus</li><li>Ajustes simples sem limite (preço, foto, item, horário), feitos pela nossa equipe, é só pedir no WhatsApp</li><li>Painel pra tu mudares preço, produto e foto quando quiseres</li></ul><p>Implantação inclui montagem com tua marca, cadastro inicial e configuração do domínio.</p></details><a class="btn plan-btn" href="#montar" data-pacote="Profissional">Quero o Profissional</a></div>
+    <div class="plan reveal"><h3>Sob medida</h3><p>Pra operação com regra própria: atacado, assinatura, várias lojas e mais.</p>
+      <ul><li>Tudo do Profissional</li><li>Recursos exclusivos do teu negócio</li><li>Integrações e automações</li><li>Prioridade no suporte</li><li>Evolução contínua do app</li></ul>
+      <div class="price">Sob proposta <span>· projeto fechado</span></div><a class="btn btn-ghost plan-btn" href="#montar" data-pacote="Sob medida">Falar do meu projeto</a></div>
+  </div>
+</div>
+  <div class="prateleira reveal"><h3>Por que não um sistema de prateleira?</h3><ul><li><b>Sem limite de pedidos:</b> paga o mesmo vendendo 100 ou 1.000.</li><li><b>A gente monta e ajusta pra ti:</b> tu não cadastras nada.</li><li><b>App com a tua marca:</b> teu cliente vê teu negócio, não um sistema genérico.</li><li><b>Suporte de gente de Manaus.</b></li></ul></div>
+</div></section>
+
+<section id="montar"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="kicker">Pedir proposta</span>
+    <h2>Teu orçamento em 3 respostas.</h2>
+    <p>Responde o básico e a gente volta com proposta fechada: prazo, investimento e o que entra em cada etapa.</p>
+  </div>
+  <div class="builder">
+    <div class="panel reveal">
+      <h3>Teu projeto</h3>
+      <p class="sub">Sem compromisso. É só pra gente entender teu negócio.</p>
+            <div class="field"><label>1 · Qual é o teu negócio?</label><select id="f-modelo"></select></div>
+      <div class="field"><label>2 · Nome da empresa</label><input id="f-empresa" placeholder="Ex.: Mercado do Bairro"></div>
+      <div class="field"><label>3 · Teu WhatsApp</label><input id="f-zap" placeholder="(92) 9 0000-0000" inputmode="tel"></div>
+      <details class="opt"><summary>+ Quero detalhar recursos e minha ideia (opcional)</summary><div class="field"><label>O que teu app precisa ter? <span style="text-transform:none;letter-spacing:0;color:var(--mut);font-weight:400">(só o que faz sentido pro teu segmento)</span></label><div class="feats" id="feats"></div></div>
+      <div class="field"><label>Descreve como tu queres</label><textarea id="f-ideia" rows="3" placeholder="Conta tua ideia do teu jeito: o que teu cliente mais pede, o que hoje te dá trabalho, como tu imaginas o app…"></textarea></div>
+      </details>
+    </div>
+    <div class="panel summary reveal">
+      <h3>Resumo do pedido</h3>
+      <p class="sub">É isso que chega pra nossa equipe.</p>
+      <div class="line"><span>Caminho</span><b id="s-tipo">Modelo pronto</b></div><div class="line"><span>Empresa</span><b id="s-empresa">—</b></div>
+      <div class="line"><span>Modelo</span><b id="s-modelo">—</b></div>
+      <div class="line"><span>Pacote</span><b id="s-pacote">—</b></div><div class="line"><span>Recursos</span><b id="s-feats">Nenhum ainda</b></div>
+      <div class="line"><span>Tua ideia</span><b id="s-ideia">—</b></div>
+      <div class="line"><span>Próximo passo</span><b>Proposta com prazo e valor</b></div>
+      <button class="btn" id="send">Pedir minha proposta →</button>
+      <small>Resposta em horário comercial. Teus dados servem só pra montar a proposta.</small>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="faq" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Dúvidas</span><h2>Perguntas de quem tá começando.</h2></div>
+  <details><summary>Preciso entender de tecnologia?</summary><p>Não. Tu cuidas do teu negócio; a gente monta, publica e te ensina a usar o painel. Se travar em alguma coisa, o suporte é daqui de Manaus.</p></details>
+  <details><summary>O app fica com a minha marca mesmo?</summary><p>Fica. Nome, logo, cores e produtos são da tua empresa. Teu cliente baixa e usa o app da tua loja, não um app genérico nosso.</p></details>
+  <details><summary>E se meu segmento não estiver nos modelos?</summary><p>A gente adapta o modelo mais próximo ou monta sob medida. Os 6 modelos são o ponto de partida, não o limite.</p></details>
+  <details><summary>Meu cliente precisa baixar o app na loja?</summary><p>Não precisa. O app abre pelo link, direto no celular do cliente, sem baixar nada da loja de aplicativos.</p></details>
+  <details><summary>Quanto custa?</summary><p>Essencial: R$ 497 de implantação + R$ 119 por mês. Profissional: R$ 897 de implantação + R$ 199 por mês. Os dois sem limite de pedidos e sem comissão por venda. Sob medida vai por proposta.</p></details>
+</div></section>
+
+<div class="cta-final"><div class="wrap">
+  <h2>Teu concorrente já tá<br>no celular do cliente. <em>E tu?</em></h2>
+  <p>Escolhe teu modelo e pede a proposta. Leva um minuto.</p>
+  <a class="btn" href="#montar" style="padding:16px 34px;font-size:15.5px">Montar meu app →</a>
+</div></div>
+
+<footer><div class="wrap foot-in">
+  <span><b style="color:var(--txt)">App Aqui Manaus</b> · Teu app nasce aqui.</span>
+  <span><a href="#modelos">Modelos</a> · <a href="#planos">Pacotes</a> · <a href="#faq">Dúvidas</a> · Manaus — Amazonas</span>
+</div></footer>
+
+<div class="bottom-bar"><a class="btn" href="#modelos">Testar um modelo ao vivo</a><a class="btn btn-ghost" href="#montar">Orçamento</a></div>
+<script>
+const MODELS=[
+{n:"Restaurante & Delivery",c:"vender",d:"Cardápio com adicionais, combo, tempo de preparo e entrega organizada.",t:["Cardápio","Adicionais","Delivery"],ready:1,g:"linear-gradient(150deg,#2e1414,#101216)",app:"Sabor da Casa",sub:"Aberto até às 23h",cta:"Fazer pedido"},
+{n:"Barbearia",c:"agendar",d:"Quadro de preços, agenda por barbeiro e lembrete automático pro cliente não faltar.",t:["Agenda","Barbeiro","Lembrete"],ready:0,g:"linear-gradient(150deg,#1a1a2e,#101216)",app:"Studio Corte Fino",sub:"Agende seu horário",cta:"Agendar"},
+{n:"Estética & Massagem",c:"agendar",d:"Tratamentos com preço, pacotes de sessões e agenda sem depender de resposta no WhatsApp.",t:["Tratamentos","Pacotes","Agenda"],ready:0,g:"linear-gradient(150deg,#22301c,#101216)",app:"Espaço Serena",sub:"Teu momento de pausa",cta:"Agendar sessão"},
+{n:"Salão de Beleza",c:"agendar",d:"Unha, cabelo e sobrancelha com agenda por profissional e lembrete pra cliente voltar.",t:["Serviços","Profissional","Agenda"],ready:0,g:"linear-gradient(150deg,#33182a,#101216)",app:"Studio Bela",sub:"Agenda teu horário",cta:"Agendar"},
+{n:"Academia & Personal",c:"fidelizar",d:"Planos, check-in, aulas e acompanhamento do aluno direto no app.",t:["Planos","Check-in","Aulas"],ready:0,g:"linear-gradient(150deg,#2b1212,#101216)",app:"Academia Força",sub:"Treina com a gente",cta:"Ver planos"},
+{n:"Loja & Catálogo",c:"vender",d:"Roupas, utilidades, cosméticos e variedades com vitrine bonita e pedido fácil.",t:["Vitrine","Tamanhos","Pix"],ready:1,g:"linear-gradient(150deg,#2b1a2e,#101216)",app:"Loja da Ana",sub:"Novidades toda semana",cta:"Ver coleção"},
+{n:"Supermercado & Mercearia",c:"vender",d:"Compras da casa com lista salva, recompra rápida e entrega agendada.",t:["Catálogo","Entrega","Pix"],ready:1,g:"linear-gradient(150deg,#1d2b12,#101216)",app:"Super Vale",sub:"Tuas compras em minutos",cta:"Pedir agora"},
+{n:"Farmácia & Manipulação",c:"vender",d:"Pedido com envio de receita, remédio de uso contínuo lembrado todo mês e entrega rápida.",t:["Receita","Recorrência","Entrega"],ready:1,g:"linear-gradient(150deg,#0f2e2a,#101216)",app:"FarmaVida",sub:"Tua farmácia no celular",cta:"Pedir agora"},
+{n:"Distribuidora & Atacado",c:"vender",d:"Pedido B2B com tabela de preço, quantidade mínima e rota de entrega.",t:["Atacado","Tabela","Rota"],ready:0,g:"linear-gradient(150deg,#12242e,#101216)",app:"Distribuidora Norte",sub:"Preço de atacado",cta:"Montar pedido"},
+{n:"Serviços & Orçamento",c:"agendar",d:"Oficina, assistência e reformas: cliente pede orçamento e acompanha o serviço.",t:["Orçamento","Status","WhatsApp"],ready:0,g:"linear-gradient(150deg,#26262b,#101216)",app:"Oficina Central",sub:"Orçamento sem sair de casa",cta:"Pedir orçamento"},
+{n:"Assinatura & Recorrência",c:"fidelizar",d:"Clube de produtos com entrega programada: café, cuidados, pet, vinhos e mais.",t:["Planos","Recorrência","Pix"],ready:1,g:"linear-gradient(150deg,#2e2610,#101216)",app:"Clube Essencial",sub:"Teu box todo mês",cta:"Assinar plano"},
+{n:"Comunidade & Grupos",c:"fidelizar",d:"Conteúdo, avisos, eventos e membros reunidos num canal que é só teu.",t:["Conteúdo","Eventos","Membros"],ready:0,g:"linear-gradient(150deg,#24122e,#101216)",app:"Comunidade Viva",sub:"Avisos e encontros",cta:"Participar"},
+];
+
+const MINI={"Restaurante & Delivery":[["🍔","X-salada artesanal","R$ 29,90"],["🍕","Pizza calabresa","R$ 64,90"],["🥤","Suco natural 500ml","R$ 14,90"]],
+"Barbearia":[["💈","Corte social","R$ 40"],["🧔","Barba completa","R$ 35"],["✂️","Corte + barba","R$ 65"]],
+"Estética & Massagem":[["💆","Massagem relaxante","R$ 120"],["🌿","Drenagem linfática","R$ 110"],["✨","Limpeza de pele","R$ 140"]],
+"Salão de Beleza":[["💅","Unha em gel","R$ 90"],["💇‍♀️","Escova + hidratação","R$ 80"],["✨","Sobrancelha","R$ 45"]],
+"Academia & Personal":[["🏋️","Funcional","Hoje 18h30"],["💪","Musculação","Livre"],["🏆","Plano anual","-30%"]],
+"Loja & Catálogo":[["👗","Vestido midi","R$ 119,90"],["👖","Calça jeans reta","R$ 139,90"],["👜","Bolsa transversal","R$ 99,90"]],
+"Supermercado & Mercearia":[["🍌","Banana prata kg","R$ 8,99"],["🍚","Arroz 5kg","R$ 24,99"],["☕","Café 500g","R$ 18,99"]],
+"Farmácia & Manipulação":[["💊","Vitamina D","R$ 39,99"],["🧴","Protetor FPS 60","R$ 74,99"],["👶","Fralda M · 32un","R$ 54,99"]],
+"Distribuidora & Atacado":[["🥤","Refri 2L · fardo","R$ 41,94"],["🧴","Detergente · cx 24","R$ 59,99"],["🍚","Arroz · fardo 6","R$ 139,99"]],
+"Serviços & Orçamento":[["🔧","Revisão completa","R$ 250"],["🛢️","Troca de óleo","R$ 189"],["💻","Diagnóstico","R$ 120"]],
+"Assinatura & Recorrência":[["📦","Box Essencial","R$ 49,90/mês"],["⭐","Box Premium","R$ 139,90/mês"],["🎁","Indique e ganhe","1 mês"]],
+"Comunidade & Grupos":[["📣","Avisos","Hoje 8h"],["🎥","Ao vivo","Dom 9h"],["🤝","Mutirão","Sábado"]]};
+
+const MINI2={"Restaurante & Delivery":["Combo da casa","2 pratos + bebida hoje","🍔","linear-gradient(120deg,#7f1d1d,#dc2626)",["Pratos","Lanches","Bebidas"]],
+"Barbearia":["Corte + barba · R$ 65","Encaixe hoje quando tem vaga","💈","linear-gradient(120deg,#292524,#57534e)",["Cortes","Barba","Combo"]],
+"Estética & Massagem":["Pacote 4 sessões","Drenagem com lembrete","💆","linear-gradient(120deg,#5b6b4f,#87986f)",["Massagem","Drenagem","Pele"]],
+"Salão de Beleza":["Sábado quase lotado","Garante teu horário","💅","linear-gradient(120deg,#c26d8a,#e8a2b8)",["Unhas","Cabelo","Sobrancelha"]],
+"Academia & Personal":["🔥 12 dias de sequência","Funcional hoje às 18h30","🏋️","linear-gradient(120deg,#450a0a,#b91c1c)",["Aulas","Planos","Treino"]],
+"Loja & Catálogo":["Nova coleção","Troca fácil em 7 dias","👗","linear-gradient(120deg,#831843,#db2777)",["Vestidos","Blusas","Calças"]],
+"Supermercado & Mercearia":["Entrega hoje, 16h–18h","Tua lista de sempre em 1 toque","🧺","linear-gradient(120deg,#1f5a3d,#2e7d4f)",["Hortifruti","Mercearia","Bebidas"]],
+"Farmácia & Manipulação":["Tem receita? Envia a foto","Uso contínuo lembrado todo mês","💊","linear-gradient(120deg,#115e59,#0d9488)",["Vitaminas","Higiene","Beleza"]],
+"Distribuidora & Atacado":["Pedido mínimo R$ 200","Tabela de preço do lojista","📦","linear-gradient(120deg,#0c4a6e,#0284c7)",["Bebidas","Limpeza","Alimentos"]],
+"Serviços & Orçamento":["Acompanha teu serviço","Recebido → Pronto, ao vivo","🔧","linear-gradient(120deg,#27272a,#3f3f46)",["Revisão","Óleo","Diagnóstico"]],
+"Assinatura & Recorrência":["Teu box do mês","Troca itens antes do envio","📦","linear-gradient(120deg,#92400e,#ca8a04)",["Box","Planos","Extras"]],
+"Comunidade & Grupos":["Encontro domingo, 9h","Confirma tua presença","📣","linear-gradient(120deg,#7c3aed,#db2777)",["Avisos","Eventos","Conteúdo"]]};
+MODELS.splice(6);
+
+const MINIIMG={"Restaurante & Delivery":"photo-1568901346375-23c9450c58cd","Barbearia":"photo-1503951914875-452162b0f3f1","Estética & Massagem":"photo-1544161515-4ab6ce6db874","Salão de Beleza":"photo-1560066984-138dadb4c035","Academia & Personal":"photo-1534438327276-14e5300c3a48","Loja & Catálogo":"photo-1441986300917-64674bd600d8"};
+const CATS=[["todos","Todos"],["vender","Pra vender"],["agendar","Pra agendar"],["fidelizar","Pra fidelizar"]];
+const FEATS_BY={
+"Restaurante & Delivery":["Cardápio com adicionais","Combos e promoções","Pagamento via Pix","Entrega com taxa por bairro","Retirada no balcão","Acompanhar o pedido","Cupom de primeira compra","Avaliações de clientes"],
+"Barbearia":["Agenda por barbeiro","Escolher serviço e horário","Lembrete automático","Clube de assinatura","Pagamento via Pix","Fila de espera","Avaliações de clientes","Painel de horários"],
+"Estética & Massagem":["Agenda de sessões","Pacotes de sessões","Ficha de avaliação","Lembrete automático","Pagamento via Pix","Vale-presente","Avaliações de clientes","Painel de horários"],
+"Salão de Beleza":["Agenda por profissional","Escolher serviço e horário","Lembrete automático","Pacotes (unha + cabelo)","Pagamento via Pix","Vale-presente","Avaliações de clientes","Painel de horários"],
+"Academia & Personal":["Planos e mensalidade","Check-in pelo app","Grade de aulas","Treino do aluno","Avaliação física","Pagamento via Pix","Lembrete de vencimento","Painel de alunos"],
+"Loja & Catálogo":["Catálogo com fotos","Tamanhos e cores","Pagamento via Pix","Entrega ou retirada","Cupons e promoções","Troca fácil","Avaliações de clientes","Painel de vendas"]};
+const FEATS=FEATS_BY["Restaurante & Delivery"];
+let selTipo='Modelo pronto';let selModel=MODELS[0].n, selFeats=new Set();
+
+const mq=document.getElementById('mq');
+const words=["Hamburgueria","Barbearia","Estética","Massagem","Salão de Beleza","Loja","Academia","Delivery","Unhas","Pizzaria","Lanchonete","Boutique"];
+mq.innerHTML=(words.concat(words)).map(w=>`<span>${w}</span>`).join('');
+
+const grid=document.getElementById('grid');
+function renderModels(cat){
+  grid.innerHTML=MODELS.filter(m=>cat=='todos'||m.c==cat).map(m=>`
+  <button class="model${m.n==selModel?' sel':''}" data-n="${m.n}">
+    <div class="phone-zone" style="background:${m.g}">
+      <div class="phone"><div class="notch"></div>
+        <div class="app-name">${m.app}</div><div class="app-sub">${m.sub}</div>
+        <div class="mini-rate">★★★★★ 4,9 · Aberto agora</div>
+        <div class="mini-search">🔍 Buscar…</div>
+        <div class="mini-banner" style="background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.55)),url(https://images.unsplash.com/${MINIIMG[m.n]}?auto=format&fit=crop&w=480&q=70) center/cover;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end"><b>${(MINI2[m.n]||[])[0]||''}</b><span>${(MINI2[m.n]||[])[1]||''}</span><i>${(MINI2[m.n]||[])[2]||''}</i></div>
+        <div class="mini-chips">${((MINI2[m.n]||[])[4]||[]).map((c,i)=>`<span class="${i==0?'on':''}">${c}</span>`).join('')}</div>
+        <div class="mini-grid">${(MINI[m.n]||[]).slice(0,2).map(r=>`<div class="mini-card"><div class="th" style="background:rgba(255,255,255,.09)">${r[0]}</div><b>${r[1]}</b><em>${r[2]}</em><span class="plus">+</span></div>`).join('')}</div>
+        <div class="mini-nav"><span>🏠</span><span>🔍</span><span>🧺</span><span>👤</span></div>
+      </div>
+    </div>
+    <div class="model-body">
+      <h3>${m.n}</h3><p>${m.d}</p>
+      <div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div>
+      <div class="model-foot"><span class="badge ready">${MODELS.indexOf(m)<6?'★ Mais procurado':'Demo pronta'}</span><span class="go">Testar modelo →</span></div>
+    </div>
+  </button>`).join('');
+  const SLUGS={"Supermercado & Mercearia":"mercado","Loja & Catálogo":"loja","Farmácia & Manipulação":"farmacia","Restaurante & Delivery":"restaurante","Distribuidora & Atacado":"distribuidora","Assinatura & Recorrência":"assinatura","Barbearia":"barbearia","Estética & Massagem":"estetica","Salão de Beleza":"salao","Serviços & Orçamento":"servicos","Academia & Personal":"academia","Comunidade & Grupos":"midia"};
+  grid.querySelectorAll('.model').forEach(el=>el.onclick=()=>{
+    location.href='demo.html?m='+SLUGS[el.dataset.n];
+  });
+  setupModelFlow(SLUGS);
+}
+
+function setupModelFlow(SLUGS){
+ const cards=[...grid.querySelectorAll('.model')],dots=document.getElementById('mDots'),det=document.getElementById('modelDetail');
+ dots.innerHTML=cards.map((c,i)=>`<i data-i="${i}"></i>`).join('');
+ const tabs=document.getElementById('segTabs');
+ tabs.innerHTML=cards.map((c,i)=>`<button data-i="${i}">${c.dataset.n}</button>`).join('');
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ function go(i){const c=cards[Math.max(0,Math.min(i,cards.length-1))];if(c)grid.scrollTo({left:c.offsetLeft-(grid.clientWidth-c.offsetWidth)/2,behavior:'smooth'});}
+ dots.querySelectorAll('i').forEach(d=>d.onclick=()=>go(+d.dataset.i));
+ document.getElementById('mPrev').onclick=()=>go((+grid.dataset.idx||0)-1);
+ document.getElementById('mNext').onclick=()=>go((+grid.dataset.idx||0)+1);
+ function paint(){
+  const mid=grid.scrollLeft+grid.clientWidth/2;let best=0,bd=1e9;
+  cards.forEach((c,i)=>{const center=c.offsetLeft+c.offsetWidth/2;const dist=(center-mid)/c.offsetWidth;
+   const cl=Math.max(-1.5,Math.min(1.5,dist));
+   c.style.transform=`rotateY(${-cl*34}deg) scale(${1-Math.min(Math.abs(cl),1)*0.13}) translateZ(${-Math.abs(cl)*110}px)`;
+   c.style.opacity=String(1-Math.min(Math.abs(cl),1)*0.5);
+   c.style.zIndex=String(100-Math.round(Math.abs(cl)*10));
+   if(Math.abs(dist)<bd){bd=Math.abs(dist);best=i}});
+  dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===best));
+  document.querySelectorAll('#segTabs button').forEach((b,i)=>b.classList.toggle('on',i===best));cards.forEach((c,i)=>c.classList.toggle('sel',i===best));
+  grid.dataset.idx=best;
+  const m=MODELS.find(x=>x.n===cards[best].dataset.n);
+  if(m&&det.dataset.n!==m.n){det.dataset.n=m.n;selModel=m.n;
+   const selEl=document.getElementById('f-modelo');if(selEl)selEl.value=m.n;
+   det.innerHTML=`${m.n==='Restaurante & Delivery'?'<span class="badge ready">★ Mais procurado</span>':''}<h3>${m.n}</h3><p>${m.d}</p><div class="model-tags">${m.t.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="demo.html?m=${SLUGS[m.n]}">Testar ao vivo →</a> <a class="btn btn-ghost" href="#montar">Quero um igual</a>`;
+   try{renderFeats();sync();}catch(e){}}
+ }
+ grid.onscroll=()=>requestAnimationFrame(paint);
+ paint();setTimeout(paint,300);
+}
+
+document.getElementById('menuBtn').onclick=()=>document.getElementById('mobileMenu').classList.toggle('open');
+document.querySelectorAll('#mobileMenu a').forEach(a=>a.onclick=()=>document.getElementById('mobileMenu').classList.remove('open'));
+renderModels('todos');
+
+const sel=document.getElementById('f-modelo');
+sel.innerHTML=MODELS.map(m=>`<option>${m.n}</option>`).join('')+'<option>Outro / quero sob medida</option>';
+sel.onchange=()=>{selModel=sel.value;selTipo=sel.value.startsWith('Outro')?'Sob medida':'Modelo pronto';if(MODELS.some(m=>m.n===selModel))renderModels('todos');renderFeats();sync();};
+const _pm=new URLSearchParams(location.search).get('modelo');
+if(_pm&&MODELS.some(m=>m.n===_pm)){selModel=_pm;sel.value=_pm;renderModels('todos');}
+
+const featsEl=document.getElementById('feats');
+function renderFeats(){
+  const list=FEATS_BY[selModel]||FEATS;
+  selFeats=new Set([...selFeats].filter(f=>list.includes(f)));
+  featsEl.innerHTML=list.map(f=>`<button type="button" class="feat${selFeats.has(f)?' on':''}" data-f="${f}">${f}</button>`).join('');
+  featsEl.querySelectorAll('.feat').forEach(b=>b.onclick=()=>{
+    selFeats.has(b.dataset.f)?selFeats.delete(b.dataset.f):selFeats.add(b.dataset.f);
+    b.classList.toggle('on'); sync();
+  });
+}
+renderFeats();
+if(new URLSearchParams(location.search).get('tipo')==='sob-medida'){sel.value='Outro / quero sob medida';sel.onchange();}
+document.querySelectorAll('[data-pacote]').forEach(a=>a.onclick=()=>{document.getElementById('s-pacote').textContent=a.dataset.pacote;});
+document.getElementById('f-empresa').oninput=sync;
+document.getElementById('f-ideia').oninput=sync;
+function sync(){
+  document.getElementById('s-tipo').textContent=selTipo;document.getElementById('s-empresa').textContent=document.getElementById('f-empresa').value||'—';
+  document.getElementById('s-modelo').textContent=selModel;
+  document.getElementById('s-feats').textContent=selFeats.size?[...selFeats].join(', '):'Nenhum ainda';
+  const _id=document.getElementById('f-ideia').value.trim();document.getElementById('s-ideia').textContent=_id?(_id.length>90?_id.slice(0,90)+'…':_id):'—';
+}
+sel.value=selModel;sync();
+document.getElementById('send').onclick=()=>{
+  const emp=document.getElementById('f-empresa').value.trim();
+  const zap=document.getElementById('f-zap').value.trim();
+  if(!emp||!zap){alert('Preenche o nome da empresa e teu WhatsApp pra gente montar a proposta.');return;}
+  alert('Pedido registrado, '+emp+'! Caminho: '+selTipo+' · Modelo: '+selModel+'. A gente te chama no WhatsApp com a proposta.');
+};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('section,.model').forEach(el=>{el.classList.add('reveal');io2.observe(el)});
+
+// Tilt 3D nos cards e showcase (segue o dedo/mouse, volta suave)
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ function tilt(el,max){
+   let raf;
+   function move(e){const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+     cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{el.style.transform=`perspective(900px) rotateY(${x*max}deg) rotateX(${-y*max}deg) translateY(-4px)`;});}
+   function leave(){el.style.transform='';}
+   el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);el.addEventListener('pointercancel',leave);
+ }
+ function bind(){
+   document.querySelectorAll('.show-phone').forEach(el=>{if(!el.dataset.tilt){el.dataset.tilt=1;tilt(el,10)}});}
+ bind();new MutationObserver(bind).observe(document.getElementById('grid'),{childList:true});
+ // Parallax leve do hero ao rolar
+ const hero=document.querySelector('.hero h1');
+ let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY;if(y<700&&hero)hero.style.translate=`0 ${y*0.08}px`;});},{passive:true});
+})();
+</script>
+<script>
+// teste: celular do topo gira conforme scroll (respeita reduzir movimento)
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var ph=document.querySelector('.hero-phone');if(!ph)return;
+var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var y=Math.min(scrollY,700);ph.style.rotate=(y/700*-14)+'deg';var cart=ph.querySelector('.hp-cart'),done=ph.querySelector('.hp-done');if(cart)cart.classList.toggle('on',y>180&&y<=460);if(done)done.classList.toggle('on',y>460);});},{passive:true});})();
+</script>
+<script>(function(){var r=document.getElementById('baRange');if(!r)return;var good=document.querySelector('.ba .good'),h=document.getElementById('baHandle');var bad=document.querySelector('.ba .bad');function set(v){bad.style.flexBasis=v+'%';good.style.flexBasis=(100-v)+'%';h.style.left=v+'%'}r.addEventListener('input',function(){set(r.value)});set(50);})();</script><script>(function(){var weak=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||matchMedia('(prefers-reduced-motion: reduce)').matches;if(!weak)return;document.documentElement.classList.add('lite');var els=document.querySelectorAll('.hero,.marquee,.hero-phone,.show-phone,.btn');var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting)})},{rootMargin:'80px'});els.forEach(function(el){io.observe(el)});})();</script></body>
+</html>
